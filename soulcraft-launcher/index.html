@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Craft Launcher</title>
+<style>
+  :root {
+    --bg: #0b0d14;
+    --panel: #141826;
+    --panel-2: #1b2033;
+    --line: #2a3150;
+    --text: #e8ecff;
+    --muted: #8d96b8;
+    --soul: #4fe3e0;       /* soul-fire cyan */
+    --soul-2: #2a9fd6;
+    --soul-glow: rgba(79, 227, 224, .35);
+    --warn: #ffb547;
+    --paper: #f4ead2;
+    --ink: #3a2e1e;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(42,159,214,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(79,227,224,.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    gap: 18px;
+    height: 100vh;
+    padding: 18px 64px 18px 18px;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex; flex-direction: column;
+    padding: 20px 14px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; padding: 4px 8px 22px; }
+  .logo-mark {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--soul), var(--soul-2));
+    display: grid; place-items: center;
+    box-shadow: 0 0 24px var(--soul-glow);
+  }
+  .logo-mark svg { width: 28px; height: 28px; }
+  .logo h1 { font-size: 19px; letter-spacing: 2px; white-space: nowrap; margin: 0; font-weight: 800; }
+  .logo small { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+
+  .nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav button {
+    display: flex; align-items: center; gap: 14px;
+    background: transparent; border: 1px solid transparent;
+    border-radius: 14px; padding: 14px 14px;
+    font-size: 16px; text-align: left; color: var(--muted);
+    transition: .15s;
+  }
+  .nav button svg { width: 22px; height: 22px; flex: none; }
+  .nav button:hover { background: var(--panel-2); color: var(--text); }
+  .nav button.active {
+    background: linear-gradient(90deg, rgba(79,227,224,.16), rgba(79,227,224,.02));
+    border-color: rgba(79,227,224,.35); color: var(--text);
+  }
+  .nav button.active svg { color: var(--soul); }
+
+  .account {
+    margin-top: auto;
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px; display: flex; gap: 10px; align-items: center;
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 10px; flex: none;
+    background: repeating-linear-gradient(45deg, #2c3352 0 6px, #252b45 6px 12px);
+  }
+  .account .who { font-size: 14px; }
+  .account .who small { display: block; color: var(--muted); font-size: 12px; }
+
+  /* ---------- Main ---------- */
+  .main { display: flex; flex-direction: column; gap: 18px; min-width: 0; overflow: hidden; }
+  .page { display: none; flex-direction: column; gap: 18px; height: 100%; overflow: auto; padding-right: 4px; }
+  .page.active { display: flex; }
+  .page::-webkit-scrollbar { width: 8px; }
+  .page::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px;
+  }
+  .card h2 { margin: 0 0 14px; font-size: 18px; letter-spacing: .5px; }
+  .card h2 small { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
+
+  .hero {
+    position: relative; overflow: hidden; min-height: 260px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background:
+      linear-gradient(180deg, transparent 20%, rgba(11,13,20,.92)),
+      linear-gradient(120deg, #13324a, #0f1b33 50%, #1c1240);
+  }
+  .hero .blocks { position: absolute; inset: 0; opacity: .55; }
+  .hero-top { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .hero .label { color: var(--soul); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+  .hero .name { font-size: 34px; font-weight: 800; margin: 4px 0 6px; }
+  .hero .meta { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px;
+    background: rgba(79,227,224,.12); border: 1px solid rgba(79,227,224,.3); color: var(--soul);
+  }
+
+  .play-btn {
+    font-size: 26px; font-weight: 900; letter-spacing: 4px;
+    padding: 22px 64px; border-radius: 16px; border: none;
+    background: linear-gradient(135deg, var(--soul), var(--soul-2));
+    color: #04141a;
+    box-shadow: 0 0 0 0 var(--soul-glow), 0 10px 30px rgba(42,159,214,.35);
+    animation: pulse 2.4s infinite;
+    transition: transform .12s;
+  }
+  .play-btn:hover { transform: translateY(-2px) scale(1.02); }
+  .play-btn:active { transform: scale(.98); }
+  .play-btn[disabled] { animation: none; filter: grayscale(.6); cursor: progress; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 var(--soul-glow), 0 10px 30px rgba(42,159,214,.35); }
+    70% { box-shadow: 0 0 0 18px rgba(79,227,224,0), 0 10px 30px rgba(42,159,214,.35); }
+    100% { box-shadow: 0 0 0 0 rgba(79,227,224,0), 0 10px 30px rgba(42,159,214,.35); }
+  }
+
+  .progress { height: 8px; background: var(--panel-2); border-radius: 8px; overflow: hidden; margin-top: 16px; display: none; position: relative; }
+  .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--soul-2), var(--soul)); transition: width .2s; }
+  .progress-text { color: var(--muted); font-size: 13px; margin-top: 8px; display: none; position: relative; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .field label { font-size: 13px; color: var(--muted); letter-spacing: .5px; }
+  select, input[type=text], input[type=search] {
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 12px; padding: 14px; font-size: 16px; outline: none; width: 100%;
+  }
+  select:focus, input:focus { border-color: var(--soul); }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button {
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 16px; font-size: 15px; color: var(--muted);
+  }
+  .seg button.on { border-color: var(--soul); color: var(--text); background: rgba(79,227,224,.12); }
+  .seg button:disabled { opacity: .35; cursor: not-allowed; }
+
+  input[type=range] { width: 100%; accent-color: var(--soul); height: 28px; }
+  .range-row { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .toggle-row:last-child { border-bottom: 0; }
+  .toggle-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .switch { position: relative; width: 56px; height: 32px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span {
+    position: absolute; inset: 0; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 999px; transition: .2s; cursor: pointer;
+  }
+  .switch span::after {
+    content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px;
+    background: var(--muted); border-radius: 50%; transition: .2s;
+  }
+  .switch input:checked + span { background: rgba(79,227,224,.2); border-color: var(--soul); }
+  .switch input:checked + span::after { transform: translateX(24px); background: var(--soul); }
+
+  /* Instances */
+  .inst-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .inst {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; text-align: left; transition: .15s; position: relative;
+  }
+  .inst:hover { border-color: rgba(79,227,224,.5); transform: translateY(-2px); }
+  .inst.selected { border-color: var(--soul); box-shadow: 0 0 0 1px var(--soul) inset, 0 0 24px var(--soul-glow); }
+  .inst .thumb { height: 90px; border-radius: 10px; margin-bottom: 12px; }
+  .inst b { display: block; font-size: 16px; }
+  .inst small { color: var(--muted); }
+  .inst.new { display: grid; place-items: center; border-style: dashed; color: var(--muted); min-height: 190px; font-size: 15px; }
+  .inst.new .plus { font-size: 42px; color: var(--soul); line-height: 1; }
+
+  /* Mods */
+  .mod { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .mod:last-child { border-bottom: 0; }
+  .mod .ic { width: 48px; height: 48px; border-radius: 12px; flex: none; display: grid; place-items: center; font-weight: 800; color: #04141a; }
+  .mod .info { flex: 1; min-width: 0; }
+  .mod .info small { color: var(--muted); display: block; }
+  .mod .tag { font-size: 11px; color: var(--warn); }
+  .btn {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 18px; font-size: 15px;
+  }
+  .btn.primary { background: rgba(79,227,224,.15); border-color: var(--soul); color: var(--soul); }
+  .btn:hover { filter: brightness(1.2); }
+
+  /* ---------- Right column ---------- */
+  .right { display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+  .news { flex: 1; overflow: auto; }
+  .news-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .news-item:last-child { border-bottom: 0; }
+  .news-item .date { color: var(--soul); font-size: 12px; letter-spacing: 1px; }
+  .news-item b { display: block; margin: 4px 0; }
+  .news-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+  .stat-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+  .stat-row span:first-child { color: var(--muted); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 6px; box-shadow: 0 0 8px #4ade80; }
+
+  /* ---------- Notebook tab (side) ---------- */
+  .notebook-tab {
+    position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+    width: 52px; padding: 18px 0 14px;
+    background: linear-gradient(90deg, #6b4423, #8a5a2e);
+    border: 2px solid #4a2e15; border-right: 0;
+    border-radius: 14px 0 0 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    box-shadow: -6px 0 24px rgba(0,0,0,.45);
+    transition: width .2s, background .2s;
+    z-index: 20;
+  }
+  .notebook-tab:hover { width: 60px; background: linear-gradient(90deg, #7b5029, #9c6634); }
+  .notebook-tab .rings { display: flex; flex-direction: column; gap: 8px; position: absolute; left: -6px; top: 18px; }
+  .notebook-tab .rings i { width: 12px; height: 6px; border-radius: 3px; background: #c9c9d1; box-shadow: inset 0 -1px 0 #888; }
+  .notebook-tab svg { width: 26px; height: 26px; color: var(--paper); }
+  .notebook-tab .vert {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    color: var(--paper); font-size: 12px; letter-spacing: 3px; font-weight: 700;
+  }
+
+  /* ---------- Notebook overlay ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(3,5,10,.7); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .overlay.open { display: flex; animation: fade .2s; }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+  .book {
+    width: min(860px, 92vw); height: min(520px, 84vh);
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,.6));
+    animation: open .35s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes open { from { transform: scale(.85) rotateX(10deg); opacity: 0 } to { transform: none; opacity: 1 } }
+  .book::before {
+    content: ""; position: absolute; inset: -14px; border-radius: 16px;
+    background: linear-gradient(135deg, #6b4423, #4a2e15); z-index: -1;
+  }
+  .book .pg {
+    background:
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(80,120,180,.22) 31px 32px),
+      var(--paper);
+    color: var(--ink); padding: 40px 38px 30px;
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: 16px; line-height: 32px; overflow: auto; position: relative;
+  }
+  .book .pg.left { border-radius: 8px 0 0 8px; box-shadow: inset -18px 0 24px -14px rgba(0,0,0,.35); }
+  .book .pg.right { border-radius: 0 8px 8px 0; box-shadow: inset 18px 0 24px -14px rgba(0,0,0,.35); }
+  .book .pg.left::before {
+    content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: rgba(200,60,60,.35);
+  }
+  .book h3 { margin: 0 0 0; font-size: 26px; line-height: 32px; }
+  .book p { margin: 0 0 32px; }
+  .book .sig { text-align: right; font-size: 15px; }
+  .book .legal { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; line-height: 20px; background: rgba(255,255,255,.45); padding: 10px 12px; border-radius: 6px; border: 1px dashed rgba(58,46,30,.4); }
+  .book .close {
+    position: absolute; top: -26px; right: -26px; width: 48px; height: 48px; border-radius: 50%;
+    background: #4a2e15; border: 2px solid var(--paper); color: var(--paper); font-size: 22px; font-weight: 700;
+  }
+  .book .pager { position: absolute; bottom: 12px; right: 18px; display: flex; gap: 8px; font-family: system-ui; }
+  .book .pager button { background: rgba(58,46,30,.12); border: 1px solid rgba(58,46,30,.3); border-radius: 8px; padding: 6px 12px; color: var(--ink); font-size: 13px; }
+  .book .pager button:disabled { opacity: .3; }
+
+  /* Modal */
+  .modal { width: min(520px, 92vw); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .modal h2 { margin-top: 0; }
+  .modal .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(120px);
+    background: var(--panel-2); border: 1px solid var(--soul); border-radius: 12px;
+    padding: 14px 20px; transition: transform .25s; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1150px) {
+    .app { grid-template-columns: 210px 1fr; }
+    .right { display: none; }
+  }
+  @media (max-width: 760px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; padding-right: 64px; }
+    .sidebar { flex-direction: row; flex-wrap: wrap; }
+    .nav { flex-direction: row; flex-wrap: wrap; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .book { grid-template-columns: 1fr; height: 80vh; }
+    .book .pg.left { border-radius: 8px 8px 0 0; }
+    .book .pg.right { border-radius: 0 0 8px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <!-- Soul flame -->
+        <svg viewBox="0 0 24 24" fill="#04141a"><path d="M12 2c1 3.2-1.6 4.6-1.6 7.2 0 1.3.9 2.3 2 2.3s2-1 2-2.4c0-.7-.2-1.3-.5-1.9 2.4 1.4 4.1 4 4.1 7 0 4.2-3.4 7.8-8 7.8S2 18.4 2 14.2C2 8.6 7.4 6.4 12 2z"/></svg>
+      </div>
+      <div>
+        <h1>SOUL CRAFT</h1>
+        <small>VR LAUNCHER · PREVIEW</small>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button data-page="play" class="active">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play
+      </button>
+      <button data-page="instances">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Instances
+      </button>
+      <button data-page="mods">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg> Mods
+      </button>
+      <button data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Settings
+      </button>
+    </nav>
+
+    <div class="account">
+      <div class="avatar"></div>
+      <div class="who" id="who">Not signed in<small><a href="#" id="signin" style="color:var(--soul)">Sign in with Microsoft</a></small></div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- PLAY -->
+    <section class="page active" id="page-play">
+      <div class="card hero">
+        <svg class="blocks" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" id="heroArt"></svg>
+        <div class="hero-top">
+          <div>
+            <div class="label">Selected instance</div>
+            <div class="name" id="heroName">Survival World</div>
+            <div class="meta">
+              <span class="pill" id="heroVer">1.21.4</span>
+              <span class="pill" id="heroLoader">Fabric</span>
+              <span id="heroRam">4 GB RAM</span>
+            </div>
+          </div>
+          <button class="play-btn" id="playBtn">PLAY</button>
+        </div>
+        <div class="progress" id="progress"><i></i></div>
+        <div class="progress-text" id="progressText"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Game Version <small id="verCount"></small></h2>
+          <div class="field">
+            <label>Minecraft version (1.8.x → 26.x)</label>
+            <select id="versionSelect"></select>
+          </div>
+          <div class="toggle-row" style="padding-top:0">
+            <div>Show snapshots<small>Experimental builds; may be unstable in VR</small></div>
+            <label class="switch"><input type="checkbox" id="snapToggle"><span></span></label>
+          </div>
+          <div class="field" style="margin-top:14px;margin-bottom:0">
+            <label>Mod loader</label>
+            <div class="seg" id="loaderSeg">
+              <button data-l="Vanilla">Vanilla</button>
+              <button data-l="Fabric">Fabric</button>
+              <button data-l="Forge">Forge</button>
+              <button data-l="NeoForge">NeoForge</button>
+              <button data-l="Quilt">Quilt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Performance</h2>
+          <div class="field">
+            <label>Memory allocation</label>
+            <input type="range" id="ram" min="1" max="8" step="0.5" value="4">
+            <div class="range-row"><span>1 GB</span><b id="ramVal" style="color:var(--text)">4 GB</b><span>8 GB</span></div>
+          </div>
+          <div class="field">
+            <label>Render distance (chunks)</label>
+            <input type="range" id="rd" min="2" max="16" value="8">
+            <div class="range-row"><span>2</span><b id="rdVal" style="color:var(--text)">8</b><span>16</span></div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Graphics preset</label>
+            <div class="seg" id="gfxSeg">
+              <button data-g="Battery">Battery</button>
+              <button data-g="Balanced" class="on">Balanced</button>
+              <button data-g="Quality">Quality</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTANCES -->
+    <section class="page" id="page-instances">
+      <div class="card">
+        <h2>Your Instances <small>Each instance keeps its own version, mods and worlds</small></h2>
+        <div class="inst-grid" id="instGrid"></div>
+      </div>
+    </section>
+
+    <!-- MODS -->
+    <section class="page" id="page-mods">
+      <div class="card">
+        <h2>Mods <small id="modsFor"></small></h2>
+        <div class="field"><input type="search" id="modSearch" placeholder="Search mods…"></div>
+        <div id="modList"></div>
+        <p style="color:var(--muted);font-size:12px;margin:12px 0 0">Preview data. The finished launcher will pull real mod listings and version compatibility from a mod repository.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="grid-2">
+        <div class="card">
+          <h2>VR Comfort</h2>
+          <div class="toggle-row"><div>Snap turning<small>Turn in fixed steps instead of smoothly</small></div><label class="switch"><input type="checkbox" data-s="snapTurn" checked><span></span></label></div>
+          <div class="toggle-row"><div>Comfort vignette<small>Darkens edges while moving</small></div><label class="switch"><input type="checkbox" data-s="vignette" checked><span></span></label></div>
+          <div class="toggle-row"><div>Seated mode<small>Raise your view while sitting down</small></div><label class="switch"><input type="checkbox" data-s="seated"><span></span></label></div>
+          <div class="toggle-row"><div>Left-handed controls<small>Swap main hand to the left controller</small></div><label class="switch"><input type="checkbox" data-s="leftHand"><span></span></label></div>
+          <div class="field" style="margin-top:14px;margin-bottom:0">
+            <label>Snap turn angle</label>
+            <div class="seg" id="angleSeg"><button>15°</button><button>30°</button><button class="on">45°</button><button>90°</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Display &amp; System</h2>
+          <div class="field">
+            <label>Refresh rate</label>
+            <div class="seg" id="hzSeg"><button>72 Hz</button><button class="on">90 Hz</button><button>120 Hz</button></div>
+          </div>
+          <div class="field">
+            <label>Render resolution</label>
+            <input type="range" id="res" min="50" max="150" step="10" value="100">
+            <div class="range-row"><span>50%</span><b id="resVal" style="color:var(--text)">100%</b><span>150%</span></div>
+          </div>
+          <div class="toggle-row"><div>Hand-tracking menus<small>Use your hands to tap launcher buttons</small></div><label class="switch"><input type="checkbox" data-s="hands" checked><span></span></label></div>
+          <div class="toggle-row"><div>Auto-update launcher<small>Download updates in the background</small></div><label class="switch"><input type="checkbox" data-s="autoUpdate" checked><span></span></label></div>
+          <div class="toggle-row"><div>Keep game files on exit<small>Faster relaunch, uses more storage</small></div><label class="switch"><input type="checkbox" data-s="keepFiles" checked><span></span></label></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RIGHT ================= -->
+  <aside class="right">
+    <div class="card">
+      <h2>Status</h2>
+      <div class="stat-row"><span>Launcher</span><span>v0.1.0-preview</span></div>
+      <div class="stat-row"><span>Version list</span><span id="manifestStatus">Loading…</span></div>
+      <div class="stat-row"><span>Headset</span><span><i class="dot"></i>Ready</span></div>
+      <div class="stat-row"><span>Free storage</span><span>—</span></div>
+    </div>
+    <div class="card news">
+      <h2>News</h2>
+      <div class="news-item"><div class="date">PREVIEW</div><b>Welcome to Soul Craft</b><p>A VR launcher aiming to support every Java Edition release from 1.8.x up to 26.x, without needing a PC.</p></div>
+      <div class="news-item"><div class="date">ROADMAP</div><b>Year-based versions</b><p>Support for the new 26.x version numbers is planned alongside the classic 1.x line.</p></div>
+      <div class="news-item"><div class="date">ROADMAP</div><b>Per-instance mod loaders</b><p>Pick Vanilla, Fabric, Forge, NeoForge or Quilt for each instance on its own.</p></div>
+      <div class="news-item"><div class="date">TIP</div><b>Open the notebook</b><p>Tap the brown notebook on the right edge to read about the project.</p></div>
+    </div>
+  </aside>
+</div>
+
+<!-- ================= NOTEBOOK TAB ================= -->
+<button class="notebook-tab" id="notebookTab" title="About Soul Craft">
+  <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12M8 8h7"/></svg>
+  <span class="vert">NOTEBOOK</span>
+</button>
+
+<div class="overlay" id="notebook">
+  <div class="book">
+    <button class="close" id="closeBook" aria-label="Close notebook">×</button>
+    <div class="pg left" id="pgLeft"></div>
+    <div class="pg right" id="pgRight"></div>
+  </div>
+</div>
+
+<!-- New instance modal -->
+<div class="overlay" id="newInstOverlay">
+  <div class="modal">
+    <h2>New Instance</h2>
+    <div class="field"><label>Name</label><input type="text" id="niName" placeholder="My new world"></div>
+    <div class="field"><label>Version</label><select id="niVer"></select></div>
+    <div class="field"><label>Mod loader</label>
+      <select id="niLoader"><option>Vanilla</option><option>Fabric</option><option>Forge</option><option>NeoForge</option><option>Quilt</option></select>
+    </div>
+    <div class="actions"><button class="btn" id="niCancel">Cancel</button><button class="btn primary" id="niCreate">Create</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   Soul Craft launcher – UI prototype
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+// ---------- Built-in version list (fallback if the live manifest can't load) ----------
+function range(major, max) { const a = []; for (let i = max; i >= 0; i--) a.push(i === 0 ? major : `${major}.${i}`); return a; }
+const FALLBACK = [
+  "26.1",
+  ...range("1.21", 11), ...range("1.20", 6), ...range("1.19", 4), ...range("1.18", 2),
+  ...range("1.17", 1),  ...range("1.16", 5), ...range("1.15", 2), ...range("1.14", 4),
+  ...range("1.13", 2),  ...range("1.12", 2), ...range("1.11", 2), ...range("1.10", 2),
+  ...range("1.9", 4),   ...range("1.8", 9)
+].map(id => ({ id, type: "release" }));
+
+let versions = FALLBACK;
+
+// Is this version within the supported window (1.8 → 26.x)?
+function inWindow(v) {
+  if (v.type === "release") {
+    const m = v.id.match(/^(\d+)\.(\d+)/); if (!m) return false;
+    const a = +m[1], b = +m[2];
+    if (a === 1) return b >= 8;
+    return a === 26;
+  }
+  return v.type === "snapshot";
+}
+
+function groupOf(id) {
+  const m = id.match(/^(\d+)\.(\d+)/);
+  if (m) return m[1] === "1" ? `${m[1]}.${m[2]}.x` : `${m[1]}.x`;
+  return "Snapshots";
+}
+
+// Rough loader availability per version (simplified for the prototype)
+function loaderOK(loader, id) {
+  const m = id.match(/^(\d+)\.(\d+)/); if (!m) return loader === "Vanilla";
+  const a = +m[1], b = +m[2]; const minor = a === 1 ? b : 100;
+  switch (loader) {
+    case "Vanilla":  return true;
+    case "Forge":    return true;
+    case "Fabric":   return minor >= 14;
+    case "Quilt":    return minor >= 18;
+    case "NeoForge": return minor >= 20;
+  }
+}
+
+// ---------- State ----------
+const saved = JSON.parse(localStorage.getItem("soulcraft") || "null");
+const state = saved || {
+  selected: 0,
+  instances: [
+    { name: "Survival World", version: "1.21.4", loader: "Fabric", hue: 180 },
+    { name: "Classic PvP",    version: "1.8.9",  loader: "Forge",  hue: 0 },
+    { name: "Skyblock",       version: "1.20.1", loader: "Fabric", hue: 260 },
+    { name: "Latest & Greatest", version: "26.1", loader: "Vanilla", hue: 140 }
+  ],
+  ram: 4, rd: 8, gfx: "Balanced", snapshots: false, settings: {}
+};
+const save = () => localStorage.setItem("soulcraft", JSON.stringify(state));
+const cur = () => state.instances[state.selected];
+
+// ---------- Live manifest ----------
+fetch("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json")
+  .then(r => r.json())
+  .then(j => {
+    const live = j.versions.filter(inWindow).map(v => ({ id: v.id, type: v.type }));
+    if (live.length) { versions = live; }
+    $("#manifestStatus").textContent = "Live ✓";
+    fillVersions();
+  })
+  .catch(() => { $("#manifestStatus").textContent = "Offline list"; fillVersions(); });
+
+function visibleVersions() { return versions.filter(v => state.snapshots || v.type === "release"); }
+
+function fillSelect(sel, value) {
+  sel.innerHTML = "";
+  const groups = {};
+  visibleVersions().forEach(v => { (groups[v.type === "release" ? groupOf(v.id) : "Snapshots"] ||= []).push(v.id); });
+  for (const [g, ids] of Object.entries(groups)) {
+    const og = document.createElement("optgroup"); og.label = g;
+    ids.forEach(id => { const o = document.createElement("option"); o.value = o.textContent = id; og.appendChild(o); });
+    sel.appendChild(og);
+  }
+  if (![...sel.options].some(o => o.value === value)) {
+    const o = document.createElement("option"); o.value = o.textContent = value; sel.prepend(o);
+  }
+  sel.value = value;
+}
+
+function fillVersions() {
+  fillSelect($("#versionSelect"), cur().version);
+  $("#verCount").textContent = `${visibleVersions().length} available`;
+}
+
+// ---------- Rendering ----------
+function renderHero() {
+  const i = cur();
+  $("#heroName").textContent = i.name;
+  $("#heroVer").textContent = i.version;
+  $("#heroLoader").textContent = i.loader;
+  $("#heroRam").textContent = `${state.ram} GB RAM · ${state.rd} chunks`;
+  drawHeroArt(i.hue);
+  $$("#loaderSeg button").forEach(b => {
+    b.classList.toggle("on", b.dataset.l === i.loader);
+    b.disabled = !loaderOK(b.dataset.l, i.version);
+  });
+  $("#modsFor").textContent = `for ${i.name} · ${i.version} ${i.loader}`;
+}
+
+// Procedural blocky landscape (original art, no game textures)
+function drawHeroArt(hue) {
+  const svg = $("#heroArt"); let s = "";
+  let seed = hue + 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const size = 20; let h = 7;
+  for (let x = 0; x < 800 / size; x++) {
+    h = Math.max(3, Math.min(10, h + Math.round(rnd() * 2 - 1)));
+    for (let y = 0; y < h; y++) {
+      const top = y === h - 1;
+      const l = top ? 45 : 22 + rnd() * 6;
+      const c = top ? `hsl(${hue},55%,${l}%)` : `hsl(${(hue + 200) % 360},18%,${l}%)`;
+      s += `<rect x="${x * size}" y="${260 - (y + 1) * size}" width="${size - 1}" height="${size - 1}" fill="${c}"/>`;
+    }
+  }
+  for (let k = 0; k < 40; k++) s += `<rect x="${rnd() * 800}" y="${rnd() * 120}" width="2" height="2" fill="#bdf" opacity="${rnd()}"/>`;
+  svg.innerHTML = s;
+}
+
+function renderInstances() {
+  const g = $("#instGrid"); g.innerHTML = "";
+  state.instances.forEach((i, idx) => {
+    const b = document.createElement("button");
+    b.className = "inst" + (idx === state.selected ? " selected" : "");
+    b.innerHTML = `<div class="thumb" style="background:linear-gradient(135deg,hsl(${i.hue},55%,35%),hsl(${(i.hue + 60) % 360},45%,18%))"></div>
+      <b>${escapeHTML(i.name)}</b><small>${i.version} · ${i.loader}</small>`;
+    b.onclick = () => { state.selected = idx; save(); renderAll(); toast(`Selected “${i.name}”`); };
+    g.appendChild(b);
+  });
+  const n = document.createElement("button");
+  n.className = "inst new"; n.innerHTML = `<div><div class="plus">+</div>New instance</div>`;
+  n.onclick = openNewInstance; g.appendChild(n);
+}
+
+const MODS = [
+  { n: "VR Core",            d: "Required VR rendering & controller support", c: "#4fe3e0", req: true },
+  { n: "Performance Boost",  d: "Faster rendering for standalone headsets",   c: "#7ee787" },
+  { n: "Shader Lite",        d: "Lightweight shaders tuned for mobile GPUs",   c: "#d2a8ff" },
+  { n: "Mini Map",           d: "Wrist-mounted map you can glance at",         c: "#ffb547" },
+  { n: "Inventory Tweaks",   d: "Easier item sorting with motion controls",    c: "#79c0ff" },
+  { n: "Physical Hands",     d: "Punch, place and climb with your real hands", c: "#ff7b72" }
+];
+function renderMods() {
+  const q = $("#modSearch").value.toLowerCase();
+  const inst = cur(); inst.mods ||= ["VR Core"];
+  const vanilla = inst.loader === "Vanilla";
+  $("#modList").innerHTML = MODS.filter(m => m.n.toLowerCase().includes(q)).map(m => {
+    const on = inst.mods.includes(m.n);
+    return `<div class="mod">
+      <div class="ic" style="background:${m.c}">${m.n[0]}</div>
+      <div class="info"><b>${m.n}</b><small>${m.d}</small>${m.req ? '<span class="tag">Built in</span>' : ""}</div>
+      ${m.req ? '<button class="btn" disabled>Installed</button>'
+        : vanilla ? '<button class="btn" disabled>Needs a loader</button>'
+        : `<button class="btn ${on ? "" : "primary"}" data-mod="${m.n}">${on ? "Remove" : "Install"}</button>`}
+    </div>`;
+  }).join("");
+  $$("#modList [data-mod]").forEach(b => b.onclick = () => {
+    const n = b.dataset.mod; const i = inst.mods.indexOf(n);
+    i >= 0 ? inst.mods.splice(i, 1) : inst.mods.push(n);
+    save(); renderMods(); toast(`${i >= 0 ? "Removed" : "Installed"} ${n}`);
+  });
+}
+
+function renderAll() { renderHero(); renderInstances(); renderMods(); fillVersions(); }
+
+// ---------- Navigation ----------
+$$("#nav button").forEach(b => b.onclick = () => {
+  $$("#nav button").forEach(x => x.classList.toggle("active", x === b));
+  $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + b.dataset.page));
+});
+
+// ---------- Controls ----------
+$("#versionSelect").onchange = e => {
+  const i = cur(); i.version = e.target.value;
+  if (!loaderOK(i.loader, i.version)) { i.loader = loaderOK("Fabric", i.version) ? "Fabric" : "Forge"; toast(`Loader switched to ${i.loader} for ${i.version}`); }
+  save(); renderHero();
+};
+$("#snapToggle").checked = state.snapshots;
+$("#snapToggle").onchange = e => { state.snapshots = e.target.checked; save(); fillVersions(); };
+$$("#loaderSeg button").forEach(b => b.onclick = () => { cur().loader = b.dataset.l; save(); renderHero(); renderMods(); });
+
+$("#ram").value = state.ram; $("#ramVal").textContent = state.ram + " GB";
+$("#ram").oninput = e => { state.ram = +e.target.value; $("#ramVal").textContent = state.ram + " GB"; save(); renderHero(); };
+$("#rd").value = state.rd; $("#rdVal").textContent = state.rd;
+$("#rd").oninput = e => { state.rd = +e.target.value; $("#rdVal").textContent = state.rd; save(); renderHero(); };
+$("#res").oninput = e => $("#resVal").textContent = e.target.value + "%";
+
+function segGroup(sel) {
+  $$(sel + " button").forEach(b => b.onclick = () => { $$(sel + " button").forEach(x => x.classList.toggle("on", x === b)); });
+}
+["#gfxSeg", "#angleSeg", "#hzSeg"].forEach(segGroup);
+
+$$("[data-s]").forEach(inp => {
+  if (state.settings[inp.dataset.s] !== undefined) inp.checked = state.settings[inp.dataset.s];
+  inp.onchange = () => { state.settings[inp.dataset.s] = inp.checked; save(); };
+});
+
+// ---------- Play (simulated) ----------
+$("#playBtn").onclick = () => {
+  const btn = $("#playBtn"), bar = $("#progress"), txt = $("#progressText");
+  btn.disabled = true; bar.style.display = txt.style.display = "block";
+  const steps = ["Checking files", "Downloading libraries", "Downloading assets", "Preparing Java runtime", `Installing ${cur().loader}`, "Loading VR Core", "Starting game"];
+  let p = 0;
+  const t = setInterval(() => {
+    p += 3 + Math.random() * 6;
+    const k = Math.min(steps.length - 1, Math.floor(p / (100 / steps.length)));
+    bar.firstElementChild.style.width = Math.min(p, 100) + "%";
+    txt.textContent = `${steps[k]}… ${Math.min(100, Math.floor(p))}%`;
+    if (p >= 100) {
+      clearInterval(t);
+      txt.textContent = `Ready! (Preview build: the game itself isn't wired up yet.)`;
+      setTimeout(() => { btn.disabled = false; bar.style.display = txt.style.display = "none"; bar.firstElementChild.style.width = 0; }, 2500);
+    }
+  }, 160);
+};
+
+// ---------- Sign in (placeholder; real build will use Microsoft's official OAuth page) ----------
+$("#signin").onclick = e => { e.preventDefault(); toast("Sign-in will open Microsoft's official login page in the full app."); };
+
+// ---------- New instance ----------
+function openNewInstance() {
+  fillSelect($("#niVer"), visibleVersions()[0]?.id || "1.21.4");
+  $("#niName").value = ""; $("#newInstOverlay").classList.add("open"); $("#niName").focus();
+}
+$("#niCancel").onclick = () => $("#newInstOverlay").classList.remove("open");
+$("#niCreate").onclick = () => {
+  const version = $("#niVer").value; let loader = $("#niLoader").value;
+  if (!loaderOK(loader, version)) loader = "Forge";
+  state.instances.push({ name: $("#niName").value.trim() || "New Instance", version, loader, hue: Math.floor(Math.random() * 360) });
+  state.selected = state.instances.length - 1; save();
+  $("#newInstOverlay").classList.remove("open"); renderAll(); toast("Instance created");
+};
+
+// ---------- Notebook ----------
+const PAGES = [
+  `<h3>Soul Craft</h3>
+   <p>A VR launcher for Minecraft: Java Edition, built so players without a PC can play more versions in their headset, from 1.8.x all the way to 26.x.</p>
+   <p class="sig">— the Soul Craft team</p>`,
+  `<h3>Inspired by QuestCraft</h3>
+   <p>Soul Craft is inspired by <b>QuestCraft</b>, which first brought Java Edition to standalone VR. We wanted to build on that idea and support many more game versions.</p>
+   <p>Soul Craft is a separate project and is not made by or affiliated with the QuestCraft team.</p>`,
+  `<h3>Not affiliated with Mojang</h3>
+   <div class="legal">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.<br><br>
+   Minecraft is a trademark of Mojang Studios. You need your own legitimately purchased copy of Minecraft: Java Edition, signed in with a Microsoft account, to play.</div>`,
+  `<h3>Thanks for playing!</h3>
+   <p>This is an early preview. Things will change, break, and get better.</p>
+   <p>Have fun, and stay comfy in VR. ✦</p>`
+];
+let spread = 0;
+function renderBook() {
+  const pager = `<div class="pager"><button id="prevPg" ${spread === 0 ? "disabled" : ""}>◀ Prev</button><button id="nextPg" ${spread + 2 >= PAGES.length ? "disabled" : ""}>Next ▶</button></div>`;
+  $("#pgLeft").innerHTML = PAGES[spread] || "";
+  $("#pgRight").innerHTML = (PAGES[spread + 1] || "") + pager;
+  $("#prevPg").onclick = () => { spread -= 2; renderBook(); };
+  $("#nextPg").onclick = () => { spread += 2; renderBook(); };
+}
+$("#notebookTab").onclick = () => { spread = 0; renderBook(); $("#notebook").classList.add("open"); };
+$("#closeBook").onclick = () => $("#notebook").classList.remove("open");
+$$(".overlay").forEach(o => o.addEventListener("click", e => { if (e.target === o) o.classList.remove("open"); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".overlay").forEach(o => o.classList.remove("open")); });
+
+// ---------- Utils ----------
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200); }
+function escapeHTML(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+$("#modSearch").oninput = renderMods;
+renderAll();
+</script>
+</body>
+</html>
