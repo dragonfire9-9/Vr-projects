@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 8,
+    "salt": 99120
+  },
+  "structures": [
+    {
+      "structure": "nightmarestorm:forest_camp",
+      "weight": 1
+    }
+  ]
+}

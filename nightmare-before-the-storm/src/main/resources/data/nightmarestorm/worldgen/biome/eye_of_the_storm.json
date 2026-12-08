@@ -1,0 +1,65 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.4,
+  "downfall": 0.6,
+  "effects": {
+    "fog_color": 1975859,
+    "sky_color": 725536,
+    "water_color": 2109514,
+    "water_fog_color": 527380,
+    "foliage_color": 4868674,
+    "grass_color": 5592394,
+    "particle": {
+      "options": {
+        "type": "nightmarestorm:storm_streak"
+      },
+      "probability": 0.01
+    },
+    "ambient_sound": "nightmarestorm:ambient.storm",
+    "additions_sound": {
+      "sound": "nightmarestorm:ambient.thunder",
+      "tick_chance": 0.0035
+    },
+    "mood_sound": {
+      "sound": "nightmarestorm:ambient.wind_gust",
+      "tick_delay": 3000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "nightmarestorm:storm_wraith",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "nightmarestorm:storm_pillar",
+      "nightmarestorm:floating_debris"
+    ],
+    []
+  ]
+}

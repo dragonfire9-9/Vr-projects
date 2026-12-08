@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 4,
+    "salt": 99182
+  },
+  "structures": [
+    {
+      "structure": "nightmarestorm:drowned_house",
+      "weight": 1
+    }
+  ]
+}

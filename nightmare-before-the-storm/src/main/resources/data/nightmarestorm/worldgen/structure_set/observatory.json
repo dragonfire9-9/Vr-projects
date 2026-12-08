@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "nightmarestorm:fixed",
+    "block_x": 1420,
+    "block_z": 180,
+    "salt": 7314
+  },
+  "structures": [
+    {
+      "structure": "nightmarestorm:observatory",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "nightmarestorm:ashgrave_planks"
+    }
+  },
+  "result": {
+    "id": "nightmarestorm:ashgrave_plank_slab",
+    "count": 6
+  }
+}

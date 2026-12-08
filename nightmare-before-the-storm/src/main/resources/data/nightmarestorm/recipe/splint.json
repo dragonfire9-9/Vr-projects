@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "B",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "nightmarestorm:bandage"
+    }
+  },
+  "result": {
+    "id": "nightmarestorm:splint",
+    "count": 1
+  }
+}

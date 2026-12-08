@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "nightmarestorm:fixed",
+    "block_x": 0,
+    "block_z": -150,
+    "salt": 7311
+  },
+  "structures": [
+    {
+      "structure": "nightmarestorm:mirror_manor",
+      "weight": 1
+    }
+  ]
+}

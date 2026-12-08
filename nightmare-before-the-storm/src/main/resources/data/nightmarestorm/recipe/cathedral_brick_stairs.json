@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "nightmarestorm:cathedral_bricks"
+    }
+  },
+  "result": {
+    "id": "nightmarestorm:cathedral_brick_stairs",
+    "count": 4
+  }
+}
