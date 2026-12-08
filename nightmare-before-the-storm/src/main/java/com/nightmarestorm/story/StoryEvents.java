@@ -87,8 +87,9 @@ public final class StoryEvents {
         ServerLevel other = server.getLevel(ModWorldgen.OTHERWORLD);
         if (other != null) {
             for (ServerPlayer p : List.copyOf(other.players())) {
-                BlockPos stand = door.south(4);
-                p.teleportTo(ow, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 0f, 0f);
+                // Out on the lawn, facing the house: the figure the epilogue's second shot looks past.
+                BlockPos stand = door.south(7).east(2);
+                p.teleportTo(ow, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 180f, 0f);
             }
         }
         CampaignDirector.later(server, 10, () -> {

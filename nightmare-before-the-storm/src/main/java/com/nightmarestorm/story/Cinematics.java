@@ -202,10 +202,16 @@ public final class Cinematics {
                 .fades(5, 60);
 
         // Anchor: the real manor's front door at dawn, facing out across the grounds.
+        // Anchor: the front door, facing out over the lawn (local +z is away from the house).
+        // Waking in the grass under a clear sky; turning back to the house and its painting;
+        // rising to find the small storm on the horizon.
         def("epilogue")
-                .key(0, 0, 2, -2, 0, 4, 20, 66, 0)
-                .key(200, 2, 6, 4, 0, 6, 40, 70, 0)
-                .key(400, 0, 20, 10, 0, 10, 80, 74, 0)
+                .key(0, 0.5, 0.4, 9, 0.8, 9, 14, 72, -4)
+                .key(110, 0.2, 0.9, 10, 0, 7, 16, 70, 0)
+                .key(140, -2.5, 2.2, 15, 0, 5, -2, 62, 0)
+                .key(240, -1, 3.5, 19, 0, 6, -2, 58, 1)
+                .key(280, 1.5, 6, 20, 0, 9, 60, 70, 0)
+                .key(400, 0, 16, 26, 0, 13, 140, 74, 0)
                 .say(30, "narrator", c("epilogue", 0), 90)
                 .say(140, "narrator", c("epilogue", 1), 90)
                 .say(260, "narrator", c("epilogue", 2), 100)

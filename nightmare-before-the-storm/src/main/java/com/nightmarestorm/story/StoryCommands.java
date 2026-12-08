@@ -70,7 +70,7 @@ public final class StoryCommands {
                 .then(Commands.literal("cinematic").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
-                            Cinematics.play(p, StringArgumentType.getString(c, "id"), p.position(), p.getYRot());
+                            Cinematics.play(p, StringArgumentType.getString(c, "id"), c.getSource().getPosition(), c.getSource().getRotation().y);
                             return 1;
                         })))
                 .then(Commands.literal("goto").requires(s -> s.hasPermission(2))
