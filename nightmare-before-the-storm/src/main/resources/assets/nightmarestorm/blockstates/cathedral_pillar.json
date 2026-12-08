@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "nightmarestorm:block/cathedral_pillar"
+    },
+    "axis=z": {
+      "model": "nightmarestorm:block/cathedral_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "nightmarestorm:block/cathedral_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

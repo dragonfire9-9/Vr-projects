@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "nightmarestorm:block/ashgrave_bookshelf",
+    "end": "nightmarestorm:block/ashgrave_planks"
+  }
+}

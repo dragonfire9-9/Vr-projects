@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "charged=false": {
+      "model": "nightmarestorm:block/storm_spire"
+    },
+    "charged=true": {
+      "model": "nightmarestorm:block/storm_spire_charged"
+    }
+  }
+}

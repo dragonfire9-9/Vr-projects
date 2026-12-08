@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "nightmarestorm:block/rift_portal",
+    "p": "nightmarestorm:block/rift_portal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#p",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#p",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#p",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#p",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#p",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#p",
+          "cullface": "down"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ]
+}

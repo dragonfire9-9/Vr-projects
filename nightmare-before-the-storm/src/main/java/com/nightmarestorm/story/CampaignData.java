@@ -87,20 +87,20 @@ public final class CampaignData extends SavedData {
     /** Where the Storm Compass points, and in which dimension. */
     public Objective objective() {
         return switch (chapter) {
-            case NOT_STARTED, PROLOGUE -> new Objective(Level.OVERWORLD, manorWorld(ManorBlueprint.STUDY), flag("rift_gate_open") ? "objective.basement" : "objective.manor");
-            case RIFT_OPENED -> new Objective(Level.OVERWORLD, manorWorld(ManorBlueprint.PORTAL_CENTER), "objective.rift");
+            case NOT_STARTED, PROLOGUE -> new Objective(Level.OVERWORLD, manorWorld(ManorBlueprint.STUDY), flag("rift_gate_open") ? "objective.nightmarestorm.basement" : "objective.nightmarestorm.manor");
+            case RIFT_OPENED -> new Objective(Level.OVERWORLD, manorWorld(ManorBlueprint.PORTAL_CENTER), "objective.nightmarestorm.rift");
             case FOREST -> new Objective(ModWorldgen.OTHERWORLD, flag("mirror_seen") ? mirrorManorWorld(ManorBlueprint.ARENA_CENTER) : mirrorManorWorld(ManorBlueprint.FRONT_DOOR),
-                    flag("mirror_seen") ? "objective.descend" : "objective.mirror_manor");
-            case WIDOW_FIGHT -> new Objective(ModWorldgen.OTHERWORLD, mirrorManorWorld(ManorBlueprint.ARENA_CENTER), "objective.widow");
+                    flag("mirror_seen") ? "objective.nightmarestorm.descend" : "objective.nightmarestorm.mirror_manor");
+            case WIDOW_FIGHT -> new Objective(ModWorldgen.OTHERWORLD, mirrorManorWorld(ManorBlueprint.ARENA_CENTER), "objective.nightmarestorm.widow");
             case DROWNED -> flag("village_seen")
-                    ? new Objective(ModWorldgen.OTHERWORLD, cathedralWorld(CathedralBlueprint.ENTRANCE), "objective.cathedral")
-                    : new Objective(ModWorldgen.OTHERWORLD, RegionMap.landmark(RegionMap.DROWNED_VILLAGE).above(3), "objective.village");
-            case KING_FIGHT -> new Objective(ModWorldgen.OTHERWORLD, cathedralWorld(CathedralBlueprint.THRONE), "objective.king");
+                    ? new Objective(ModWorldgen.OTHERWORLD, cathedralWorld(CathedralBlueprint.ENTRANCE), "objective.nightmarestorm.cathedral")
+                    : new Objective(ModWorldgen.OTHERWORLD, RegionMap.landmark(RegionMap.DROWNED_VILLAGE).above(3), "objective.nightmarestorm.village");
+            case KING_FIGHT -> new Objective(ModWorldgen.OTHERWORLD, cathedralWorld(CathedralBlueprint.THRONE), "objective.nightmarestorm.king");
             case CRIMSON -> flag("wrath_found")
-                    ? new Objective(ModWorldgen.OTHERWORLD, eyeWorld(EyeBlueprint.GATE), "objective.eye")
-                    : new Objective(ModWorldgen.OTHERWORLD, RegionMap.landmark(RegionMap.OBSERVATORY).above(17), "objective.observatory");
-            case STORM_FIGHT, ENDING -> new Objective(ModWorldgen.OTHERWORLD, eyeWorld(BlockPos.ZERO), "objective.storm");
-            case COMPLETE -> new Objective(Level.OVERWORLD, manorWorld(ManorBlueprint.HALL), "objective.complete");
+                    ? new Objective(ModWorldgen.OTHERWORLD, eyeWorld(EyeBlueprint.GATE), "objective.nightmarestorm.eye")
+                    : new Objective(ModWorldgen.OTHERWORLD, RegionMap.landmark(RegionMap.OBSERVATORY).above(17), "objective.nightmarestorm.observatory");
+            case STORM_FIGHT, ENDING -> new Objective(ModWorldgen.OTHERWORLD, eyeWorld(BlockPos.ZERO), "objective.nightmarestorm.storm");
+            case COMPLETE -> new Objective(Level.OVERWORLD, manorWorld(ManorBlueprint.HALL), "objective.nightmarestorm.complete");
         };
     }
 

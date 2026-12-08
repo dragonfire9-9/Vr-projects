@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "awakened=false": {
+      "model": "nightmarestorm:block/rift_frame"
+    },
+    "awakened=true": {
+      "model": "nightmarestorm:block/rift_frame_awakened"
+    }
+  }
+}

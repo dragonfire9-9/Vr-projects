@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "facing=north,stage=0,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_0"
+    },
+    "facing=east,stage=0,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_0",
+      "y": 90
+    },
+    "facing=south,stage=0,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_0",
+      "y": 180
+    },
+    "facing=west,stage=0,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_0",
+      "y": 270
+    },
+    "facing=north,stage=1,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_1"
+    },
+    "facing=east,stage=1,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_1",
+      "y": 90
+    },
+    "facing=south,stage=1,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_1",
+      "y": 180
+    },
+    "facing=west,stage=1,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_1",
+      "y": 270
+    },
+    "facing=north,stage=2,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_2"
+    },
+    "facing=east,stage=2,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_2",
+      "y": 90
+    },
+    "facing=south,stage=2,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_2",
+      "y": 180
+    },
+    "facing=west,stage=2,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_2",
+      "y": 270
+    },
+    "facing=north,stage=3,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_3"
+    },
+    "facing=east,stage=3,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_3",
+      "y": 90
+    },
+    "facing=south,stage=3,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_3",
+      "y": 180
+    },
+    "facing=west,stage=3,subject=guests": {
+      "model": "nightmarestorm:block/portrait_guests_3",
+      "y": 270
+    },
+    "facing=north,stage=0,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_0"
+    },
+    "facing=east,stage=0,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_0",
+      "y": 90
+    },
+    "facing=south,stage=0,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_0",
+      "y": 180
+    },
+    "facing=west,stage=0,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_0",
+      "y": 270
+    },
+    "facing=north,stage=1,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_1"
+    },
+    "facing=east,stage=1,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_1",
+      "y": 90
+    },
+    "facing=south,stage=1,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_1",
+      "y": 180
+    },
+    "facing=west,stage=1,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_1",
+      "y": 270
+    },
+    "facing=north,stage=2,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_2"
+    },
+    "facing=east,stage=2,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_2",
+      "y": 90
+    },
+    "facing=south,stage=2,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_2",
+      "y": 180
+    },
+    "facing=west,stage=2,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_2",
+      "y": 270
+    },
+    "facing=north,stage=3,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_3"
+    },
+    "facing=east,stage=3,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_3",
+      "y": 90
+    },
+    "facing=south,stage=3,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_3",
+      "y": 180
+    },
+    "facing=west,stage=3,subject=widow": {
+      "model": "nightmarestorm:block/portrait_widow_3",
+      "y": 270
+    },
+    "facing=north,stage=0,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_0"
+    },
+    "facing=east,stage=0,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_0",
+      "y": 90
+    },
+    "facing=south,stage=0,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_0",
+      "y": 180
+    },
+    "facing=west,stage=0,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_0",
+      "y": 270
+    },
+    "facing=north,stage=1,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_1"
+    },
+    "facing=east,stage=1,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_1",
+      "y": 90
+    },
+    "facing=south,stage=1,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_1",
+      "y": 180
+    },
+    "facing=west,stage=1,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_1",
+      "y": 270
+    },
+    "facing=north,stage=2,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_2"
+    },
+    "facing=east,stage=2,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_2",
+      "y": 90
+    },
+    "facing=south,stage=2,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_2",
+      "y": 180
+    },
+    "facing=west,stage=2,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_2",
+      "y": 270
+    },
+    "facing=north,stage=3,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_3"
+    },
+    "facing=east,stage=3,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_3",
+      "y": 90
+    },
+    "facing=south,stage=3,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_3",
+      "y": 180
+    },
+    "facing=west,stage=3,subject=king": {
+      "model": "nightmarestorm:block/portrait_king_3",
+      "y": 270
+    },
+    "facing=north,stage=0,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_0"
+    },
+    "facing=east,stage=0,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_0",
+      "y": 90
+    },
+    "facing=south,stage=0,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_0",
+      "y": 180
+    },
+    "facing=west,stage=0,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_0",
+      "y": 270
+    },
+    "facing=north,stage=1,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_1"
+    },
+    "facing=east,stage=1,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_1",
+      "y": 90
+    },
+    "facing=south,stage=1,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_1",
+      "y": 180
+    },
+    "facing=west,stage=1,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_1",
+      "y": 270
+    },
+    "facing=north,stage=2,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_2"
+    },
+    "facing=east,stage=2,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_2",
+      "y": 90
+    },
+    "facing=south,stage=2,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_2",
+      "y": 180
+    },
+    "facing=west,stage=2,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_2",
+      "y": 270
+    },
+    "facing=north,stage=3,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_3"
+    },
+    "facing=east,stage=3,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_3",
+      "y": 90
+    },
+    "facing=south,stage=3,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_3",
+      "y": 180
+    },
+    "facing=west,stage=3,subject=storm": {
+      "model": "nightmarestorm:block/portrait_storm_3",
+      "y": 270
+    },
+    "facing=north,stage=0,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_0"
+    },
+    "facing=east,stage=0,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_0",
+      "y": 90
+    },
+    "facing=south,stage=0,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_0",
+      "y": 180
+    },
+    "facing=west,stage=0,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_0",
+      "y": 270
+    },
+    "facing=north,stage=1,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_1"
+    },
+    "facing=east,stage=1,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_1",
+      "y": 90
+    },
+    "facing=south,stage=1,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_1",
+      "y": 180
+    },
+    "facing=west,stage=1,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_1",
+      "y": 270
+    },
+    "facing=north,stage=2,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_2"
+    },
+    "facing=east,stage=2,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_2",
+      "y": 90
+    },
+    "facing=south,stage=2,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_2",
+      "y": 180
+    },
+    "facing=west,stage=2,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_2",
+      "y": 270
+    },
+    "facing=north,stage=3,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_3"
+    },
+    "facing=east,stage=3,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_3",
+      "y": 90
+    },
+    "facing=south,stage=3,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_3",
+      "y": 180
+    },
+    "facing=west,stage=3,subject=edmund": {
+      "model": "nightmarestorm:block/portrait_edmund_3",
+      "y": 270
+    },
+    "facing=north,stage=0,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_0"
+    },
+    "facing=east,stage=0,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_0",
+      "y": 90
+    },
+    "facing=south,stage=0,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_0",
+      "y": 180
+    },
+    "facing=west,stage=0,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_0",
+      "y": 270
+    },
+    "facing=north,stage=1,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_1"
+    },
+    "facing=east,stage=1,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_1",
+      "y": 90
+    },
+    "facing=south,stage=1,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_1",
+      "y": 180
+    },
+    "facing=west,stage=1,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_1",
+      "y": 270
+    },
+    "facing=north,stage=2,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_2"
+    },
+    "facing=east,stage=2,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_2",
+      "y": 90
+    },
+    "facing=south,stage=2,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_2",
+      "y": 180
+    },
+    "facing=west,stage=2,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_2",
+      "y": 270
+    },
+    "facing=north,stage=3,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_3"
+    },
+    "facing=east,stage=3,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_3",
+      "y": 90
+    },
+    "facing=south,stage=3,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_3",
+      "y": 180
+    },
+    "facing=west,stage=3,subject=landscape": {
+      "model": "nightmarestorm:block/portrait_landscape_3",
+      "y": 270
+    }
+  }
+}

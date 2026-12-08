@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "nightmarestorm:block/candelabra"
+    },
+    "lit=true": {
+      "model": "nightmarestorm:block/candelabra_lit"
+    }
+  }
+}

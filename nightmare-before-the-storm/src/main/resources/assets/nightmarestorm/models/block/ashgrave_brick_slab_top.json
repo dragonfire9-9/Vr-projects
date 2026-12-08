@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "nightmarestorm:block/ashgrave_bricks",
+    "top": "nightmarestorm:block/ashgrave_bricks",
+    "side": "nightmarestorm:block/ashgrave_bricks"
+  }
+}

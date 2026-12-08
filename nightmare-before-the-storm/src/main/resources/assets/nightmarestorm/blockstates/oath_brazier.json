@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "nightmarestorm:block/oath_brazier"
+    },
+    "lit=true": {
+      "model": "nightmarestorm:block/oath_brazier_lit"
+    }
+  }
+}

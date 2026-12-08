@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "nightmarestorm:block/ritual_candle"
+    },
+    "lit=true": {
+      "model": "nightmarestorm:block/ritual_candle_lit"
+    }
+  }
+}

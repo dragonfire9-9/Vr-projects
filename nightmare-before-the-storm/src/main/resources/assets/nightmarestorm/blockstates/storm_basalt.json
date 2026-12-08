@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "nightmarestorm:block/storm_basalt"
+    },
+    "axis=z": {
+      "model": "nightmarestorm:block/storm_basalt_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "nightmarestorm:block/storm_basalt_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

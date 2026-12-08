@@ -27,7 +27,7 @@ public class DocumentItem extends LoreItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable("doc.nightmarestorm." + id(stack) + ".title");
+        return Component.translatable("document.nightmarestorm." + id(stack) + ".title");
     }
 
     @Override
@@ -41,7 +41,7 @@ public class DocumentItem extends LoreItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("doc.nightmarestorm." + id(stack) + ".author").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        tooltip.add(Component.translatable("document.nightmarestorm." + id(stack) + ".author").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         super.appendHoverText(stack, ctx, tooltip, flag);
     }
 }
