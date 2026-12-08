@@ -31,6 +31,8 @@ public final class CampaignData extends SavedData {
     public boolean buildQueued;
     private final boolean[] friendAlive = {true, true, true};
     public final Set<String> flags = new HashSet<>();
+    /** The one true entity for each friend; stray copies (from unloaded chunks) remove themselves. */
+    public final java.util.UUID[] friendEntity = new java.util.UUID[3];
 
     public static CampaignData get(ServerLevel anyLevel) {
         ServerLevel overworld = anyLevel.getServer().overworld();
@@ -127,6 +129,8 @@ public final class CampaignData extends SavedData {
         ListTag l = new ListTag();
         flags.forEach(s -> l.add(StringTag.valueOf(s)));
         t.put("flags", l);
+        for (Friend f : Friend.values()) if (friendEntity[f.ordinal()] != null) t.putUUID("entity_" + f.id, friendEntity[f.ordinal()]);
+        t.putBoolean("buildQueued", buildQueued);
         return t;
     }
 
@@ -137,6 +141,8 @@ public final class CampaignData extends SavedData {
         d.manorBuilt = t.getBoolean("manorBuilt");
         for (Friend f : Friend.values()) d.friendAlive[f.ordinal()] = !t.contains("alive_" + f.id) || t.getBoolean("alive_" + f.id);
         for (Tag e : t.getList("flags", Tag.TAG_STRING)) d.flags.add(e.getAsString());
+        for (Friend f : Friend.values()) if (t.hasUUID("entity_" + f.id)) d.friendEntity[f.ordinal()] = t.getUUID("entity_" + f.id);
+        d.buildQueued = t.getBoolean("buildQueued") && d.manorBuilt;
         return d;
     }
 }

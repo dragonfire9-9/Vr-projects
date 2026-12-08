@@ -77,6 +77,7 @@ public class SealedGateBlock extends Block {
             for (Direction d : Direction.values()) queue.add(p.relative(d));
         }
         level.playSound(null, origin, ModSounds.GATE_UNSEAL.get(), SoundSource.BLOCKS, 1.5f, 0.9f);
+        if (removed > 0) com.nightmarestorm.story.CampaignDirector.onGateUnsealed(level, origin, key);
         return removed;
     }
 

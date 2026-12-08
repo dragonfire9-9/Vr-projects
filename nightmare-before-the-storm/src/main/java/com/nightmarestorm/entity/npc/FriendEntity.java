@@ -107,6 +107,11 @@ public class FriendEntity extends PathfinderMob implements AnimatedEntity {
         super.customServerAiStep();
         ServerLevel sl = (ServerLevel) level();
         if (talkCooldown > 0) talkCooldown--;
+        if (tickCount % 40 == 0 && fadeTicks < 0) {
+            CampaignData data = CampaignData.get(sl);
+            java.util.UUID registered = data.friendEntity[friend().ordinal()];
+            if (!data.alive(friend()) || (registered != null && !registered.equals(getUUID()))) { discard(); return; }
+        }
 
         if (fadeTicks >= 0) {
             fadeTicks--;
