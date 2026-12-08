@@ -80,3 +80,36 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs << '-Xlint:deprecation'
 }
+
+// ---------------------------------------------------------------------------- central lobby service
+// A standalone, dependency-free Java 21 program; it is not part of the mod jar.
+sourceSets {
+    lobby { java { srcDir 'lobby-server/src' } }
+    lobbyTest {
+        java { srcDir 'lobby-server/test' }
+        compileClasspath += sourceSets.lobby.output
+        runtimeClasspath += sourceSets.lobby.output
+    }
+}
+
+tasks.register('lobbyJar', Jar) {
+    group = 'lobby'
+    description = 'Builds the runnable lobby service jar (build/libs/nightmare-lobby.jar).'
+    archiveFileName = 'nightmare-lobby.jar'
+    from sourceSets.lobby.output
+    manifest { attributes 'Main-Class': 'com.nightmarestorm.lobby.LobbyServer' }
+}
+
+tasks.register('lobbyTest', JavaExec) {
+    group = 'lobby'
+    description = 'Runs the lobby service end-to-end tests.'
+    classpath = sourceSets.lobbyTest.runtimeClasspath
+    mainClass = 'com.nightmarestorm.lobby.LobbyServerTest'
+}
+
+tasks.register('runLobby', JavaExec) {
+    group = 'lobby'
+    description = 'Runs the lobby service locally on the default ports.'
+    classpath = sourceSets.lobby.runtimeClasspath
+    mainClass = 'com.nightmarestorm.lobby.LobbyServer'
+}
