@@ -74,6 +74,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(ModEntities.CRIMSON_HOUND.get(), skel("crimson_hound", CrimsonHound.ACTIONS, false, 1f));
         e.registerEntityRenderer(ModEntities.HOLLOW_SQUIRE.get(), skel("hollow_squire", HollowSquire.ACTIONS, false, 1f));
         e.registerEntityRenderer(ModEntities.STORM_WRAITH.get(), skel("storm_wraith", StormWraith.ACTIONS, true, 0.85f));
+        e.registerEntityRenderer(ModEntities.MIMIC.get(), com.nightmarestorm.client.render.entity.MimicRenderer::new);
 
         e.registerEntityRenderer(ModEntities.WIDOW.get(), ctx -> new SkeletalRenderer<>(ctx, "widow", Widow.ACTIONS, Bases.boss("widow"), w -> 1f));
         e.registerEntityRenderer(ModEntities.WIDOW_REFLECTION.get(), ctx -> new SkeletalRenderer<>(ctx, "widow_reflection", Widow.ACTIONS,
@@ -98,6 +99,14 @@ public final class ClientSetup {
         ResourceLocation lumen = NightmareStorm.id("textures/entity/orb_lumen.png");
         e.registerEntityRenderer(ModEntities.LUMEN_BOLT.get(), ctx -> new OrbRenderer<LumenBolt>(ctx, p -> lumen, 0.5f));
         e.registerEntityRenderer(ModEntities.THROWN_SPEAR.get(), SpearRenderer::new);
+    }
+
+    /** Changing the voice-imitation settings in the config screen takes effect immediately (consent withdrawn at once). */
+    @SubscribeEvent
+    public static void configChanged(net.neoforged.fml.event.config.ModConfigEvent.Reloading e) {
+        if (e.getConfig().getSpec() == com.nightmarestorm.config.ClientConfig.SPEC) {
+            net.minecraft.client.Minecraft.getInstance().execute(MimicClient::sendPrefs);
+        }
     }
 
     @SubscribeEvent

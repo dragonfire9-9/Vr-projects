@@ -20,7 +20,8 @@ import java.util.List;
  * also a subtitle, which is how the game stays playable without voice acting.
  */
 public final class Dialogue {
-    private record Line(String speaker, Component text, int duration, long start) {}
+    /** {@code name}, when set, is shown instead of the speaker's translated name (a Mimic wearing someone). */
+    private record Line(String speaker, Component name, Component text, int duration, long start) {}
 
     private static final List<Line> LINES = new ArrayList<>();
     private static long ticks;
@@ -47,9 +48,16 @@ public final class Dialogue {
             blip(speaker);
             return;
         }
-        LINES.add(new Line(speaker, Component.translatable(key), Math.max(20, duration), ticks));
+        LINES.add(new Line(speaker, null, Component.translatable(key), Math.max(20, duration), ticks));
         while (LINES.size() > 3) LINES.remove(0);
         blip(speaker);
+    }
+
+    /** A captioned line under an arbitrary name, coloured as {@code speaker}; makes no sound of its own. */
+    public static void sayAs(String speaker, Component name, Component text, int duration) {
+        if (!ClientConfig.SUBTITLES.get()) return;
+        LINES.add(new Line(speaker, name, text, Math.max(20, duration), ticks));
+        while (LINES.size() > 3) LINES.remove(0);
     }
 
     private static void blip(String speaker) {
@@ -86,7 +94,7 @@ public final class Dialogue {
             if (alpha <= 0.02f) continue;
             String full = l.text().getString();
             int shown = (int) Math.min(full.length(), age * ClientConfig.TEXT_SPEED.get() * 1.6f);
-            String name = Component.translatable("speaker.nightmarestorm." + l.speaker()).getString();
+            String name = l.name() != null ? l.name().getString() : Component.translatable("speaker.nightmarestorm." + l.speaker()).getString();
             List<FormattedCharSequence> wrapped = mc.font.split(Component.literal(full.substring(0, Math.max(0, shown))), maxW);
             int lineH = 10;
             int blockH = (wrapped.size() + 1) * lineH + 4;

@@ -18,6 +18,7 @@ public final class ClientBridge {
         default void onHorrorVisual(HorrorVisualPayload p) {}
         default void onPlayerSync(PlayerSyncPayload p) {}
         default void onBossInfo(BossInfoPayload p) {}
+        default void onMimicCall(com.nightmarestorm.network.MimicCallPayload p) {}
         default void onLives(LifePayload p) {}
     }
 

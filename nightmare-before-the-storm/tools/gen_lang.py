@@ -408,6 +408,8 @@ SUB = {
     'ui.glitch': 'The screen glitches', 'ui.hover': 'Static crackles', 'ui.click': 'A hollow click', 'ui.paper_tear': 'Paper tears',
     'ui.paper_rustle': 'Paper rustles', 'ui.glass_crack': 'Glass cracks', 'ui.glass_shatter': 'Glass shatters', 'ui.final_toll': 'A final toll',
     'life.lost': 'A life slips away', 'life.game_over': 'The storm takes you', 'entity.mimic.voice': 'A familiar voice calls',
+    **{f'entity.mimic.call.{i}': 'A familiar voice calls' for i in range(6)},
+    **{f'entity.mimic.breath.{i}': 'A familiar voice breathes' for i in range(6)},
     'entity.mimic.reveal': 'Something wrong unfolds', 'entity.mimic.consume': 'Something is taken', 'entity.mimic.step': 'Footsteps that are almost right',
 }
 for k, v in SUB.items():
@@ -427,7 +429,8 @@ for k, v in {'glitchMultiplayerButton': 'Hidden Multiplayer Entry', 'viewModelMo
              'voiceVolume': 'Voice Volume', 'voiceRange': 'Voice Range', 'mimicry': 'Mimicry (Privacy)',
              'allowSyntheticVoiceImitation': 'Allow Synthetic Voice Imitation', 'syntheticVoicePitch': 'Synthetic Voice Pitch',
              'syntheticVoiceTimbre': 'Synthetic Voice Breathiness', 'lighting': 'Lighting', 'dynamicLights': 'Dynamic Hand Lights',
-             'dynamicLightInterval': 'Dynamic Light Update Interval'}.items():
+             'dynamicLightInterval': 'Dynamic Light Update Interval', 'mimics': 'Mimics', 'lifetimeSeconds': 'Lifetime (seconds)',
+             'appearanceRate': 'Appearance Rate', 'tellStrength': 'Tell Strength', 'syntheticVoices': 'Allow Synthetic Voice Imitation'}.items():
     put(f'{NS}.configuration.{k}', v)
 
 # ------------------------------------------------------------------ multiplayer lobby
@@ -469,6 +472,11 @@ for k, v in {'rise': 'Rise Again', 'watch': 'Watch the Others', 'lost': 'A CANDL
              'over_host': 'Every flame is out. You can begin the night again.',
              'over_wait': 'Every flame is out. Waiting for the host to begin again.'}.items():
     put(f'life.{NS}.{k}', v)
+put(f'entity.{NS}.mimic', 'Mimic')
+for i, v in enumerate(['Over here…', 'Wait for me!', 'I found something. Come look.', 'Help me… please.', 'This way. Quickly.', 'Where did everyone go?']):
+    put(f'mimic.{NS}.call.{i}', v)
+put(f'mimic.{NS}.beckon', 'beckons you over, without a word')
+put(f'speaker.{NS}.player', 'Someone')
 put(f'completion.{NS}.title', 'CAMPAIGN COMPLETED')
 put(f'completion.{NS}.subtitle', 'The storm has passed. Something of it stays with you.')
 put(f'story.{NS}.rewind', 'The storm forgets you were ever here. It begins again.')

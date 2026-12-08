@@ -616,6 +616,34 @@ def mimic_step(s):
     d = 0.35
     return add(thump(110, d, s=s) * 0.5, bp(noise(d, s), 300, 2000) * env(int(d * SR), 0.002, 0.1) * 0.3)
 
+def formant_whisper(pitch, d, s=0, sr=SR):
+    """The same syllables as formant_voice(pitch, d, s) (same random draws), breathed instead of voiced."""
+    r = rng(s)
+    n = int(d * sr)
+    r.normal(0, 0.0004, n)                       # keep the generator in step with formant_voice
+    src = noise(d, s + 1, sr)
+    vowels = [(700, 1200), (400, 2000), (300, 900), (550, 1700), (350, 2300)]
+    seg = sr // 7
+    out = np.zeros(n)
+    for k in range(0, n, seg):
+        f1, f2 = vowels[r.integers(0, len(vowels))]
+        chunk = src[k:k + seg]
+        if len(chunk) < 64: break
+        y = bp(chunk, f1 * 0.7, f1 * 1.4, sr) + 0.8 * bp(chunk, f2 * 0.8, f2 * 1.3, sr)
+        e = np.sin(np.linspace(0, np.pi, len(chunk))) ** 0.7
+        if r.random() < 0.15: e *= 0.1
+        out[k:k + len(chunk)] = y * e
+    return out
+
+# A Mimic's calls: six short babbled lines. Each comes as a clear (voiced) layer and a breathy layer with the
+# same syllables; the client blends them by the imitated player's own opt-in "breathiness" and pitches them.
+MIMIC_CALL_LEN = [0.8, 1.0, 1.2, 0.9, 0.7, 1.3]
+
+def mimic_call(i, breath):
+    d = MIMIC_CALL_LEN[i]
+    y = formant_whisper(170, d, 7000 + i) if breath else formant_voice(170, d, 7000 + i, rough=0.03)
+    return reverb(fade(y, 0.02, 0.15), 0.25, 1.2, s=7000 + i)
+
 V = 3  # variants for frequently-heard sounds
 
 SFX = {
@@ -649,6 +677,8 @@ SFX = {
     'life.lost': (life_lost, 1), 'life.game_over': (game_over, 1),
     'entity.mimic.voice': (lambda s: formant_voice(180, 1.1, s, rough=0.05), 6), 'entity.mimic.reveal': (mimic_reveal, 2),
     'entity.mimic.consume': (mimic_consume, 1), 'entity.mimic.step': (mimic_step, V),
+    **{f'entity.mimic.call.{i}': ((lambda s, i=i: mimic_call(i, False)), 1) for i in range(6)},
+    **{f'entity.mimic.breath.{i}': ((lambda s, i=i: mimic_call(i, True)), 1) for i in range(6)},
     'voice.iris': (lambda s: formant_voice(260, 1.2, s, rough=0.1), 4), 'voice.entity': (lambda s: np.tanh(creature_voice(s, 50, 1.6, rough=3.0, low=100, growl=0.6) * 2), 4),
 }
 

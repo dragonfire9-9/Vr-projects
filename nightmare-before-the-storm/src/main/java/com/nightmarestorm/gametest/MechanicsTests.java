@@ -91,13 +91,15 @@ public final class MechanicsTests {
             ModAttachments.of(sp).cinematicTicks = 0;
             sp.invulnerableTime = 0;
             sp.hurt(h.getLevel().damageSources().generic(), 6f);
-            h.assertTrue(sp.getHealth() < before, "player could not be hurt after the cinematic");
+            h.assertTrue(sp.getHealth() < before, "player could not be hurt after the cinematic (hp " + sp.getHealth() + "/" + before
+                    + ", mode " + sp.gameMode.getGameModeForPlayer() + ", difficulty " + h.getLevel().getDifficulty() + ", inv " + sp.invulnerableTime + ")");
             h.succeed();
         });
     }
 
     /** Each survival death during the campaign burns one shared life; the last one ends the game. */
-    @GameTest(template = FLOOR, timeoutTicks = 100)
+    // Its own batch: a real GAME OVER turns every other player (other tests' mock players too) into a spectator.
+    @GameTest(template = FLOOR, timeoutTicks = 100, batch = "lives")
     public static void deathsSpendSharedLives(GameTestHelper h) {
         var d = com.nightmarestorm.story.CampaignData.get(h.getLevel().getServer().overworld());
         var chapter = d.chapter;
@@ -134,6 +136,74 @@ public final class MechanicsTests {
             d.lives = lives;
             d.gameOver = over;
         }
+        h.succeed();
+    }
+
+    /**
+     * A Mimic dissolves on schedule, counted from when it appeared: handing it a new victim halfway through
+     * does not buy it more time. (Its victims stand still facing away, so nothing else ends it early.)
+     */
+    @GameTest(template = FLOOR, timeoutTicks = 800, batch = "mimic")
+    public static void mimicLeavesOnSchedule(GameTestHelper h) {
+        ServerPlayer first = h.makeMockServerPlayerInLevel();
+        ServerPlayer second = h.makeMockServerPlayerInLevel();
+        net.minecraft.world.phys.Vec3 at = h.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 1, 2.5));
+        first.teleportTo(h.getLevel(), at.x, at.y, at.z + 12, 0, 0);
+        second.teleportTo(h.getLevel(), at.x + 1, at.y, at.z + 12, 0, 0);
+        var m = com.nightmarestorm.core.ModEntities.MIMIC.get().create(h.getLevel());
+        h.assertTrue(m != null, "no mimic");
+        m.moveTo(at.x, at.y, at.z, 0, 0);
+        m.setVictim(first.getUUID());
+        m.setDisguise(com.nightmarestorm.story.Friend.MARA);
+        m.setPersonality(com.nightmarestorm.entity.creature.Mimic.Personality.SHY);
+        m.setInvulnerable(true);   // the test arena is cramped; only the clock is under test
+        h.getLevel().addFreshEntity(m);
+        int life = m.lifetimeTicks();
+        long[] born = new long[1];
+        h.runAtTickTime(5, () -> born[0] = m.bornAt());
+        h.runAtTickTime(life / 2, () -> {
+            h.assertTrue(m.setVictim(second.getUUID()), "could not hand the mimic a new victim");
+            h.assertTrue(m.bornAt() == born[0], "changing the victim reset the clock");
+        });
+        h.runAtTickTime(life - 30, () -> h.assertTrue(!m.isRemoved() && m.stage() != com.nightmarestorm.entity.creature.Mimic.Stage.DESPAWN,
+                "mimic left early, in " + m.stage() + " (" + m.getRemovalReason() + ")"));
+        h.runAtTickTime(life + com.nightmarestorm.entity.creature.Mimic.DESPAWN_TICKS + 15, () -> {
+            h.assertTrue(m.isRemoved(), "mimic outlived its time, still " + m.stage());
+            h.succeed();
+        });
+    }
+
+    /** A Mimic never wears the person it is after, and once dressed it cannot change who it is. */
+    @GameTest(template = FLOOR)
+    public static void mimicNeverWearsItsVictim(GameTestHelper h) {
+        ServerPlayer a = h.makeMockServerPlayerInLevel(), b = h.makeMockServerPlayerInLevel(), c = h.makeMockServerPlayerInLevel();
+        var m = com.nightmarestorm.core.ModEntities.MIMIC.get().create(h.getLevel());
+        m.setVictim(a.getUUID());
+        h.assertTrue(!m.setDisguise(a.getUUID()), "wore its own victim");
+        h.assertTrue(m.setDisguise(b.getUUID()), "could not wear a teammate");
+        h.assertTrue(!m.setDisguise(c.getUUID()), "changed disguise after choosing one");
+        h.assertTrue(!m.setDisguise(com.nightmarestorm.story.Friend.IRIS), "changed disguise to a friend after choosing one");
+        h.assertTrue(!m.setVictim(b.getUUID()), "made the worn player its victim");
+        for (int i = 0; i < 64; i++) {
+            var pick = com.nightmarestorm.events.MimicDirector.chooseTeammate(a, h.getLevel().getRandom());
+            h.assertTrue(pick.isPresent() && pick.get() != a, "picked the victim as the disguise");
+        }
+        m.discard();
+        h.succeed();
+    }
+
+    /** No voice is imitated without the player's own opt-in; withdrawing it, or garbage values, leaves none. */
+    @GameTest(template = FLOOR)
+    public static void mimicVoiceNeedsConsent(GameTestHelper h) {
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        h.assertTrue(com.nightmarestorm.events.MimicDirector.voiceFor(p.getUUID()).isEmpty(), "voice without consent");
+        com.nightmarestorm.events.MimicDirector.setVoicePrefs(p, new com.nightmarestorm.network.MimicVoicePrefsPayload(true, 0.3f, 2f));
+        var v = com.nightmarestorm.events.MimicDirector.voiceFor(p.getUUID());
+        h.assertTrue(v.isPresent() && v.get().pitch() == 0.3f && v.get().timbre() == 1f, "opt-in not honoured (or not clamped)");
+        com.nightmarestorm.events.MimicDirector.setVoicePrefs(p, new com.nightmarestorm.network.MimicVoicePrefsPayload(false, 0.3f, 0.5f));
+        h.assertTrue(com.nightmarestorm.events.MimicDirector.voiceFor(p.getUUID()).isEmpty(), "opting out kept the voice");
+        com.nightmarestorm.events.MimicDirector.setVoicePrefs(p, new com.nightmarestorm.network.MimicVoicePrefsPayload(true, Float.NaN, 0.5f));
+        h.assertTrue(com.nightmarestorm.events.MimicDirector.voiceFor(p.getUUID()).isEmpty(), "accepted a broken voice");
         h.succeed();
     }
 

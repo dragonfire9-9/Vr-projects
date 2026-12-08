@@ -25,6 +25,10 @@ public final class ModNetwork {
         r.playToClient(PlayerSyncPayload.TYPE, PlayerSyncPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onPlayerSync(p)));
         r.playToClient(BossInfoPayload.TYPE, BossInfoPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onBossInfo(p)));
         r.playToClient(LifePayload.TYPE, LifePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onLives(p)));
+        r.playToClient(MimicCallPayload.TYPE, MimicCallPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onMimicCall(p)));
+        r.playToServer(MimicVoicePrefsPayload.TYPE, MimicVoicePrefsPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.nightmarestorm.events.MimicDirector.setVoicePrefs(sp, p);
+        }));
         r.playToServer(RestartCampaignPayload.TYPE, RestartCampaignPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.nightmarestorm.story.Lives.requestRestart(sp);
         }));

@@ -46,6 +46,9 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<CrimsonHound>> CRIMSON_HOUND = mob("crimson_hound", CrimsonHound::new, 1.0f, 1.0f, 8);
     public static final DeferredHolder<EntityType<?>, EntityType<HollowSquire>> HOLLOW_SQUIRE = mob("hollow_squire", HollowSquire::new, 0.7f, 2.1f, 8);
     public static final DeferredHolder<EntityType<?>, EntityType<StormWraith>> STORM_WRAITH = mob("storm_wraith", StormWraith::new, 0.8f, 1.6f, 8);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.nightmarestorm.entity.creature.Mimic>> MIMIC = ENTITIES.register("mimic",
+            () -> EntityType.Builder.of(com.nightmarestorm.entity.creature.Mimic::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f)
+                    .clientTrackingRange(10).build("mimic"));
 
     // Bosses
     public static final DeferredHolder<EntityType<?>, EntityType<Widow>> WIDOW = boss("widow", Widow::new, 1.4f, 3.2f);
@@ -92,6 +95,7 @@ public final class ModEntities {
         e.put(CRIMSON_HOUND.get(), CrimsonHound.createAttributes().build());
         e.put(HOLLOW_SQUIRE.get(), HollowSquire.createAttributes().build());
         e.put(STORM_WRAITH.get(), StormWraith.createAttributes().build());
+        e.put(MIMIC.get(), com.nightmarestorm.entity.creature.Mimic.createAttributes().build());
         e.put(WIDOW.get(), Widow.createAttributes().build());
         e.put(WIDOW_REFLECTION.get(), WidowReflection.createAttributes().build());
         e.put(HOLLOW_KING.get(), HollowKing.createAttributes().build());

@@ -986,6 +986,102 @@
    }
   ]
  },
+ "entity.mimic.call.0": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.call.0",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/call/0"
+   }
+  ]
+ },
+ "entity.mimic.call.1": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.call.1",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/call/1"
+   }
+  ]
+ },
+ "entity.mimic.call.2": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.call.2",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/call/2"
+   }
+  ]
+ },
+ "entity.mimic.call.3": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.call.3",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/call/3"
+   }
+  ]
+ },
+ "entity.mimic.call.4": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.call.4",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/call/4"
+   }
+  ]
+ },
+ "entity.mimic.call.5": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.call.5",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/call/5"
+   }
+  ]
+ },
+ "entity.mimic.breath.0": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.breath.0",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/breath/0"
+   }
+  ]
+ },
+ "entity.mimic.breath.1": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.breath.1",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/breath/1"
+   }
+  ]
+ },
+ "entity.mimic.breath.2": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.breath.2",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/breath/2"
+   }
+  ]
+ },
+ "entity.mimic.breath.3": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.breath.3",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/breath/3"
+   }
+  ]
+ },
+ "entity.mimic.breath.4": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.breath.4",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/breath/4"
+   }
+  ]
+ },
+ "entity.mimic.breath.5": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.breath.5",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/breath/5"
+   }
+  ]
+ },
  "voice.iris": {
   "subtitle": "subtitles.nightmarestorm.voice.iris",
   "sounds": [
