@@ -353,7 +353,7 @@ public final class CampaignDirector {
     }
 
     private static <T extends NightmareBoss> T findBoss(ServerLevel level, Class<T> type, BlockPos c, double r) {
-        List<T> l = level.getEntitiesOfClass(type, new AABB(c).inflate(r));
+        List<T> l = level.getEntitiesOfClass(type, new AABB(c).inflate(r), NightmareBoss::isCampaignBoss);
         return l.isEmpty() ? null : l.get(0);
     }
 
@@ -362,6 +362,7 @@ public final class CampaignDirector {
         if (boss == null) return;
         boss.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         boss.setArena(arena, radius);
+        boss.markCampaignBoss();
         boss.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
         level.addFreshEntity(boss);
         level.sendParticles(ModParticles.ENERGY_BURST.get(), boss.getX(), boss.getY() + 1.5, boss.getZ(), 60, 1, 1.5, 1, 0.1);

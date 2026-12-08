@@ -284,9 +284,11 @@ def widow(ident='widow', glassy=False):
     body.cube([-5, -16, -3.5], [10, 16, 7], dress, front=emblem('#6a6070'))
     head = sk.bone('head', 'body', [0, -16, 0])
     head.cube([-4, -9, -4], [8, 9, 8], skin, front=face)
-    veil = sk.bone('veil', 'head', [0, -26, 0])
-    veil.cube([-5, -1, -5], [10, 14, 10], lace)
-    veil.cube([-6, -2, -6], [12, 2, 12], dress)
+    veil = sk.bone('veil', 'head', [0, -23, 0])
+    veil.cube([-6, -1, -6], [12, 1, 12], dress)          # hat brim
+    veil.cube([-3, -4, -3], [6, 3, 6], dress)            # crown of the mourning hat
+    veil.cube([-5, 0, 0], [10, 18, 5], lace)             # lace drape down her back
+    veil.cube([-4.5, 0, -4.6], [9, 3, 1], lace)          # short fringe over the brow; the face stays visible
     for side, sx in (('right', -1), ('left', 1)):
         up = sk.bone('arm_' + side, 'body', [sx * 6.5, -15, 0], (0, 0, sx * 6))
         up.cube([-1.5, -1, -1.5], [3, 14, 3], dress)

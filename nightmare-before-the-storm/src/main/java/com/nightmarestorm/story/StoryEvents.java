@@ -27,7 +27,7 @@ import java.util.List;
 public final class StoryEvents {
 
     public static void onBossDefeated(NightmareBoss boss) {
-        if (!(boss.level() instanceof ServerLevel level)) return;
+        if (!(boss.level() instanceof ServerLevel level) || !boss.isCampaignBoss()) return;
         CampaignData data = CampaignData.get(level);
         BlockPos arena = boss.arenaCenter();
         List<ServerPlayer> present = level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(64));
@@ -52,7 +52,7 @@ public final class StoryEvents {
     }
 
     public static void onBossAbandoned(NightmareBoss boss) {
-        if (!(boss.level() instanceof ServerLevel level)) return;
+        if (!(boss.level() instanceof ServerLevel level) || !boss.isCampaignBoss()) return;
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(96))) {
             p.displayClientMessage(Component.translatable("story.nightmarestorm.boss_waits", boss.getDisplayName()).withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
         }
@@ -60,7 +60,7 @@ public final class StoryEvents {
 
     /** At 10% the Stormbringer stops fighting the player. Mara holds its heart. */
     public static void onStormFinale(Stormbringer boss) {
-        if (!(boss.level() instanceof ServerLevel level)) return;
+        if (!(boss.level() instanceof ServerLevel level) || !boss.isCampaignBoss()) return;
         BlockPos arena = boss.arenaCenter();
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(80))) {
             Cinematics.play(p, "mara_sacrifice", Vec3.atBottomCenterOf(arena), 90f);

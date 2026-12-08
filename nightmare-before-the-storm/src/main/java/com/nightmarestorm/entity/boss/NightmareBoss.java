@@ -108,6 +108,12 @@ public abstract class NightmareBoss extends Monster implements Supernatural, Inj
         entityData.set(DATA_ACTION, (actionSeq << 8) | (action & 0xFF));
     }
 
+    /** True only for bosses the campaign spawned; bosses from eggs or commands never move the story. */
+    private boolean campaignBoss;
+
+    public boolean isCampaignBoss() { return campaignBoss; }
+    public void markCampaignBoss() { campaignBoss = true; }
+
     public void setArena(BlockPos center, int radius) {
         arenaCenter = center;
         arenaRadius = radius;
@@ -318,6 +324,7 @@ public abstract class NightmareBoss extends Monster implements Supernatural, Inj
         super.addAdditionalSaveData(tag);
         if (arenaCenter != null) tag.putLong("arena", arenaCenter.asLong());
         tag.putInt("arenaRadius", arenaRadius);
+        tag.putBoolean("campaignBoss", campaignBoss);
     }
 
     @Override
@@ -325,6 +332,7 @@ public abstract class NightmareBoss extends Monster implements Supernatural, Inj
         super.readAdditionalSaveData(tag);
         if (tag.contains("arena")) arenaCenter = BlockPos.of(tag.getLong("arena"));
         if (tag.contains("arenaRadius")) arenaRadius = tag.getInt("arenaRadius");
+        campaignBoss = tag.getBoolean("campaignBoss");
         if (hasCustomName()) bossBar.setName(getDisplayName());
     }
 }

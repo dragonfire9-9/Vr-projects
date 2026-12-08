@@ -88,7 +88,7 @@ def gen_textures():
     mb = ramp(value_noise(S, S, 8, 26, 3) * 0.5 + 0.4, ['#b8b2aa', '#d0cac2', '#e4e0da'])
     vein = value_noise(S, S, 4, 27, 2)
     mb[(vein > 0.48) & (vein < 0.52), :3] = hexc('#7a746e')[:3]
-    tex('cracked_marble', cracks(mb, 28, 3, '#3a3634', 10))
+    tex('cracked_marble', cracks(mb, 28, 1, '#8a847c', 6))
     sl = ramp(value_noise(S, S, 4, 29, 3), ['#26282c', '#33363b', '#41454b'])
     for y in (0, 5, 10):
         for x in range(S):
@@ -199,12 +199,12 @@ def gen_textures():
     for y in range(S):
         for x in range(S):
             lg[y, x] = ramp(np.array([0.3 + 0.4 * bark[(y // 3) % S, x] + 0.2 * (x % 4 == 0)]), ['#2a2622', '#45403a', '#5a544c', '#6e675e'])[0]
-    tex('deadwood_log', cracks(lg, 53, 2, '#14110e', 6))
+    tex('deadwood_log', cracks(lg, 53, 1, '#2e2a26', 4))
     lt = canvas(S, S)
     for y in range(S):
         for x in range(S):
             d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-            lt[y, x] = hexc('#45403a') if d > 6.8 else (hexc('#8a7e6e') if int(d) % 2 == 0 else hexc('#a29682'))
+            lt[y, x] = hexc('#45403a') if d > 6.8 else (hexc('#7a6f62') if int(d) % 2 == 0 else hexc('#857a6c'))
     tex('deadwood_log_top', lt)
     tex('deadwood_planks', tile_planks(S, S, ['#4a453e', '#5e5850', '#726b62', '#857d72'], 54))
     tex('drowned_planks', speckle(tile_planks(S, S, ['#1e2a26', '#2c3a34', '#3a4a42', '#4a5a50'], 55), 56, '#5a7a50', 0.08, 0.7))
