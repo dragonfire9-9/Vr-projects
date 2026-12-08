@@ -91,7 +91,15 @@ public abstract class BuildContext {
         for (int x = x1; x <= x2; x++)
             for (int y = y1; y <= y2; y++)
                 for (int z = z1; z <= z2; z++)
-                    if (random.nextFloat() < chance && !get(x, y, z).isAir()) set(x, y, z, replacement);
+                    if (random.nextFloat() < chance && decayable(get(x, y, z))) set(x, y, z, replacement);
+    }
+
+    /** Weathering never eats what the player needs to use: ladders, doors, containers and the like. */
+    private static boolean decayable(BlockState s) {
+        if (s.isAir() || s.hasBlockEntity()) return false;
+        if (s.is(net.minecraft.tags.BlockTags.CLIMBABLE) || s.is(net.minecraft.tags.BlockTags.DOORS)
+                || s.is(net.minecraft.tags.BlockTags.TRAPDOORS) || s.is(net.minecraft.tags.BlockTags.BEDS)) return false;
+        return !(s.getBlock() instanceof com.nightmarestorm.block.VigilLanternBlock);
     }
 
     public void stairs(int x, int y, int z, Block stair, Direction facing, boolean upsideDown) {
