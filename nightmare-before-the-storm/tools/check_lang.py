@@ -37,7 +37,8 @@ for f, t in re.findall(r'friendSays\([a-z]+, Friend\.([A-Z]+), "([a-z_.]+)"\)', 
 for i in range(8): need(f'horror.nightmarestorm.whisper.{i}')
 for i in range(24): need(f'credits.nightmarestorm.line.{i}')
 for k in re.findall(r'"objective\.nightmarestorm\.[a-z_]+"', java): need(k.strip('"'))
-for k in re.findall(r'status\([^"]*"([a-z_]+)"', java): need(f'hud.nightmarestorm.{k}')
+for k in re.findall(r'status\([^"]*"([a-z_]+)"', java):
+    if not k.endswith('_'): need(f'hud.nightmarestorm.{k}')
 for l in ('right_arm', 'left_arm', 'legs'): need(f'injury.nightmarestorm.severed.{l}'); need(f'hud.nightmarestorm.severed_{l}')
 for k in ('ashgrave', 'widow', 'storm'): need(f'block.nightmarestorm.sealed_gate.locked.{k}')
 for s in ('guests', 'widow', 'king', 'storm', 'edmund', 'landscape'): need(f'painting.nightmarestorm.{s}')
