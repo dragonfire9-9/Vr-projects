@@ -26,6 +26,8 @@ public final class CathedralBlueprint implements Blueprint {
     public static final BlockPos NAVE_CENTER = new BlockPos(-2, 1, 0);
     public static final BlockPos ENTRANCE = new BlockPos(-50, 1, 0);
     public static final BlockPos ROSE_WINDOW = new BlockPos(41, 20, 0);
+    /** (y, z) of the light blocks behind the rose window, on the nave side. */
+    public static final int[][] WINDOW_LIGHTS = {{20, 0}, {14, -5}, {14, 5}, {26, -5}, {26, 5}, {20, -8}, {20, 8}};
     public static final int[][] BRAZIERS = {{-22, -5}, {-22, 5}, {12, -5}, {12, 5}};
     public static final int NAVE_MIN_X = -42, NAVE_MAX_X = 39, NAVE_HALF_Z = 11;
 
@@ -95,6 +97,9 @@ public final class CathedralBlueprint implements Blueprint {
                 if ((Math.abs(z) + Math.abs(y - 20)) % 5 == 0 && d > 2) g = ModBlocks.CARVED_CATHEDRAL_STONE.get().defaultBlockState();
                 c.set(41, y, z, g);
             }
+        // Hidden lights just inside the glass, so the window reads from the nave through the gloom.
+        for (int[] l : WINDOW_LIGHTS)
+            c.set(40, l[0], l[1], net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 11));
         // Throne dais.
         for (int s = 0; s < 3; s++) c.fill(28 + s * 2, 1 + s, -6 + s, 40, 1 + s, 6 - s, ModBlocks.CATHEDRAL_BRICKS.get().defaultBlockState());
         c.fill(36, 4, -2, 38, 4, 2, ModBlocks.CATHEDRAL_STONE.get().defaultBlockState());

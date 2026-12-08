@@ -102,8 +102,11 @@ def gen_textures():
     for y in range(1, 15):
         for x in range(1, 15):
             gl[y, x] = np.array([0.55, 0.58, 0.5, 0.18 + 0.45 * max(0, smear[y, x] - 0.45)])
-    for i in range(3, 7):
-        px(gl, i, 13 - i, '#ffffff', 0.35)
+    # A faint, broken glint and a few grime specks — anything stronger tiles into a visible grid on a wall.
+    for i, a in zip(range(3, 8), (0.10, 0.16, 0.0, 0.12, 0.07)):
+        if a: px(gl, i, 13 - i, '#ffffff', a)
+    for (x, y) in ((10, 4), (11, 9), (5, 10), (12, 12)):
+        px(gl, x, y, '#2a2620', 0.25)
     tex('grimy_glass', gl)
 
     # Portrait frame and paintings.
@@ -158,7 +161,8 @@ def gen_textures():
     tex('rift_frame', blend(rf, shade(runes(38, '#5a3a7a'), 1)))
     tex('rift_frame_runes', runes(38, '#d8a0ff'))
     cs = ramp(value_noise(S, S, 4, 39, 3) * 0.6 + 0.2, ['#5a5650', '#6e6a62', '#827d74'])
-    tex('cathedral_stone', cracks(cs, 40, 1))
+    # No crack: a single feature on a plain stone tiles into an obvious grid across a wall.
+    tex('cathedral_stone', speckle(cs, 40, '#4e4a44', 0.05, 0.6))
     tex('cathedral_bricks', tile_bricks(S, S, ['#57534c', '#6a665e', '#7c7870'], '#34312c', 41, bw=8, bh=8))
     cc = ramp(value_noise(S, S, 4, 42, 2) * 0.5 + 0.25, ['#4a4640', '#5e5a52', '#6e6a62'])
     for i in range(S):
@@ -375,6 +379,8 @@ CUBE_ALL = ['ashgrave_planks', 'ashgrave_floorboards', 'ashgrave_panel', 'ashgra
             'ashgrave_bricks', 'ashgrave_tiles', 'cracked_marble', 'ashgrave_slate', 'pale_soil', 'ashen_dirt',
             'deadwood_planks', 'drowned_planks', 'silt', 'cathedral_stone', 'cathedral_bricks', 'crimson_rock',
             'crimson_crust', 'veined_crimson_rock']
+RANDOM_ROTATION = {'cracked_marble', 'ashgrave_slate', 'pale_soil', 'ashen_dirt', 'silt', 'cathedral_stone', 'crimson_rock',
+                   'crimson_crust', 'veined_crimson_rock'}
 GLASS = ['grimy_glass', 'crimson_stained_glass', 'violet_stained_glass', 'storm_glass']
 PILLARS = {'deadwood_log': ('deadwood_log', 'deadwood_log_top'), 'cathedral_pillar': ('cathedral_pillar', 'cathedral_pillar_top'),
            'storm_basalt': ('storm_basalt', 'storm_basalt_top')}
@@ -446,7 +452,12 @@ def stairs_state(name, base):
 def gen_models():
     for n in CUBE_ALL:
         model(n, {'parent': 'minecraft:block/cube_all', 'textures': {'all': b(n)}})
-        state(n, {'variants': {'': {'model': b(n)}}})
+        if n in RANDOM_ROTATION:
+            # Natural stone and soil: random rotations (and upside-down flips for the sides) break up tiling.
+            state(n, {'variants': {'': [{'model': b(n), **({'x': x} if x else {}), **({'y': y} if y else {})}
+                                        for x in (0, 180) for y in (0, 90, 180, 270)]}})
+        else:
+            state(n, {'variants': {'': {'model': b(n)}}})
         item_model(n, b(n))
     for n in GLASS:
         model(n, {'parent': 'minecraft:block/cube_all', 'render_type': 'minecraft:translucent', 'textures': {'all': b(n)}})

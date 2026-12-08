@@ -30,6 +30,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = NightmareStorm.MODID)
 public final class InjuryEvents {
 
+    /** The camera is not the player's during a cinematic, so nothing may hurt them while it plays. */
+    @SubscribeEvent
+    public static void onIncoming(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp && ModAttachments.of(sp).cinematicTicks > 0
+                && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setCanceled(true);
+        }
+    }
+
     @SubscribeEvent
     public static void onDamaged(LivingDamageEvent.Post event) {
         LivingEntity victim = event.getEntity();

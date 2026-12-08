@@ -1,7 +1,40 @@
 {
   "variants": {
-    "": {
-      "model": "nightmarestorm:block/cracked_marble"
-    }
+    "": [
+      {
+        "model": "nightmarestorm:block/cracked_marble"
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "y": 270
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "x": 180
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/cracked_marble",
+        "x": 180,
+        "y": 270
+      }
+    ]
   }
 }

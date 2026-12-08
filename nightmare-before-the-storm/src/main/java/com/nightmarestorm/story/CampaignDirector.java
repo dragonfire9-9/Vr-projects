@@ -483,8 +483,9 @@ public final class CampaignDirector {
         BlockPos throne = CampaignData.cathedralWorld(CathedralBlueprint.THRONE);
         BlockPos nave = CampaignData.cathedralWorld(CathedralBlueprint.NAVE_CENTER);
         Vec3 a = Vec3.atBottomCenterOf(throne);
-        stageFriend(level, Friend.MARA, a, 90f, -1.8, 15);
-        stageFriend(level, Friend.IRIS, a, 90f, 1.8, 14);
+        // At the foot of the dais: in the late close shots, between the camera and the throne.
+        stageFriend(level, Friend.MARA, a, 90f, -2.6, 5);
+        stageFriend(level, Friend.IRIS, a, 90f, 2.4, 5.5);
         bossIntro(level, data, "king_intro", throne, 90f, 70, () -> spawnBoss(level, ModEntities.HOLLOW_KING.get(), throne, nave, 42));
         InjuryEvents.sync(sp);
     }

@@ -87,6 +87,7 @@ public final class ClientEvents {
         if (start < 0 && dread > 0.5f) { start = 0; end = far; }
         if (start < 0) return;
         end *= 1f - 0.35f * Mth.clamp(dread, 0, 1);         // fear closes the world in
+        if (com.nightmarestorm.client.cine.CinematicPlayer.active()) { start *= 1.5f; end *= 1.8f; }   // the camera's lens sees further than the player's eyes
         if (e.getMode() == FogRenderer.FogMode.FOG_SKY) { start = 0; end = Math.min(far, end * 1.2f); }
         e.setNearPlaneDistance(start);
         e.setFarPlaneDistance(Math.max(start + 4, end));
