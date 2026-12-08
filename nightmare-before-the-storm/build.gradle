@@ -35,6 +35,8 @@ neoForge {
         }
         gameTestServer {
             type = "gameTestServer"
+            // Its own directory, so tests can run while a dev server holds run/world.
+            gameDirectory = project.file('run-gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         configureEach {

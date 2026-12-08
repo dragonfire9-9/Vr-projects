@@ -63,10 +63,30 @@ Delivery: cinematic camera sequences, subtitle dialogue, collectible **Manuscrip
 | `client.audio` | `AmbienceDirector` (non-repeating ambient scheduling, silences), `MusicDirector` (intensity-layered music). |
 | `client.ui` | Dialogue/subtitle overlay, cinematic letterbox, boss bars, injury HUD, document reader, title-screen dressing, loading overlay. |
 | `mixin` | Camera override, player model micro-animation hook. |
-| `gametest` | Automated GameTests run by `runGameTestServer`. |
+| `gametest` | Automated GameTests (`MechanicsTests`) run by `./gradlew runGameTestServer` in its own `run-gametest/` directory. |
 
 ## 4. Known limitations (documented, not silently dropped)
 * **Shaders:** "Volumetric" fog is approximated with layered distance fog, height-tinted colour and mist-bank particles; true ray-marched volumetrics would require Iris/Oculus or a core-shader replacement that breaks other mods. Bloom is approximated by a bright-pass + blur post shader.
 * **Limb separation** is rendered as a *spectral* (translucent, glowing) limb drifting from the body — never gore — and can be disabled in config.
 * **Voice acting:** dialogue is delivered as subtitles with synthesised vocal "murmur" cues; no recorded voice lines.
 * **Textures, models and sounds are procedurally authored** by the asset pipeline rather than hand-painted; the pipeline is deterministic and editable.
+* **Audio was never heard in testing.** The headless test machine has no sound device (OpenAL fails to open), so every sound event is registered and fires, but mix, volume and timing are unverified by ear.
+* **Fog and darkness are tuned on one setup** (render distance 6, default gamma). The Drowned Village sea fog in particular is very heavy; `fogDistance` in the client config scales it.
+* **Single-player playtested.** Multiplayer code paths (per-player cinematics, shared campaign state, boss bars) were written to be multiplayer-safe but were only exercised with one player.
+* **Arena entrances have a one-block step.** The Eye of the Storm's floor sits a block above the surrounding ground; players jump in at the gate.
+
+## 5. Verification
+
+### Automated (`./gradlew runGameTestServer`): 6/6 passing
+| Test | What it proves |
+|---|---|
+| `oathBrazierSnuffsAndBurns` | Using a lit Oath Brazier puts it out and costs the user health. |
+| `stormSpireChargeExpires` | A charged storm spire stays charged for its window, then goes dark by itself. |
+| `bleedingHalvesHealing` | The Bleeding effect halves incoming healing. |
+| `cinematicProtectsPlayer` | Players can't be hurt during a cinematic, and can be again afterwards. |
+| `storyItemsAreKept` | Story items survive death; food and medical supplies don't. |
+| `decaySparesFunctionalBlocks` | Blueprint weathering never eats ladders, chests or vigil lanterns. |
+
+### Manual playthrough (real client, real mouse and keyboard input)
+The whole campaign was played from a fresh world to the credits: prologue and lantern hand-off; study chest, key and journal; rift cinematic and portal; Forgotten Forest; the Widow (candelabra wards, phase transitions, death cinematic); Drowned Village; the Hollow King (brazier burns, relighting, Iris's window); Vigil Lantern checkpoints; the observatory climb and Fragment of Wrath; forging the Storm Sigil; unsealing the Eye; the Stormbringer (luring lightning onto spires to break the ward); the ending, epilogue and credits.
+Boss kills in that run used console damage to save time; the mechanics that gate damage (wards, spires, braziers) were exercised by hand.

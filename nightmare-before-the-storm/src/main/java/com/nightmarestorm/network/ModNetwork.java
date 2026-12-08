@@ -30,7 +30,9 @@ public final class ModNetwork {
         }));
     }
 
+    /** Sends to one player, skipping connections that never negotiated our channels (fake players, test mocks). */
     public static void send(ServerPlayer player, CustomPacketPayload payload) {
+        if (player.connection == null || !player.connection.hasChannel(payload)) return;
         PacketDistributor.sendToPlayer(player, payload);
     }
 

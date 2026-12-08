@@ -1,0 +1,130 @@
+package com.nightmarestorm.gametest;
+
+import com.nightmarestorm.NightmareStorm;
+import com.nightmarestorm.block.OathBrazierBlock;
+import com.nightmarestorm.block.StormSpireBlock;
+import com.nightmarestorm.core.ModAttachments;
+import com.nightmarestorm.core.ModBlocks;
+import com.nightmarestorm.core.ModEffects;
+import com.nightmarestorm.core.ModItems;
+import com.nightmarestorm.story.KeptItems;
+import com.nightmarestorm.world.blueprint.BuildContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Automated checks for the mechanics the campaign depends on. Run with {@code ./gradlew runGameTestServer}.
+ * Each test exercises the real block, item or event code inside a live server level.
+ */
+@GameTestHolder(NightmareStorm.MODID)
+@PrefixGameTestTemplate(false)
+public final class MechanicsTests {
+    private static final String FLOOR = "floor";
+    private static final BlockPos AT = new BlockPos(2, 1, 2);
+
+    /** Using a lit Oath Brazier snuffs it (breaking the Hollow King's ward) and burns the user. */
+    @GameTest(template = FLOOR)
+    public static void oathBrazierSnuffsAndBurns(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.OATH_BRAZIER.get().defaultBlockState().setValue(OathBrazierBlock.LIT, true));
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        float before = player.getHealth();
+        h.useBlock(AT, player);
+        h.assertTrue(!h.getBlockState(AT).getValue(OathBrazierBlock.LIT), "brazier still lit after use");
+        h.assertTrue(player.getHealth() < before, "snuffing the brazier did not burn the player");
+        h.succeed();
+    }
+
+    /** A storm spire charged by lightning stays charged for its window, then goes dark on its own. */
+    @GameTest(template = FLOOR, timeoutTicks = 300)
+    public static void stormSpireChargeExpires(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.STORM_SPIRE.get().defaultBlockState());
+        StormSpireBlock.charge(h.getLevel(), h.absolutePos(AT), true);
+        h.assertTrue(h.getBlockState(AT).getValue(StormSpireBlock.CHARGED), "spire did not charge");
+        h.runAfterDelay(200, () -> h.assertTrue(h.getBlockState(AT).getValue(StormSpireBlock.CHARGED), "spire discharged early"));
+        h.succeedWhen(() -> h.assertTrue(!h.getBlockState(AT).getValue(StormSpireBlock.CHARGED), "spire never discharged"));
+    }
+
+    /** Bleeding halves healing. */
+    @GameTest(template = FLOOR)
+    public static void bleedingHalvesHealing(GameTestHelper h) {
+        Pig pig = h.spawn(EntityType.PIG, AT);
+        pig.setHealth(2f);
+        pig.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200, 0, false, false));
+        pig.heal(4f);
+        h.assertTrue(Math.abs(pig.getHealth() - 4f) < 0.01f, "expected 4 health after a halved heal of 4, got " + pig.getHealth());
+        h.succeed();
+    }
+
+    /** Nothing ordinary hurts a player while a cinematic holds the camera; afterwards they are mortal again. */
+    @GameTest(template = FLOOR, timeoutTicks = 200)
+    public static void cinematicProtectsPlayer(GameTestHelper h) {
+        ServerPlayer sp = h.makeMockServerPlayerInLevel();
+        sp.setGameMode(GameType.SURVIVAL);
+        // Wait out vanilla's spawn invulnerability so only the cinematic rule is under test.
+        h.runAfterDelay(80, () -> {
+            float before = sp.getHealth();
+            ModAttachments.of(sp).cinematicTicks = 100;
+            sp.hurt(h.getLevel().damageSources().generic(), 6f);
+            h.assertTrue(sp.getHealth() == before, "player took damage during a cinematic");
+            ModAttachments.of(sp).cinematicTicks = 0;
+            sp.invulnerableTime = 0;
+            sp.hurt(h.getLevel().damageSources().generic(), 6f);
+            h.assertTrue(sp.getHealth() < before, "player could not be hurt after the cinematic");
+            h.succeed();
+        });
+    }
+
+    /** Story items survive death in the Otherworld; ordinary loot does not. */
+    @GameTest(template = FLOOR)
+    public static void storyItemsAreKept(GameTestHelper h) {
+        h.assertTrue(KeptItems.isKept(new ItemStack(ModItems.ANCIENT_LANTERN.get())), "lantern not kept");
+        h.assertTrue(KeptItems.isKept(new ItemStack(ModItems.FRAGMENT_OF_WRATH.get())), "fragment not kept");
+        h.assertTrue(!KeptItems.isKept(new ItemStack(Items.BREAD)), "bread kept");
+        h.assertTrue(!KeptItems.isKept(new ItemStack(ModItems.BANDAGE.get())), "bandage kept");
+        h.succeed();
+    }
+
+    /** Blueprint weathering replaces masonry but never ladders or containers. */
+    @GameTest(template = FLOOR)
+    public static void decaySparesFunctionalBlocks(GameTestHelper h) {
+        Map<BlockPos, BlockState> world = new HashMap<>();
+        BuildContext c = new BuildContext(BlockPos.ZERO, 1L) {
+            @Override protected void place(BlockPos p, BlockState s) { world.put(p.immutable(), s); }
+            @Override protected BlockState read(BlockPos p) { return world.getOrDefault(p, Blocks.AIR.defaultBlockState()); }
+            @Override protected void placeChest(BlockPos p, BlockState s, ResourceKey<LootTable> loot, List<ItemStack> items) { world.put(p.immutable(), s); }
+            @Override protected void spawn(BlockPos p, String kind) {}
+        };
+        c.set(0, 0, 0, Blocks.STONE_BRICKS.defaultBlockState());
+        c.set(1, 0, 0, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH));
+        c.set(2, 0, 0, Blocks.CHEST.defaultBlockState());
+        c.set(3, 0, 0, ModBlocks.VIGIL_LANTERN.get().defaultBlockState());
+        c.decay(0, 0, 0, 3, 0, 0, 1f, Blocks.COBBLESTONE.defaultBlockState());
+        h.assertTrue(world.get(new BlockPos(0, 0, 0)).is(Blocks.COBBLESTONE), "masonry did not weather");
+        h.assertTrue(world.get(new BlockPos(1, 0, 0)).is(Blocks.LADDER), "ladder weathered away");
+        h.assertTrue(world.get(new BlockPos(2, 0, 0)).is(Blocks.CHEST), "chest weathered away");
+        h.assertTrue(world.get(new BlockPos(3, 0, 0)).is(ModBlocks.VIGIL_LANTERN.get()), "vigil lantern weathered away");
+        h.succeed();
+    }
+
+    private MechanicsTests() {}
+}
