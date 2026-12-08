@@ -186,6 +186,11 @@ public abstract class NightmareBoss extends Monster implements Supernatural, Inj
     private void updateBossBar(ServerLevel level) {
         bossBar.setProgress(getHealth() / getMaxHealth());
         if (tickCount % 10 != 0) return;
+        // Players who died (a new object replaced them) or left this dimension are dropped from the bar,
+        // so they are added afresh — with a fresh client-side bar — when they come back.
+        for (ServerPlayer p : java.util.List.copyOf(bossBar.getPlayers())) {
+            if (p.isRemoved() || p.level() != level) bossBar.removePlayer(p);
+        }
         double r = arenaRadius + 24;
         for (ServerPlayer p : level.players()) {
             boolean near = p.distanceToSqr(Vec3.atCenterOf(arenaCenter())) < r * r;

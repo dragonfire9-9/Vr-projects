@@ -46,6 +46,12 @@ public final class CampaignData extends SavedData {
         setDirty();
     }
 
+    /** Debug/testing only (via {@code /nightmare chapter}): rewinding the story brings a friend back. */
+    void revive(Friend f) {
+        friendAlive[f.ordinal()] = true;
+        setDirty();
+    }
+
     public void advance(Chapter to) {
         if (to.ordinal() > chapter.ordinal() || to == Chapter.NOT_STARTED) {
             chapter = to;

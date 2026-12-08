@@ -56,6 +56,17 @@ public final class ClientEvents {
         PostEffects.close();
     }
 
+    /**
+     * Respawn gives the server a new player object, which every live boss re-adds to its bar; bars the
+     * client was shown before death are not always removed, so they are dropped here and the bosses that
+     * still exist announce themselves again within half a second.
+     */
+    @SubscribeEvent
+    public static void respawned(ClientPlayerNetworkEvent.Clone e) {
+        net.minecraft.client.Minecraft.getInstance().gui.getBossOverlay().reset();
+        BossBars.clear();
+    }
+
     // ---------------------------------------------------------------- fog
 
     @SubscribeEvent

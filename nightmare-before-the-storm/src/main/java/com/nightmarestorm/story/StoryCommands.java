@@ -59,10 +59,10 @@ public final class StoryCommands {
                                     Chapter ch = Chapter.byName(StringArgumentType.getString(c, "name"));
                                     CampaignData data = CampaignData.get(c.getSource().getLevel());
                                     data.forceChapter(ch);
-                                    // Friends lost before this chapter are marked lost.
-                                    if (ch.atLeast(Chapter.WIDOW_FIGHT) && data.alive(Friend.THEO)) data.kill(Friend.THEO);
-                                    if (ch.atLeast(Chapter.CRIMSON) && data.alive(Friend.IRIS)) data.kill(Friend.IRIS);
-                                    if (ch.atLeast(Chapter.ENDING) && data.alive(Friend.MARA)) data.kill(Friend.MARA);
+                                    // Friends are lost or present exactly as the story stands at this chapter.
+                                    setFate(data, Friend.THEO, ch.atLeast(Chapter.WIDOW_FIGHT));
+                                    setFate(data, Friend.IRIS, ch.atLeast(Chapter.CRIMSON));
+                                    setFate(data, Friend.MARA, ch.atLeast(Chapter.ENDING));
                                     for (ServerPlayer p : c.getSource().getServer().getPlayerList().getPlayers()) InjuryEvents.sync(p);
                                     c.getSource().sendSuccess(() -> Component.literal("Chapter set to " + ch), true);
                                     return 1;
@@ -77,6 +77,11 @@ public final class StoryCommands {
                         .then(Commands.argument("place", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(PLACES, b))
                                 .executes(c -> goTo(c.getSource(), StringArgumentType.getString(c, "place"))))));
+    }
+
+    private static void setFate(CampaignData data, Friend f, boolean lost) {
+        if (lost && data.alive(f)) data.kill(f);
+        else if (!lost && !data.alive(f)) data.revive(f);
     }
 
     private static int goTo(CommandSourceStack src, String place) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

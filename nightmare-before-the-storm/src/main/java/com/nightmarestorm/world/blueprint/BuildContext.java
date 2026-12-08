@@ -136,6 +136,7 @@ public abstract class BuildContext {
     public void entity(int x, int y, int z, String kind) { spawn(world(x, y, z), kind); }
 
     public boolean chance(float p) { return random.nextFloat() < p; }
+    public float random() { return random.nextFloat(); }
 
     public <T> T pick(List<T> options) { return options.get(random.nextInt(options.size())); }
 }

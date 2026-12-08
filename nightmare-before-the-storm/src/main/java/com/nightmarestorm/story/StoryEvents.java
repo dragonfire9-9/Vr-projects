@@ -32,7 +32,7 @@ public final class StoryEvents {
         BlockPos arena = boss.arenaCenter();
         List<ServerPlayer> present = level.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(64));
         if (boss instanceof Widow) {
-            drop(level, boss.position(), new ItemStack(ModItems.VEIL_KEY.get()), new ItemStack(ModItems.FRAGMENT_OF_GRIEF.get()), ModItems.tape("theo_tape_1"));
+            drop(level, boss.position(), new ItemStack(ModItems.VEIL_KEY.get()), new ItemStack(ModItems.FRAGMENT_OF_GRIEF.get()), ModItems.tape("theo_tape_1"), new ItemStack(ModItems.SPIRIT_BOX.get()));
             for (ServerPlayer p : present) Cinematics.play(p, "widow_death", Vec3.atBottomCenterOf(arena), 180f);
             data.once("widow_dead");
             data.advance(Chapter.DROWNED);

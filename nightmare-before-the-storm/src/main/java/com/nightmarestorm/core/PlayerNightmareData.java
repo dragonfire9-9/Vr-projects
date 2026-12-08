@@ -25,6 +25,8 @@ public final class PlayerNightmareData implements INBTSerializable<CompoundTag> 
     public final Map<String, Long> eventCooldowns = new HashMap<>();
     public long lastHorrorEvent;
     public final Set<String> lore = new HashSet<>();
+    /** Campaign items held through a death (see {@code KeptItems}); returned on respawn. */
+    public final java.util.List<net.minecraft.world.item.ItemStack> kept = new java.util.ArrayList<>();
     /** Ticks remaining in a server-driven cinematic (player is frozen and invulnerable). */
     public int cinematicTicks;
     public boolean dirty = true;
@@ -71,6 +73,9 @@ public final class PlayerNightmareData implements INBTSerializable<CompoundTag> 
         ListTag l = new ListTag();
         lore.forEach(s -> l.add(StringTag.valueOf(s)));
         t.put("lore", l);
+        ListTag k = new ListTag();
+        for (net.minecraft.world.item.ItemStack st : kept) if (!st.isEmpty()) k.add(st.save(provider));
+        t.put("kept", k);
         return t;
     }
 
@@ -86,6 +91,8 @@ public final class PlayerNightmareData implements INBTSerializable<CompoundTag> 
         lastHorrorEvent = t.getLong("lastEvent");
         lore.clear();
         for (Tag e : t.getList("lore", Tag.TAG_STRING)) lore.add(e.getAsString());
+        kept.clear();
+        for (Tag e : t.getList("kept", Tag.TAG_COMPOUND)) net.minecraft.world.item.ItemStack.parse(provider, e).ifPresent(kept::add);
         dirty = true;
     }
 }

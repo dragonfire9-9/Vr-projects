@@ -116,6 +116,12 @@ public final class CampaignDirector {
         ow.setWeatherParameters(0, 20 * 60 * 10, true, true);
         if (ow.getDayTime() % 24000 < 13000) ow.setDayTime(ow.getDayTime() - ow.getDayTime() % 24000 + 13500);
         BlockPos door = data.manorWorld(ManorBlueprint.FRONT_DOOR);
+        // The lawn becomes the world spawn, so a death in the prologue does not strand the player.
+        ow.setDefaultSpawnPos(door.south(7), 180f);
+        // Anything vanilla that wandered onto the grounds during the build is sent away quietly.
+        ow.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(data.manorOrigin).inflate(48),
+                m -> !NightmareStorm.MODID.equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getNamespace()))
+                .forEach(m -> m.discard());
         for (Friend f : Friend.values()) spawnFriend(ow, f, door.south(3 + f.ordinal()).east(f.ordinal() - 1), data);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.level() != ow) continue;
@@ -214,6 +220,14 @@ public final class CampaignDirector {
     private static void tickOverworld(ServerPlayer sp, CampaignData data) {
         if (!data.manorBuilt || data.manorOrigin == null) return;
         if (data.chapter == Chapter.PROLOGUE) {
+            // Mara's lantern: every player in the house gets one, including anyone who joins later.
+            // A lantern lost to a death in the prologue is replaced; Mara only says her line once.
+            if (sp.isAlive() && sp.server.getTickCount() % 40 == 0 && !has(sp, ModItems.ANCIENT_LANTERN.get())) {
+                ItemStack lantern = new ItemStack(ModItems.ANCIENT_LANTERN.get());
+                if (!sp.getInventory().add(lantern)) sp.drop(lantern, false);
+            }
+            // Mara's line waits until the intro has finished so it does not talk over the scene.
+            if (ModAttachments.of(sp).cinematicTicks <= 0 && data.once("lantern_" + sp.getUUID())) friendSays(sp, Friend.MARA, "trigger.lantern");
             if (near(sp, data.manorWorld(ManorBlueprint.HALL), 6) && data.once("trigger_hall")) friendSays(sp, Friend.MARA, "trigger.hall");
             if (near(sp, data.manorWorld(ManorBlueprint.STUDY), 5) && data.once("trigger_study")) friendSays(sp, Friend.THEO, "trigger.study");
             if (data.flag("rift_gate_open") && near(sp, data.manorWorld(ManorBlueprint.PORTAL_CHAMBER), 6) && data.once("rift_awake")) wakeRift(sp.server, data);
@@ -233,7 +247,7 @@ public final class CampaignDirector {
             }
             case WIDOW_FIGHT -> {
                 BlockPos c = CampaignData.mirrorManorWorld(ManorBlueprint.ARENA_CENTER);
-                if (nearFlat(sp, c, 13, 6) && !bossPending && findBoss(sp.serverLevel(), Widow.class, c, 40) == null) {
+                if (nearFlat(sp, c, 13, 6) && !bossPending && arenaLoaded(sp.serverLevel(), c, 40) && findBoss(sp.serverLevel(), Widow.class, c, 40) == null) {
                     spawnBoss(sp.serverLevel(), ModEntities.WIDOW.get(), c.north(10), c, ManorBlueprint.ARENA_RADIUS);
                 }
             }
@@ -246,7 +260,7 @@ public final class CampaignDirector {
             }
             case KING_FIGHT -> {
                 BlockPos c = CampaignData.cathedralWorld(CathedralBlueprint.NAVE_CENTER);
-                if (nearFlat(sp, c, 30, 8) && !bossPending && findBoss(sp.serverLevel(), HollowKing.class, c, 60) == null) {
+                if (nearFlat(sp, c, 30, 8) && !bossPending && arenaLoaded(sp.serverLevel(), c, 60) && findBoss(sp.serverLevel(), HollowKing.class, c, 60) == null) {
                     spawnBoss(sp.serverLevel(), ModEntities.HOLLOW_KING.get(), CampaignData.cathedralWorld(CathedralBlueprint.THRONE), c, 42);
                 }
             }
@@ -261,7 +275,7 @@ public final class CampaignDirector {
             }
             case STORM_FIGHT -> {
                 BlockPos c = CampaignData.eyeWorld(EYE_CENTER_LOCAL);
-                if (nearFlat(sp, c, 34, 12) && !bossPending && findBoss(sp.serverLevel(), Stormbringer.class, c, 70) == null) {
+                if (nearFlat(sp, c, 34, 12) && !bossPending && arenaLoaded(sp.serverLevel(), c, 70) && findBoss(sp.serverLevel(), Stormbringer.class, c, 70) == null) {
                     spawnBoss(sp.serverLevel(), ModEntities.STORMBRINGER.get(), c.above(10), c, 40);
                 }
             }
@@ -320,15 +334,21 @@ public final class CampaignDirector {
         for (ServerPlayer p : ow.players()) {
             if (p.blockPosition().closerThan(portal, 40)) Cinematics.play(p, "rift_open", anchor, 90f);
         }
-        // Friends are pulled towards the opening during the scene.
+        // The friends are already in the chamber when the scene begins (they followed you down), standing
+        // in the cinematic camera's frame; when the rift opens they are drawn to it and through.
+        double[][] marks = {{-1.8, 3.6}, {0.1, 2.8}, {1.6, 3.8}};   // MARA, THEO, IRIS — cinematic-local x, z
         for (Friend f : Friend.values()) {
             FriendEntity fe = findFriend(ow, f);
-            if (fe != null) {
-                fe.walkTo(data.manorWorld(ManorBlueprint.PORTAL_CHAMBER));
-                later(server, 260, () -> { if (fe.isAlive()) fe.beginTaken(20); });
-            }
+            if (fe == null) continue;
+            Vec3 at = CinematicScript.toWorld(anchor, 90f, new Vec3(marks[f.ordinal()][0], 0, marks[f.ordinal()][1]));
+            fe.moveTo(at.x, anchor.y - 1, at.z, 270f, 0f);
+            fe.setYHeadRot(270f);
+            fe.stay(true);
+            later(server, 150 + f.ordinal() * 8, () -> { if (fe.isAlive()) fe.walkTo(portal.west(1)); });
+            later(server, 250 + f.ordinal() * 8, () -> { if (fe.isAlive()) fe.beginTaken(20); });
         }
-        later(server, 270, () -> {
+        // The wall gives way while the camera is on it, not after the scene ends.
+        later(server, 150, () -> {
             QueuedBuildContext ctx = new QueuedBuildContext(ow, data.manorOrigin, 0L);
             ManorBlueprint.openRift(ctx);
             ctx.toJob().finishNow();
@@ -348,42 +368,109 @@ public final class CampaignDirector {
             Cinematics.play(sp, "arrival", sp.position(), sp.getYRot());
             if (!has(sp, ModItems.STORM_COMPASS.get())) sp.getInventory().placeItemBackInInventory(new ItemStack(ModItems.STORM_COMPASS.get()));
         }
+        // Until a Vigil Lantern is lit, a death in the Otherworld wakes you where you first arrived,
+        // not back on the manor lawn with the rift between you and everything.
+        if (sp.getRespawnDimension() != ModWorldgen.OTHERWORLD) {
+            sp.setRespawnPosition(ModWorldgen.OTHERWORLD, RegionMap.landmark(RegionMap.ARRIVAL).above(1), sp.getYRot(), true, false);
+        }
         later(sp.server, 40, () -> { if (sp.isAlive() && sp.level().dimension() == ModWorldgen.OTHERWORLD) ensureFriends(sp); });
         InjuryEvents.sync(sp);
     }
 
-    private static <T extends NightmareBoss> T findBoss(ServerLevel level, Class<T> type, BlockPos c, double r) {
-        List<T> l = level.getEntitiesOfClass(type, new AABB(c).inflate(r), NightmareBoss::isCampaignBoss);
-        return l.isEmpty() ? null : l.get(0);
+    /**
+     * True once every chunk the arena search covers has its entities loaded. Entities arrive a few ticks
+     * after their chunk, so right after a player arrives the boss may exist but not be visible yet —
+     * spawning then would put a second boss in the arena.
+     */
+    private static boolean arenaLoaded(ServerLevel level, BlockPos c, double r) {
+        r = Math.min(r, 48);   // bosses are leashed within arenaRadius + 6 (at most 48) of the centre
+        int x0 = (int) Math.floor((c.getX() - r) / 16.0), x1 = (int) Math.floor((c.getX() + r) / 16.0);
+        int z0 = (int) Math.floor((c.getZ() - r) / 16.0), z1 = (int) Math.floor((c.getZ() + r) / 16.0);
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
+            if (!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(x, z))) return false;
+        }
+        return true;
     }
 
-    private static void spawnBoss(ServerLevel level, EntityType<? extends NightmareBoss> type, BlockPos at, BlockPos arena, int radius) {
+    private static <T extends NightmareBoss> T findBoss(ServerLevel level, Class<T> type, BlockPos c, double r) {
+        List<T> l = level.getEntitiesOfClass(type, new AABB(c).inflate(r), NightmareBoss::isCampaignBoss);
+        if (l.isEmpty()) return null;
+        T boss = l.get(0);
+        // A boss saved while held for its intro (the server stopped mid-scene) is released here.
+        if (!bossPending && boss.isNoAi()) {
+            boss.setNoAi(false);
+            boss.setInvulnerable(false);
+        }
+        return boss;
+    }
+
+    private static NightmareBoss spawnBoss(ServerLevel level, EntityType<? extends NightmareBoss> type, BlockPos at, BlockPos arena, int radius) {
         NightmareBoss boss = type.create(level);
-        if (boss == null) return;
+        if (boss == null) return null;
         boss.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         boss.setArena(arena, radius);
         boss.markCampaignBoss();
         boss.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
         level.addFreshEntity(boss);
         level.sendParticles(ModParticles.ENERGY_BURST.get(), boss.getX(), boss.getY() + 1.5, boss.getZ(), 60, 1, 1.5, 1, 0.1);
+        return boss;
     }
 
-    /** Plays a cinematic for every player near {@code anchor} and spawns the boss when it ends. */
-    private static void bossIntro(ServerLevel level, CampaignData data, String script, BlockPos anchor, float yaw, double reach, Runnable spawn) {
+    /**
+     * Plays a cinematic for every player near {@code anchor}. The boss is already on its mark when the
+     * scene opens (so the camera has something to look at), held still and untouchable until it ends.
+     */
+    private static void bossIntro(ServerLevel level, CampaignData data, String script, BlockPos anchor, float yaw, double reach,
+                                  java.util.function.Supplier<NightmareBoss> spawn) {
         bossPending = true;
+        NightmareBoss boss = spawn.get();
+        if (boss != null) {
+            boss.setNoAi(true);
+            boss.setInvulnerable(true);
+            boss.setYRot(yaw + 180f);
+            boss.setYHeadRot(yaw + 180f);
+            boss.setYBodyRot(yaw + 180f);
+        }
         for (ServerPlayer p : level.players()) {
             if (p.blockPosition().closerThan(anchor, reach)) Cinematics.play(p, script, Vec3.atBottomCenterOf(anchor), yaw);
         }
         later(level.getServer(), Cinematics.duration(script), () -> {
             bossPending = false;
-            spawn.run();
+            if (boss != null && boss.isAlive()) {
+                boss.setNoAi(false);
+                boss.setInvulnerable(false);
+            }
         });
+    }
+
+    /**
+     * Puts a surviving friend on a mark given in a cinematic's local frame (x right, z forward of the
+     * anchor's yaw), standing on the floor there and facing back along the camera's axis.
+     */
+    private static FriendEntity stageFriend(ServerLevel level, Friend f, Vec3 anchor, float yaw, double lx, double lz) {
+        CampaignData data = CampaignData.get(level);
+        if (!data.alive(f)) return null;
+        Vec3 at = CinematicScript.toWorld(anchor, yaw, new Vec3(lx, 0, lz));
+        BlockPos col = BlockPos.containing(at.x, anchor.y + 4, at.z);
+        int y = col.getY();
+        while (y > col.getY() - 12 && level.getBlockState(new BlockPos(col.getX(), y - 1, col.getZ())).getCollisionShape(level, col).isEmpty()) y--;
+        FriendEntity fe = findFriend(level, f);
+        if (fe == null) fe = spawnFriend(level, f, new BlockPos(col.getX(), y, col.getZ()), data);
+        if (fe == null) return null;
+        fe.moveTo(at.x, y, at.z, yaw + 180f, 0f);
+        fe.setYHeadRot(yaw + 180f);
+        fe.stay(true);
+        return fe;
     }
 
     private static void beginWidow(ServerPlayer sp, CampaignData data) {
         ServerLevel level = sp.serverLevel();
         data.advance(Chapter.WIDOW_FIGHT);
         BlockPos c = CampaignData.mirrorManorWorld(ManorBlueprint.ARENA_CENTER);
+        Vec3 a = Vec3.atBottomCenterOf(c);
+        stageFriend(level, Friend.MARA, a, 180f, -2.2, -8);
+        stageFriend(level, Friend.IRIS, a, 180f, -3.6, -5.5);
+        stageFriend(level, Friend.THEO, a, 180f, 0, 4);
         // Theo goes to her. He always does.
         takeFriend(level, Friend.THEO, c.north(9), 170, 70);
         bossIntro(level, data, "widow_intro", c, 180f, 48, () -> spawnBoss(level, ModEntities.WIDOW.get(), c.north(10), c, ManorBlueprint.ARENA_RADIUS));
@@ -395,6 +482,9 @@ public final class CampaignDirector {
         data.advance(Chapter.KING_FIGHT);
         BlockPos throne = CampaignData.cathedralWorld(CathedralBlueprint.THRONE);
         BlockPos nave = CampaignData.cathedralWorld(CathedralBlueprint.NAVE_CENTER);
+        Vec3 a = Vec3.atBottomCenterOf(throne);
+        stageFriend(level, Friend.MARA, a, 90f, -1.8, 15);
+        stageFriend(level, Friend.IRIS, a, 90f, 1.8, 14);
         bossIntro(level, data, "king_intro", throne, 90f, 70, () -> spawnBoss(level, ModEntities.HOLLOW_KING.get(), throne, nave, 42));
         InjuryEvents.sync(sp);
     }
@@ -404,6 +494,7 @@ public final class CampaignDirector {
         data.advance(Chapter.STORM_FIGHT);
         BlockPos c = CampaignData.eyeWorld(EYE_CENTER_LOCAL);
         level.setWeatherParameters(0, 20 * 60 * 20, true, true);
+        stageFriend(level, Friend.MARA, Vec3.atBottomCenterOf(c), 90f, 2.5, -19);
         bossIntro(level, data, "storm_intro", c, 90f, 70, () -> spawnBoss(level, ModEntities.STORMBRINGER.get(), c.above(10), c, 40));
         InjuryEvents.sync(sp);
     }

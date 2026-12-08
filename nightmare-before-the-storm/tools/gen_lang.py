@@ -229,7 +229,7 @@ IDLE = {
     'iris': ['Look at the light on that.', 'I\'ve been here before.', 'Shh. Listen.', 'Don\'t touch the paintings.'],
 }
 TRIGGERS = {
-    'mara': {'hall': 'The hall. That staircase — I\'ve walked up it in my sleep.', 'wrath': 'The last fragment. Put it with the others before it changes its mind.',
+    'mara': {'lantern': 'Here, take Grandfather\'s lantern. Hold it up if anything moves. Trust me on that.', 'hall': 'The hall. That staircase — I\'ve walked up it in my sleep.', 'wrath': 'The last fragment. Put it with the others before it changes its mind.',
              'sigil': 'That\'s the key to the Eye. I\'m not ready. Let\'s go anyway.', 'eye_gate': 'This is it. Whatever happens past this gate, keep your eyes open.'},
     'theo': {'study': 'Desk, journals, creepy drawings. Somebody kept notes. Let\'s read the notes.'},
     'iris': {'mirror': 'That\'s Ashgrave. But it\'s backwards. Theo\'s in there — I can hear the tape.',

@@ -95,8 +95,24 @@ public final class ManorBlueprint implements Blueprint {
     private void clearSite(BuildContext c) {
         c.air(-27, 1, -22, 27, 36, 29);
         // Lawn / courtyard and foundation slab.
-        BlockState ground = mirror ? ModBlocks.ASHEN_DIRT.get().defaultBlockState() : Blocks.PODZOL.defaultBlockState();
-        c.fill(-27, -1, -22, 27, 0, 29, ground);
+        if (mirror) {
+            c.fill(-27, -1, -22, 27, 0, 29, ModBlocks.ASHEN_DIRT.get().defaultBlockState());
+        } else {
+            // A lawn nobody has tended in years: wet grass gone to patches of bare and rooted earth.
+            c.fill(-27, -1, -22, 27, -1, 29, Blocks.DIRT.defaultBlockState());
+            for (int x = -27; x <= 27; x++) for (int z = -22; z <= 29; z++) {
+                float r = c.random();
+                c.set(x, 0, z, (r < 0.62f ? Blocks.GRASS_BLOCK : r < 0.82f ? Blocks.COARSE_DIRT : r < 0.92f ? Blocks.PODZOL : Blocks.ROOTED_DIRT).defaultBlockState());
+                boolean outsideHouse = x < -25 || x > 25 || z < -21 || z > 21;
+                boolean clearPath = Math.abs(x) <= 7 && z >= 21;
+                if (outsideHouse && !clearPath && r < 0.62f) {
+                    float d = c.random();
+                    if (d < 0.18f) c.set(x, 1, z, Blocks.SHORT_GRASS.defaultBlockState());
+                    else if (d < 0.21f) c.set(x, 1, z, Blocks.DEAD_BUSH.defaultBlockState());
+                    else if (d < 0.225f) c.set(x, 1, z, Blocks.FERN.defaultBlockState());
+                }
+            }
+        }
         c.foundationArea(-25, -21, 25, 21, -2, brick());
         c.fill(-24, 0, -20, 24, 0, 20, floor());
         // Gravel drive up to the porch.
@@ -373,7 +389,7 @@ public final class ManorBlueprint implements Blueprint {
         c.set(18, y0, -14, ModBlocks.RITUAL_CANDLE.get().defaultBlockState().setValue(BlockStateProperties.LIT, true));
         c.chestWith(16, y0, -18, Direction.SOUTH, mirror
                 ? List.of(ModItems.memory("memory_iris_dream"), ModItems.document("guest_list_2"))
-                : List.of(ModItems.memory("memory_first_guests"), ModItems.document("guest_list")));
+                : List.of(ModItems.memory("memory_first_guests"), ModItems.document("guest_list"), new ItemStack(ModItems.ASHGRAVE_SIGNET.get())));
         // Upper hall cobwebs and a dust-sheeted chair.
         c.set(-12, y0 + 5, 2, Blocks.COBWEB.defaultBlockState());
         c.set(12, y0 + 5, 2, Blocks.COBWEB.defaultBlockState());

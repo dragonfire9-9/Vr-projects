@@ -46,7 +46,7 @@ public class DocumentScreen extends Screen {
         g.fill(left, top, left + w, top + h, 0xFFD8CBA8);
         g.fill(left, top, left + w, top + 6, 0xFFC2B28A);
         g.fill(left, top + h - 8, left + w, top + h, 0xFFB8A57C);
-        g.fill(left + w - 30, top + h - 50, left + w - 6, top + h - 26, 0x30602010);
+        cupRing(g, left + w - 26, top + h - 40, id.hashCode());
         g.drawCenteredString(font, title, width / 2, top + 10, 0xFF3A2010);
         List<FormattedCharSequence> lines = font.split(Component.translatable("document.nightmarestorm." + id + ".page." + page), w - 24);
         int y = top + 28;
@@ -56,6 +56,25 @@ public class DocumentScreen extends Screen {
             y += 10;
         }
         g.drawCenteredString(font, (page + 1) + " / " + pages, width / 2, top + h - 14, 0xFF6A5A40);
+        // Friends keep talking while you read: their lines sit just above the page.
+        Dialogue.render(g, partial, height - top + 6);
+    }
+
+    /** A faint, broken tea-ring: an irregular ellipse of soft dots, seeded per document so each page differs. */
+    private static void cupRing(GuiGraphics g, int cx, int cy, int seed) {
+        java.util.Random r = new java.util.Random(seed);
+        double start = r.nextDouble() * Math.PI * 2, gap = 0.6 + r.nextDouble() * 0.8;
+        for (int i = 0; i < 90; i++) {
+            double a = start + i / 90.0 * (Math.PI * 2 - gap);
+            double rad = 10.5 + Math.sin(a * 3 + seed) * 0.8 + r.nextGaussian() * 0.35;
+            int x = cx + (int) Math.round(Math.cos(a) * rad), y = cy + (int) Math.round(Math.sin(a) * rad * 0.92);
+            int alpha = 0x18 + r.nextInt(0x18);
+            g.fill(x, y, x + 1 + r.nextInt(2), y + 1, (alpha << 24) | 0x5A3418);
+        }
+        for (int i = 0; i < 26; i++) {
+            int x = cx + (int) (r.nextGaussian() * 4), y = cy + (int) (r.nextGaussian() * 4);
+            g.fill(x, y, x + 1, y + 1, 0x0C5A3418);
+        }
     }
 
     @Override

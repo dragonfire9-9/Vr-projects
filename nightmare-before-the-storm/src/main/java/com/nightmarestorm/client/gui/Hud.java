@@ -66,6 +66,8 @@ public final class Hud {
 
     /** Subtitles and dialogue. */
     public static void dialogue(GuiGraphics g, DeltaTracker dt) {
+        // Document and credits screens draw the dialogue themselves, above their own backdrop.
+        if (Minecraft.getInstance().screen instanceof DocumentScreen || Minecraft.getInstance().screen instanceof CreditsScreen) return;
         int bottom = CinematicPlayer.active() ? (int) (g.guiHeight() * 0.13f) + 6 : 64;
         Dialogue.render(g, dt.getGameTimeDeltaPartialTick(false), bottom);
     }
