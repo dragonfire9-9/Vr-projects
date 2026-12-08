@@ -192,6 +192,40 @@ public final class MechanicsTests {
         h.succeed();
     }
 
+    /**
+     * Voice reaches only players in the same level within range, never echoes to the speaker, and a client
+     * flooding blocks faster than real time is throttled. The codec survives a round trip.
+     */
+    @GameTest(template = FLOOR)
+    public static void voiceStaysInEarshot(GameTestHelper h) {
+        ServerPlayer talker = h.makeMockServerPlayerInLevel(), near = h.makeMockServerPlayerInLevel(), far = h.makeMockServerPlayerInLevel();
+        var lvl = h.getLevel();
+        talker.teleportTo(lvl, 0.5, 100, 0.5, 0, 0);
+        near.teleportTo(lvl, 10.5, 100, 0.5, 0, 0);
+        far.teleportTo(lvl, 60.5, 100, 0.5, 0, 0);
+        var heard = com.nightmarestorm.events.VoiceRelay.recipients(talker, java.util.List.of(talker, near, far), 48);
+        h.assertTrue(heard.equals(java.util.List.of(near)), "wrong listeners: " + heard.size());
+
+        java.util.UUID id = java.util.UUID.randomUUID();
+        long t = 0;
+        int passed = 0;
+        for (int i = 0; i < 250; i++) { if (com.nightmarestorm.events.VoiceRelay.allow(id, t)) passed++; t += 4_000_000L; }   // 250/s for 1 s
+        h.assertTrue(passed <= 80, "flood not throttled: " + passed);
+        passed = 0;
+        for (int i = 0; i < 50; i++) { t += 40_000_000L; if (com.nightmarestorm.events.VoiceRelay.allow(id, t)) passed++; }      // real time
+        h.assertTrue(passed == 50, "real-time voice was dropped: " + passed);
+
+        short[] pcm = new short[640];
+        for (int i = 0; i < pcm.length; i++) pcm[i] = (short) (9000 * Math.sin(i * 2 * Math.PI * 220 / 16000.0));
+        byte[] enc = com.nightmarestorm.client.voice.AdpcmCodec.encode(pcm);
+        short[] dec = com.nightmarestorm.client.voice.AdpcmCodec.decode(enc, pcm.length);
+        double err = 0, sig = 0;
+        for (int i = 0; i < pcm.length; i++) { err += Math.pow(pcm[i] - dec[i], 2); sig += Math.pow(pcm[i], 2); }
+        double snr = 10 * Math.log10(sig / err);
+        h.assertTrue(enc.length == 323 && snr > 18, "codec: " + enc.length + " bytes, SNR " + snr);
+        h.succeed();
+    }
+
     /** No voice is imitated without the player's own opt-in; withdrawing it, or garbage values, leaves none. */
     @GameTest(template = FLOOR)
     public static void mimicVoiceNeedsConsent(GameTestHelper h) {

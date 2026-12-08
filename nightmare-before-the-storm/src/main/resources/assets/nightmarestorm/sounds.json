@@ -1211,5 +1211,13 @@
     "stream": true
    }
   ]
+ },
+ "voice.proximity": {
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/click_0",
+    "stream": true
+   }
+  ]
  }
 }

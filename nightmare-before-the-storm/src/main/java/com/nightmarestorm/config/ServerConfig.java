@@ -18,6 +18,8 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue MIMIC_RATE;
     public static final ModConfigSpec.DoubleValue MIMIC_TELLS;
     public static final ModConfigSpec.BooleanValue MIMIC_VOICES;
+    public static final ModConfigSpec.BooleanValue VOICE_CHAT;
+    public static final ModConfigSpec.DoubleValue VOICE_MAX_RANGE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -44,6 +46,11 @@ public final class ServerConfig {
                 .defineInRange("tellStrength", 1.0, 0.25, 2.0);
         MIMIC_VOICES = b.comment("Server-wide switch for synthetic voice imitation. Even when on, a player is only ever imitated",
                 "if they have opted in on their own client; their real voice is never recorded or sent.").define("syntheticVoices", true);
+        b.pop();
+        b.push("voice");
+        VOICE_CHAT = b.comment("Relay proximity voice chat between players. The server only forwards it; nothing is recorded or kept.").define("proximityVoice", true);
+        VOICE_MAX_RANGE = b.comment("Farthest distance in blocks a voice is sent. Each listener fades it out within their own range.")
+                .defineInRange("maxRange", 48.0, 8.0, 96.0);
         b.pop();
         SPEC = b.build();
     }

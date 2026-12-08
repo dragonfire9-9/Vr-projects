@@ -430,8 +430,15 @@ for k, v in {'glitchMultiplayerButton': 'Hidden Multiplayer Entry', 'viewModelMo
              'allowSyntheticVoiceImitation': 'Allow Synthetic Voice Imitation', 'syntheticVoicePitch': 'Synthetic Voice Pitch',
              'syntheticVoiceTimbre': 'Synthetic Voice Breathiness', 'lighting': 'Lighting', 'dynamicLights': 'Dynamic Hand Lights',
              'dynamicLightInterval': 'Dynamic Light Update Interval', 'mimics': 'Mimics', 'lifetimeSeconds': 'Lifetime (seconds)',
+             'voiceActivationThreshold': 'Voice Activation Threshold (dB)', 'microphoneGain': 'Microphone Gain',
+             'voice': 'Voice Chat', 'maxRange': 'Maximum Voice Range',
              'appearanceRate': 'Appearance Rate', 'tellStrength': 'Tell Strength', 'syntheticVoices': 'Allow Synthetic Voice Imitation'}.items():
     put(f'{NS}.configuration.{k}', v)
+
+put('key.categories.nightmarestorm', 'The Nightmare Before the Storm')
+put('key.nightmarestorm.push_to_talk', 'Push to Talk')
+put('voice.nightmarestorm.you', 'Talking')
+put('voice.nightmarestorm.no_mic', 'No microphone found')
 
 # ------------------------------------------------------------------ multiplayer lobby
 LOBBY = {

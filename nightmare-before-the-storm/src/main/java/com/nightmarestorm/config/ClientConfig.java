@@ -33,6 +33,7 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue PUSH_TO_TALK;
     public static final ModConfigSpec.DoubleValue VOICE_VOLUME;
     public static final ModConfigSpec.DoubleValue VOICE_RANGE;
+    public static final ModConfigSpec.DoubleValue VOICE_THRESHOLD, MIC_GAIN;
     public static final ModConfigSpec.BooleanValue MIMIC_VOICE_OPT_IN;
     public static final ModConfigSpec.DoubleValue MIMIC_VOICE_PITCH;
     public static final ModConfigSpec.DoubleValue MIMIC_VOICE_TIMBRE;
@@ -76,9 +77,12 @@ public final class ClientConfig {
         b.pop();
         b.push("multiplayer");
         LOBBY_SERVICE = b.comment("Address of the central lobby service (see lobby-server/README.md).").define("lobbyService", "http://127.0.0.1:25580");
-        PROXIMITY_VOICE = b.comment("Proximity voice chat. Your microphone is only opened while this is on and you are talking.").define("proximityVoice", false);
+        PROXIMITY_VOICE = b.comment("Proximity voice chat. Off by default. Your microphone is opened only while this is on (with push-to-talk,",
+                "only while the key is held). Voice is streamed live through the game server and never recorded or kept.").define("proximityVoice", false);
         PUSH_TO_TALK = b.comment("If false, voice is sent whenever the microphone level passes the threshold.").define("pushToTalk", true);
         VOICE_VOLUME = b.defineInRange("voiceVolume", 1.0, 0.0, 2.0);
+        VOICE_THRESHOLD = b.comment("Voice activation level in dBFS when push-to-talk is off.").defineInRange("voiceActivationThreshold", -42.0, -70.0, -10.0);
+        MIC_GAIN = b.comment("Microphone gain applied before sending.").defineInRange("microphoneGain", 1.0, 0.0, 4.0);
         VOICE_RANGE = b.comment("Distance in blocks at which other players' voices fade out.").defineInRange("voiceRange", 32.0, 8.0, 64.0);
         b.pop();
         b.push("mimicry");

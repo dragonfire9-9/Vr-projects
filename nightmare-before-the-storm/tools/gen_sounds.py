@@ -717,6 +717,9 @@ def main(only=None):
             print('music', name, flush=True)
             write_ogg(os.path.join(ROOT, 'sounds', rel + '.ogg'), music_track(name, **cfg), MSR, q=2)
         sounds['music.' + name] = {'sounds': [{'name': 'nightmarestorm:' + rel, 'stream': True}]}
+    # Proximity voice plays a live stream supplied in code (VoiceSoundInstance.getStream); the file named here
+    # only satisfies sound resolution and is never actually read.
+    sounds['voice.proximity'] = {'sounds': [{'name': 'nightmarestorm:ui/click_0', 'stream': True}]}
     json.dump(sounds, open(os.path.join(ROOT, 'sounds.json'), 'w'), indent=1)
     print('sounds ok', len(sounds))
 

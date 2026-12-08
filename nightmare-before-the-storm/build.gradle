@@ -30,6 +30,8 @@ neoForge {
                 // Multiplayer testing: ./gradlew runClient -Pplayer=Name -PclientDir=run-b starts a second, separate client.
                 programArguments.addAll('--username', project.property('player').toString(), '--width', '1280', '--height', '720')
             }
+            // Voice testing without a microphone: -PvoiceTestInput=/path/to.wav is looped as the mic.
+            if (project.hasProperty('voiceTestInput')) systemProperty 'nightmarestorm.voice.testInput', project.property('voiceTestInput').toString()
             if (project.hasProperty('clientDir')) gameDirectory = project.file(project.property('clientDir').toString())
         }
         server {

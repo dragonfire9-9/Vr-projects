@@ -43,6 +43,9 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent e) {
         ClientBridge.install(new ClientHooks());
+        // Every client setting (voice chat, mimicry consent, graphics) gets an in-game screen under Mods.
+        net.neoforged.fml.ModList.get().getModContainerById(NightmareStorm.MODID).ifPresent(c -> c.registerExtensionPoint(
+                net.neoforged.neoforge.client.gui.IConfigScreenFactory.class, net.neoforged.neoforge.client.gui.ConfigurationScreen::new));
         e.enqueueWork(() -> {
             // "lit" item property drives the lantern's glowing model while raised.
             ItemProperties.register(ModItems.ANCIENT_LANTERN.get(), NightmareStorm.id("raised"),
@@ -110,6 +113,9 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void keys(RegisterKeyMappingsEvent e) { e.register(com.nightmarestorm.client.voice.ProximityVoice.PUSH_TO_TALK); }
+
+    @SubscribeEvent
     public static void particles(RegisterParticleProvidersEvent e) { NightmareParticles.register(e); }
 
     @SubscribeEvent
@@ -127,6 +133,7 @@ public final class ClientSetup {
         e.registerAbove(NightmareStorm.id("objective"), NightmareStorm.id("lives"), Hud::lives);
         e.registerAbove(VanillaGuiLayers.HOTBAR, NightmareStorm.id("injuries"), Hud::injuries);
         e.registerAbove(VanillaGuiLayers.SUBTITLE_OVERLAY, NightmareStorm.id("dialogue"), Hud::dialogue);
+        e.registerAbove(VanillaGuiLayers.BOSS_OVERLAY, NightmareStorm.id("voice"), com.nightmarestorm.client.voice.ProximityVoice::hud);
     }
 
     private ClientSetup() {}
