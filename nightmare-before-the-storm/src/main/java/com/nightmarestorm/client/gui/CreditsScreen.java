@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Slow-scrolling end credits over black; any key or 50 seconds closes it. */
+/** Slow-scrolling end credits over black; Esc or 50 seconds hands over to the {@link CompletionScreen}. */
 public class CreditsScreen extends Screen {
     private static final int LINES = 24;
     private float scroll;
@@ -31,6 +31,16 @@ public class CreditsScreen extends Screen {
         }
         if (y < -20 || scroll > 1000) onClose();
     }
+
+    /** The credits never just close: the completion screen breaks the night apart and takes the player home. */
+    @Override
+    public void onClose() {
+        if (closing) return;
+        closing = true;
+        minecraft.setScreen(new CompletionScreen());
+    }
+
+    private boolean closing;
 
     @Override public boolean isPauseScreen() { return false; }
 }

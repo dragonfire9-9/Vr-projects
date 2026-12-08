@@ -690,5 +690,7 @@
  "life.nightmarestorm.rewinding": "The night winds back…",
  "life.nightmarestorm.over_host": "Every flame is out. You can begin the night again.",
  "life.nightmarestorm.over_wait": "Every flame is out. Waiting for the host to begin again.",
+ "completion.nightmarestorm.title": "CAMPAIGN COMPLETED",
+ "completion.nightmarestorm.subtitle": "The storm has passed. Something of it stays with you.",
  "story.nightmarestorm.rewind": "The storm forgets you were ever here. It begins again."
 }

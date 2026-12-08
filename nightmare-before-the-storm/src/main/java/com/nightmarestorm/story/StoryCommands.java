@@ -44,6 +44,13 @@ public final class StoryCommands {
                             + (data.manorBuilt ? " (built)" : data.buildQueued ? " (building)" : "") + " | " + friends + "| flags " + data.flags.size()), false);
                     return 1;
                 }))
+                // Replays the end credits (and the completion screen after them) for the given players.
+                .then(Commands.literal("credits").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("targets", net.minecraft.commands.arguments.EntityArgument.players()).executes(c -> {
+                            var targets = net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "targets");
+                            for (var p : targets) com.nightmarestorm.network.ModNetwork.send(p, new com.nightmarestorm.network.OpenDocumentPayload("credits"));
+                            return targets.size();
+                        })))
                 .then(Commands.literal("start").requires(s -> s.hasPermission(2)).executes(c -> {
                     CampaignDirector.startCampaign(c.getSource().getPlayerOrException());
                     return 1;

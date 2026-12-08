@@ -469,6 +469,8 @@ for k, v in {'rise': 'Rise Again', 'watch': 'Watch the Others', 'lost': 'A CANDL
              'over_host': 'Every flame is out. You can begin the night again.',
              'over_wait': 'Every flame is out. Waiting for the host to begin again.'}.items():
     put(f'life.{NS}.{k}', v)
+put(f'completion.{NS}.title', 'CAMPAIGN COMPLETED')
+put(f'completion.{NS}.subtitle', 'The storm has passed. Something of it stays with you.')
 put(f'story.{NS}.rewind', 'The storm forgets you were ever here. It begins again.')
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
