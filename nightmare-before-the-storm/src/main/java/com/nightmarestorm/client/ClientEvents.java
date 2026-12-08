@@ -117,6 +117,11 @@ public final class ClientEvents {
             e.setPitch(e.getPitch() + Mth.cos(t * 3.1f) * shake * 1.2f);
             e.setRoll(e.getRoll() + Mth.sin(t * 1.7f) * shake * 1.4f);
         }
+        float fall = com.nightmarestorm.client.gui.NightmareDeathScreen.roll(partial);
+        if (fall != 0) {
+            e.setRoll(e.getRoll() + fall);
+            e.setPitch(e.getPitch() + com.nightmarestorm.client.gui.NightmareDeathScreen.pitch());
+        }
         if (!CinematicPlayer.active() && ClientConfig.HEAD_BOB.get() && ClientState.dread > 40) {
             // Ragged breathing when terrified.
             float t = (Minecraft.getInstance().player.tickCount + partial) * 0.12f;

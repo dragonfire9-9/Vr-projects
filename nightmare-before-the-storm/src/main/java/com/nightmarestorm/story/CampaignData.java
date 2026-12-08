@@ -29,6 +29,11 @@ public final class CampaignData extends SavedData {
     public BlockPos manorOrigin = null;
     public boolean manorBuilt;
     public boolean buildQueued;
+    /** The party's shared lives (see {@link Lives}). */
+    public int lives = Lives.MAX;
+    public boolean gameOver;
+    /** Bumped by each campaign restart so one-shot triggers keyed on it fire again. */
+    public int attempt;
     private final boolean[] friendAlive = {true, true, true};
     public final Set<String> flags = new HashSet<>();
     /** The one true entity for each friend; stray copies (from unloaded chunks) remove themselves. */
@@ -46,7 +51,7 @@ public final class CampaignData extends SavedData {
         setDirty();
     }
 
-    /** Debug/testing only (via {@code /nightmare chapter}): rewinding the story brings a friend back. */
+    /** Debug/testing (via {@code /nightmare chapter}) and campaign restarts: brings a friend back. */
     void revive(Friend f) {
         friendAlive[f.ordinal()] = true;
         setDirty();
@@ -123,6 +128,8 @@ public final class CampaignData extends SavedData {
         int bits = 0;
         for (int i = 0; i < 3; i++) if (friendAlive[i]) bits |= 1 << i;
         t.putInt("friends", bits);
+        t.putInt("lives", lives);
+        t.putBoolean("gameOver", gameOver);
         return t;
     }
 
@@ -137,6 +144,9 @@ public final class CampaignData extends SavedData {
         t.put("flags", l);
         for (Friend f : Friend.values()) if (friendEntity[f.ordinal()] != null) t.putUUID("entity_" + f.id, friendEntity[f.ordinal()]);
         t.putBoolean("buildQueued", buildQueued);
+        t.putInt("lives", lives);
+        t.putBoolean("gameOver", gameOver);
+        t.putInt("attempt", attempt);
         return t;
     }
 
@@ -149,6 +159,9 @@ public final class CampaignData extends SavedData {
         for (Tag e : t.getList("flags", Tag.TAG_STRING)) d.flags.add(e.getAsString());
         for (Friend f : Friend.values()) if (t.hasUUID("entity_" + f.id)) d.friendEntity[f.ordinal()] = t.getUUID("entity_" + f.id);
         d.buildQueued = t.getBoolean("buildQueued") && d.manorBuilt;
+        d.lives = t.contains("lives") ? t.getInt("lives") : Lives.MAX;
+        d.gameOver = t.getBoolean("gameOver");
+        d.attempt = t.getInt("attempt");
         return d;
     }
 }

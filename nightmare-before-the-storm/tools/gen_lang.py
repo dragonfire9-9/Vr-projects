@@ -462,6 +462,15 @@ LOBBY = {
 for k, v in LOBBY.items():
     put(f'lobby.{NS}.{k}', v)
 
+# ------------------------------------------------------------------ lives
+for k, v in {'rise': 'Rise Again', 'watch': 'Watch the Others', 'lost': 'A CANDLE GOES OUT', 'last': 'THE LAST FLAME',
+             'remain': '%s lives remain', 'remain_one': 'One life remains', 'game_over': 'GAME OVER',
+             'restart': 'Begin Again', 'spectate': 'Watch the Dark', 'rewinding': 'The night winds back…',
+             'over_host': 'Every flame is out. You can begin the night again.',
+             'over_wait': 'Every flame is out. Waiting for the host to begin again.'}.items():
+    put(f'life.{NS}.{k}', v)
+put(f'story.{NS}.rewind', 'The storm forgets you were ever here. It begins again.')
+
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(L, open(OUT, 'w'), indent=1, ensure_ascii=False)
 print('lang ok', len(L))

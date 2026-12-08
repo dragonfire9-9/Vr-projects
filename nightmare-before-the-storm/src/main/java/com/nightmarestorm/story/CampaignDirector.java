@@ -128,7 +128,7 @@ public final class CampaignDirector {
         NightmareStorm.LOG.info("Raising Ashgrave Manor at {}", origin);
     }
 
-    private static void onManorBuilt(MinecraftServer server) {
+    static void onManorBuilt(MinecraftServer server) {
         ServerLevel ow = server.overworld();
         CampaignData data = CampaignData.get(ow);
         data.manorBuilt = true;

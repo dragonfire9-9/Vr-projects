@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** Payload registration and small send helpers. All payloads are server → client. */
+/** Payload registration and small send helpers. All payloads are server → client except the campaign restart request. */
 @EventBusSubscriber(modid = NightmareStorm.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class ModNetwork {
     @SubscribeEvent
@@ -24,6 +24,10 @@ public final class ModNetwork {
         r.playToClient(HorrorVisualPayload.TYPE, HorrorVisualPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onHorrorVisual(p)));
         r.playToClient(PlayerSyncPayload.TYPE, PlayerSyncPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onPlayerSync(p)));
         r.playToClient(BossInfoPayload.TYPE, BossInfoPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onBossInfo(p)));
+        r.playToClient(LifePayload.TYPE, LifePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onLives(p)));
+        r.playToServer(RestartCampaignPayload.TYPE, RestartCampaignPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.nightmarestorm.story.Lives.requestRestart(sp);
+        }));
         r.playToClient(OpenDocumentPayload.TYPE, OpenDocumentPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (p.id().startsWith("tape:")) ClientBridge.get().playTape(p.id().substring(5));
             else ClientBridge.get().openDocument(p.id());

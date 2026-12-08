@@ -29,4 +29,27 @@ public final class ClientHooks implements ClientBridge.Actions {
     @Override public void onHorrorVisual(HorrorVisualPayload p) { HorrorVisuals.add(p); }
     @Override public void onPlayerSync(PlayerSyncPayload p) { ClientState.apply(p.data()); }
     @Override public void onBossInfo(BossInfoPayload p) { BossBars.update(p); }
+
+    @Override
+    public void onLives(LifePayload p) {
+        ClientState.lives = p.lives();
+        ClientState.canRestart = p.canRestart();
+        switch (p.event()) {
+            case LifePayload.LOST -> com.nightmarestorm.client.gui.Candles.lives(p.lives(), true);
+            case LifePayload.GAME_OVER -> {
+                boolean fresh = !ClientState.gameOver;
+                ClientState.gameOver = true;
+                com.nightmarestorm.client.gui.GameOverScreen.dismissed = false;
+                com.nightmarestorm.client.gui.Candles.lives(0, fresh);
+            }
+            case LifePayload.RESTARTED -> {
+                ClientState.gameOver = false;
+                com.nightmarestorm.client.gui.Candles.lives(p.lives(), true);
+            }
+            default -> {
+                ClientState.gameOver = false;
+                com.nightmarestorm.client.gui.Candles.lives(p.lives(), false);
+            }
+        }
+    }
 }

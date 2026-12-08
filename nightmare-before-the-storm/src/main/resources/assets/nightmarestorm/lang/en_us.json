@@ -677,5 +677,18 @@
  "lobby.nightmarestorm.pause.lobby": "Lobby…",
  "lobby.nightmarestorm.hosting": "Lobby %s is open. Others can now join your world.",
  "lobby.nightmarestorm.kicked": "The host removed you from the lobby.",
- "lobby.nightmarestorm.not_member": "You are not part of this lobby. Join it from the lobby screen first."
+ "lobby.nightmarestorm.not_member": "You are not part of this lobby. Join it from the lobby screen first.",
+ "life.nightmarestorm.rise": "Rise Again",
+ "life.nightmarestorm.watch": "Watch the Others",
+ "life.nightmarestorm.lost": "A CANDLE GOES OUT",
+ "life.nightmarestorm.last": "THE LAST FLAME",
+ "life.nightmarestorm.remain": "%s lives remain",
+ "life.nightmarestorm.remain_one": "One life remains",
+ "life.nightmarestorm.game_over": "GAME OVER",
+ "life.nightmarestorm.restart": "Begin Again",
+ "life.nightmarestorm.spectate": "Watch the Dark",
+ "life.nightmarestorm.rewinding": "The night winds back…",
+ "life.nightmarestorm.over_host": "Every flame is out. You can begin the night again.",
+ "life.nightmarestorm.over_wait": "Every flame is out. Waiting for the host to begin again.",
+ "story.nightmarestorm.rewind": "The storm forgets you were ever here. It begins again."
 }

@@ -96,6 +96,47 @@ public final class MechanicsTests {
         });
     }
 
+    /** Each survival death during the campaign burns one shared life; the last one ends the game. */
+    @GameTest(template = FLOOR, timeoutTicks = 100)
+    public static void deathsSpendSharedLives(GameTestHelper h) {
+        var d = com.nightmarestorm.story.CampaignData.get(h.getLevel().getServer().overworld());
+        var chapter = d.chapter;
+        boolean built = d.manorBuilt;
+        int lives = d.lives;
+        boolean over = d.gameOver;
+        try {
+            d.chapter = com.nightmarestorm.story.Chapter.PROLOGUE;
+            d.manorBuilt = true;
+            d.lives = 2;
+            d.gameOver = false;
+            ServerPlayer creative = h.makeMockServerPlayerInLevel();
+            creative.setGameMode(GameType.CREATIVE);
+            creative.kill();
+            h.assertTrue(d.lives == 2, "a creative death spent a life");
+            ServerPlayer first = h.makeMockServerPlayerInLevel();
+            first.setGameMode(GameType.SURVIVAL);
+            first.kill();
+            h.assertTrue(d.lives == 1 && !d.gameOver, "first death should leave one life, had " + d.lives);
+            ServerPlayer second = h.makeMockServerPlayerInLevel();
+            second.setGameMode(GameType.SURVIVAL);
+            second.kill();
+            h.assertTrue(d.lives == 0 && d.gameOver, "last death should end the game");
+            d.chapter = com.nightmarestorm.story.Chapter.COMPLETE;
+            d.lives = 3;
+            d.gameOver = false;
+            ServerPlayer after = h.makeMockServerPlayerInLevel();
+            after.setGameMode(GameType.SURVIVAL);
+            after.kill();
+            h.assertTrue(d.lives == 3, "a death after the campaign ended spent a life");
+        } finally {
+            d.chapter = chapter;
+            d.manorBuilt = built;
+            d.lives = lives;
+            d.gameOver = over;
+        }
+        h.succeed();
+    }
+
     /** Story items survive death in the Otherworld; ordinary loot does not. */
     @GameTest(template = FLOOR)
     public static void storyItemsAreKept(GameTestHelper h) {

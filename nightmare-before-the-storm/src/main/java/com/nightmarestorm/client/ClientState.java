@@ -15,6 +15,9 @@ public final class ClientState {
     public static int[] limbs = new int[Limb.VALUES.length];
     public static float dread;
     public static int cinematicTicks;
+    public static int lives = com.nightmarestorm.story.Lives.MAX;
+    public static boolean gameOver;
+    public static boolean canRestart;
 
     public static void apply(CompoundTag t) {
         int[] l = t.getIntArray("limbs");
@@ -28,7 +31,18 @@ public final class ClientState {
             objectivePos = BlockPos.of(c.getLong("objPos"));
             objectiveKey = c.getString("objKey");
             friendsAlive = c.getInt("friends");
+            if (c.contains("lives")) {
+                boolean first = lives != c.getInt("lives");
+                lives = c.getInt("lives");
+                gameOver = c.getBoolean("gameOver");
+                if (first) com.nightmarestorm.client.gui.Candles.lives(lives, false);
+            }
         }
+    }
+
+    /** Lives only matter while the story is under way. */
+    public static boolean livesCount() {
+        return chapter.atLeast(Chapter.PROLOGUE) && !chapter.atLeast(Chapter.COMPLETE);
     }
 
     public static boolean severed(Limb limb) { return limbs[limb.ordinal()] > 0; }
@@ -46,6 +60,9 @@ public final class ClientState {
         limbs = new int[Limb.VALUES.length];
         dread = 0;
         cinematicTicks = 0;
+        lives = com.nightmarestorm.story.Lives.MAX;
+        gameOver = false;
+        canRestart = false;
     }
 
     private ClientState() {}

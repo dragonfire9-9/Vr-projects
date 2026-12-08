@@ -115,6 +115,7 @@ public final class ClientSetup {
     public static void guiLayers(RegisterGuiLayersEvent e) {
         e.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, NightmareStorm.id("screen_fx"), Hud::screenFx);
         e.registerAbove(VanillaGuiLayers.BOSS_OVERLAY, NightmareStorm.id("objective"), Hud::objective);
+        e.registerAbove(NightmareStorm.id("objective"), NightmareStorm.id("lives"), Hud::lives);
         e.registerAbove(VanillaGuiLayers.HOTBAR, NightmareStorm.id("injuries"), Hud::injuries);
         e.registerAbove(VanillaGuiLayers.SUBTITLE_OVERLAY, NightmareStorm.id("dialogue"), Hud::dialogue);
     }

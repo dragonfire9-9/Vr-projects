@@ -93,9 +93,22 @@ public final class Hud {
             dist = Component.translatable("objective.nightmarestorm.elsewhere").getString();
         }
         int x = 8, y = 8;
+        objectiveShownAt = p.tickCount;
         g.fill(x - 4, y - 4, x + mc.font.width(text) + 70, y + 22, 0x90000000);
         g.drawString(mc.font, Component.translatable("objective.nightmarestorm.header"), x, y, 0xFFB08A50);
         g.drawString(mc.font, Component.literal(arrow).append(text).append("  " + dist), x, y + 11, 0xFFE8E0D0);
+    }
+
+    private static int objectiveShownAt = -100;
+
+    /** The party's shared lives as candles, top-left (below the objective when it is showing). */
+    public static void lives(GuiGraphics g, DeltaTracker dt) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer p = mc.player;
+        if (p == null || CinematicPlayer.active() || mc.options.hideGui || !ClientState.livesCount()
+                || mc.screen instanceof NightmareDeathScreen || mc.screen instanceof GameOverScreen) return;   // they draw their own
+        int y = Math.abs(p.tickCount - objectiveShownAt) <= 1 ? 34 : 6;
+        Candles.draw(g, 6, y, 1f, 0.9f);
     }
 
     /** Injuries beside the hotbar and the Spirit Box meter. */
