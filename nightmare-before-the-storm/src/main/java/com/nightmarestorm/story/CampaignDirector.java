@@ -73,9 +73,30 @@ public final class CampaignDirector {
         CampaignData data = CampaignData.get(sp.serverLevel());
         if (ServerConfig.AUTO_START_CAMPAIGN.get() && !data.manorBuilt && !data.buildQueued) startCampaign(sp);
         else if (data.manorBuilt && data.once("welcomed_" + sp.getUUID())) {
-            // A player joining a campaign already under way.
+            // A player joining a campaign already under way wakes beside someone who is already in it.
             sp.displayClientMessage(Component.translatable("story.nightmarestorm.join").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), false);
+            later(sp.server, 20, () -> joinTeammate(sp));
         }
+    }
+
+    /** Puts a newcomer next to a teammate (one not mid-cinematic, if possible), or on the manor lawn. */
+    static void joinTeammate(ServerPlayer sp) {
+        if (sp.hasDisconnected()) return;
+        ServerPlayer mate = null;
+        for (ServerPlayer p : sp.server.getPlayerList().getPlayers()) {
+            if (p == sp || p.isSpectator() || !p.isAlive()) continue;
+            if (mate == null || com.nightmarestorm.core.ModAttachments.of(mate).cinematicTicks > 0) mate = p;
+        }
+        if (mate != null) {
+            Vec3 at = mate.position().add(Vec3.directionFromRotation(0, mate.getYRot() + 180).scale(1.5));
+            sp.teleportTo(mate.serverLevel(), at.x, mate.getY(), at.z, mate.getYRot(), 0);
+        } else {
+            CampaignData data = CampaignData.get(sp.serverLevel());
+            if (data.manorOrigin == null) return;
+            BlockPos stand = data.manorWorld(ManorBlueprint.FRONT_DOOR).south(7);
+            sp.teleportTo(sp.server.overworld(), stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 180f, 0f);
+        }
+        InjuryEvents.sync(sp);
     }
 
     @SubscribeEvent

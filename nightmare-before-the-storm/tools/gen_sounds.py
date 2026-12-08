@@ -530,6 +530,92 @@ MUSIC = {
 
 # ------------------------------------------------------------------ table
 
+
+# ---------------------------------------------------------------- interface, lives, mimics
+def fit(x, n):
+    return x[:n] if len(x) >= n else np.concatenate([x, np.zeros(n - len(x))])
+
+def ui_glitch(s):
+    d = 0.45
+    r = rng(s); n = int(d * SR)
+    gate = np.repeat(r.random(n // 220 + 1) > 0.45, 220)[:n]
+    y = bp(noise(d, s), 900, 7000) * gate * 0.7 + osc(glide(1800, 300, d), d, 'saw') * gate * 0.15
+    return fade(np.tanh(y * 2.5), 0.002, 0.05)
+
+def ui_hover(s):
+    d = 0.18
+    y = bp(noise(d, s), 2000, 6000) * env(int(d * SR), 0.002, 0.15) * 0.5 + osc(glide(900, 600, d), d) * env(int(d * SR), 0.002, 0.12) * 0.2
+    return y
+
+def ui_click(s):
+    d = 0.25
+    return add(thump(90, d, s=s) * 0.6, bp(noise(d, s), 1500, 5000) * env(int(d * SR), 0.001, 0.05) * 0.5)
+
+def paper_tear(s):
+    d = 1.6
+    r = rng(s); n = int(d * SR)
+    crackle = (r.random(n) > 0.985) * r.standard_normal(n) * 1.5
+    body = bp(noise(d, s), 700, 6500) * (0.35 + 0.65 * np.abs(np.sin(np.linspace(0, 9, n)))) * 0.5
+    y = (bp(crackle, 1200, 8000) + body) * env(n, 0.03, 0.5, hold=0.9)
+    low = thump(70, 0.8, s=s) * 0.35
+    return reverb(add(y, low), 0.25, 1.2, s=s)
+
+def paper_rustle(s):
+    d = 0.7
+    return bp(noise(d, s), 1500, 7000) * env(int(d * SR), 0.05, 0.4) * 0.6
+
+def glass_crack(s):
+    d = 0.9
+    r = rng(s); n = int(d * SR)
+    ticks = (r.random(n) > 0.996) * r.standard_normal(n) * 2.0
+    y = hp(ticks, 2500) + bp(noise(d, s), 3000, 9000) * env(n, 0.001, 0.08) * 0.4
+    return reverb(y, 0.3, 1.0, s=s)
+
+def glass_shatter(s):
+    d = 2.6
+    r = rng(s); n = int(d * SR)
+    shards = sum(bell(2000 + r.random() * 5000, d, decay=6 + r.random() * 6) * (0.2 + 0.3 * r.random()) for _ in range(14))
+    burst = bp(noise(d, s), 1500, 9000) * env(n, 0.001, 0.6) * 0.8
+    return reverb(add(burst, shards * 0.5, thump(50, 1.2, s=s) * 0.5), 0.45, 2.2, s=s)
+
+def final_toll(s):
+    d = 6.0
+    y = add(bell(55, d, decay=0.6) * 0.8, bell(110.5, d, decay=0.9) * 0.4, bell(164, d, decay=1.4) * 0.25)
+    y = add(y, lp(noise(d, s), 200) * env(int(d * SR), 1.0, 4.0) * 0.4)
+    return reverb(y, 0.6, 3.5, s=s)
+
+def life_lost(s):
+    d = 3.0
+    snuff = bp(noise(0.5, s), 300, 3000) * env(int(0.5 * SR), 0.01, 0.4) * 0.6
+    boom = thump(38, 2.5, s=s)
+    breath = lp(noise(d, s + 1), 900) * env(int(d * SR), 0.6, 2.0) * 0.25
+    return reverb(add(snuff, boom * 0.8, breath), 0.5, 2.5, s=s)
+
+def game_over(s):
+    d = 7.0
+    y = add(osc(glide(110, 55, d), d, 'saw') * 0.25, osc(glide(116, 52, d), d, 'saw') * 0.25)
+    y = lp(y, 900) * env(int(d * SR), 0.3, 3.0, hold=0.4)
+    y = add(y, choir(s, d, root=73.4) * 0.6, bell(65.4, d, decay=0.5) * 0.6)
+    return reverb(y, 0.6, 3.0, s=s)
+
+def mimic_reveal(s):
+    d = 1.8
+    v = formant_voice(210, d, s, rough=0.2)
+    n = int(d * SR)
+    bend = np.interp(np.arange(n), [0, n * 0.35, n], [1.0, 1.0, 0.0])
+    y = fit(v, n) * bend + fit(np.tanh(creature_voice(s, 70, d, rough=3.0, low=120, growl=0.8) * 3), n) * (1 - bend) * 0.9
+    return reverb(y, 0.4, 1.8, s=s)
+
+def mimic_consume(s):
+    d = 3.2
+    y = add(wail(s, 1.6, 300) * 0.5, np.tanh(creature_voice(s, 45, 2.0, rough=4.0, low=90, growl=1.0) * 3) * 0.8)
+    y = mixat(y, swing(s, 100, 4000, 1.0) * 0.6, 1.2)
+    return reverb(y, 0.55, 2.8, s=s)
+
+def mimic_step(s):
+    d = 0.35
+    return add(thump(110, d, s=s) * 0.5, bp(noise(d, s), 300, 2000) * env(int(d * SR), 0.002, 0.1) * 0.3)
+
 V = 3  # variants for frequently-heard sounds
 
 SFX = {
@@ -558,6 +644,11 @@ SFX = {
     'block.candle.ignite': (ignite, 2), 'block.floor.creak': (lambda s: creak(s + 50) * 0.8, 4),
     'injury.bleed': (bleed, V), 'injury.fracture': (fracture, 2), 'injury.sever': (sever, 1), 'injury.heal': (heal, 1),
     'voice.mara': (lambda s: formant_voice(230, 1.2, s), 4), 'voice.theo': (lambda s: formant_voice(125, 1.2, s), 4),
+    'ui.glitch': (ui_glitch, V), 'ui.hover': (ui_hover, V), 'ui.click': (ui_click, 2), 'ui.paper_tear': (paper_tear, 2),
+    'ui.paper_rustle': (paper_rustle, V), 'ui.glass_crack': (glass_crack, V), 'ui.glass_shatter': (glass_shatter, 1), 'ui.final_toll': (final_toll, 1),
+    'life.lost': (life_lost, 1), 'life.game_over': (game_over, 1),
+    'entity.mimic.voice': (lambda s: formant_voice(180, 1.1, s, rough=0.05), 6), 'entity.mimic.reveal': (mimic_reveal, 2),
+    'entity.mimic.consume': (mimic_consume, 1), 'entity.mimic.step': (mimic_step, V),
     'voice.iris': (lambda s: formant_voice(260, 1.2, s, rough=0.1), 4), 'voice.entity': (lambda s: np.tanh(creature_voice(s, 50, 1.6, rough=3.0, low=100, growl=0.6) * 2), 4),
 }
 

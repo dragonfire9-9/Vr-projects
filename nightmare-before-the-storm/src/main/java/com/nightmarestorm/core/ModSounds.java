@@ -86,6 +86,23 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> VOICE_THEO = reg("voice.theo");
     public static final DeferredHolder<SoundEvent, SoundEvent> VOICE_IRIS = reg("voice.iris");
     public static final DeferredHolder<SoundEvent, SoundEvent> VOICE_ENTITY = reg("voice.entity");
+    // Interface
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_GLITCH = reg("ui.glitch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_HOVER = reg("ui.hover");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_CLICK = reg("ui.click");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_PAPER_TEAR = reg("ui.paper_tear");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_PAPER_RUSTLE = reg("ui.paper_rustle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_GLASS_CRACK = reg("ui.glass_crack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_GLASS_SHATTER = reg("ui.glass_shatter");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_FINAL_TOLL = reg("ui.final_toll");
+    // Lives
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIFE_LOST = reg("life.lost");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GAME_OVER = reg("life.game_over");
+    // Mimics
+    public static final DeferredHolder<SoundEvent, SoundEvent> MIMIC_VOICE = reg("entity.mimic.voice");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MIMIC_REVEAL = reg("entity.mimic.reveal");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MIMIC_CONSUME = reg("entity.mimic.consume");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MIMIC_STEP = reg("entity.mimic.step");
     // Music (streamed)
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_MANSION = reg("music.mansion");
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_FOREST = reg("music.forest");

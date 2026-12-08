@@ -405,6 +405,10 @@ SUB = {
     'block.candle.ignite': 'Candle lit', 'block.floor.creak': 'Floorboards creak', 'injury.bleed': 'Bleeding', 'injury.fracture': 'Bone cracks',
     'injury.sever': 'Spectral severance', 'injury.heal': 'Wound closes', 'voice.mara': 'Mara speaks', 'voice.theo': 'Theo speaks',
     'voice.iris': 'Iris speaks', 'voice.entity': 'Something speaks',
+    'ui.glitch': 'The screen glitches', 'ui.hover': 'Static crackles', 'ui.click': 'A hollow click', 'ui.paper_tear': 'Paper tears',
+    'ui.paper_rustle': 'Paper rustles', 'ui.glass_crack': 'Glass cracks', 'ui.glass_shatter': 'Glass shatters', 'ui.final_toll': 'A final toll',
+    'life.lost': 'A life slips away', 'life.game_over': 'The storm takes you', 'entity.mimic.voice': 'A familiar voice calls',
+    'entity.mimic.reveal': 'Something wrong unfolds', 'entity.mimic.consume': 'Something is taken', 'entity.mimic.step': 'Footsteps that are almost right',
 }
 for k, v in SUB.items():
     put(f'subtitles.{NS}.{k}', v)
@@ -418,6 +422,45 @@ for k, v in {'graphics': 'Graphics', 'quality': 'Atmosphere Quality', 'particleD
              'musicVolume': 'Music Volume', 'ambienceVolume': 'Ambience Volume', 'interface': 'Interface', 'customTitleScreen': 'Custom Title Screen'}.items():
     put(f'{NS}.configuration.{k}', v)
 put(f'{NS}.configuration.title', 'The Nightmare Before the Storm')
+for k, v in {'glitchMultiplayerButton': 'Hidden Multiplayer Entry', 'viewModelMotion': 'View-Model Motion', 'multiplayer': 'Multiplayer',
+             'lobbyService': 'Lobby Service Address', 'proximityVoice': 'Proximity Voice Chat', 'pushToTalk': 'Push to Talk',
+             'voiceVolume': 'Voice Volume', 'voiceRange': 'Voice Range', 'mimicry': 'Mimicry (Privacy)',
+             'allowSyntheticVoiceImitation': 'Allow Synthetic Voice Imitation', 'syntheticVoicePitch': 'Synthetic Voice Pitch',
+             'syntheticVoiceTimbre': 'Synthetic Voice Breathiness', 'lighting': 'Lighting', 'dynamicLights': 'Dynamic Hand Lights',
+             'dynamicLightInterval': 'Dynamic Light Update Interval'}.items():
+    put(f'{NS}.configuration.{k}', v)
+
+# ------------------------------------------------------------------ multiplayer lobby
+LOBBY = {
+    'button': 'MULTIPLAYER', 'button.narration': 'Multiplayer lobbies', 'title': 'OTHERS IN THE STORM',
+    'subtitle.browse': 'Find someone to share the dark with.', 'subtitle.host': 'Open your nightmare to others.',
+    'subtitle.pick_world': 'Choose the world they will wake in.', 'subtitle.lobby': 'Stay together. Count heads often.',
+    'join': 'Join', 'host': 'Host a Lobby', 'refresh': 'Refresh', 'code': 'Lobby code', 'join_code': 'Join by code',
+    'or_host': 'Or open your own', 'invitations': 'Invitations', 'no_invites': 'Nobody has called for you.',
+    'invite_from': '%s calls you', 'accept': '[Answer]', 'dismiss': '[Ignore]', 'public_lobbies': 'Open lobbies',
+    'no_lobbies': 'No one else is out there. Yet.', 'row': '%s · %s', 'host_lost_short': 'host lost',
+    'lobby_name': 'Name', 'visibility': 'Visibility', 'entry': 'Entry', 'size': 'Players',
+    'vis.public': 'Public: listed', 'vis.private': 'Private: code only',
+    'invite_only.on': 'Invitation only', 'invite_only.off': 'Anyone with the code', 'max': 'Up to %s players',
+    'host_this': 'Host This World', 'pick_world': 'Choose a World…', 'new_world': 'New World…',
+    'host_need_sp': 'Only a single-player world can be hosted.',
+    'host_note': 'Your world runs on your computer; the lobby service only introduces players\nand relays their connection to you. Nothing to port-forward.',
+    'no_worlds': 'No worlds yet. Create one.', 'registering': 'Calling into the storm…', 'joining': 'Reaching for them…',
+    'world_failed': 'That world could not be opened.', 'code_length': 'Codes are six characters.',
+    'loading': 'Listening', 'service': 'Lobby service: %s',
+    'roster': 'Gathered (%s/%s)', 'role.host': 'Host', 'role.cohost': 'Co-host', 'role.member': 'Member',
+    'state.connected': 'in the world', 'state.away': 'lost contact', 'state.joining': 'on their way',
+    'promote': '[Co-host]', 'demote': '[Member]', 'kick': '[Remove]', 'invite_friend': 'Invite by name',
+    'invite_name': 'Player name', 'invite_hint': 'player', 'invite': 'Call', 'invited': 'You called out to %s.',
+    'copy_code': 'Copy Code', 'copied': 'Code copied.', 'close': 'Close Lobby', 'leave': 'Leave Lobby', 'rejoin': 'Rejoin World',
+    'locked': 'Locked: no new players', 'unlocked': 'Open to new players', 'hosted_by': 'Hosted by %s',
+    'host_lost': 'The host has gone quiet… waiting', 'relay_up': 'Others can reach your world', 'relay_wait': 'Reaching the relay…',
+    'chapter': 'Chapter: %s', 'title_screen': 'Title Screen', 'pause.open': 'Open to Lobby', 'pause.lobby': 'Lobby…',
+    'hosting': 'Lobby %s is open. Others can now join your world.', 'kicked': 'The host removed you from the lobby.',
+    'not_member': 'You are not part of this lobby. Join it from the lobby screen first.',
+}
+for k, v in LOBBY.items():
+    put(f'lobby.{NS}.{k}', v)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(L, open(OUT, 'w'), indent=1, ensure_ascii=False)

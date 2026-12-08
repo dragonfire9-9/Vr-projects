@@ -80,8 +80,10 @@ public final class MechanicsTests {
     public static void cinematicProtectsPlayer(GameTestHelper h) {
         ServerPlayer sp = h.makeMockServerPlayerInLevel();
         sp.setGameMode(GameType.SURVIVAL);
-        // Wait out vanilla's spawn invulnerability so only the cinematic rule is under test.
-        h.runAfterDelay(80, () -> {
+        // Clear vanilla's spawn invulnerability so only the cinematic rule is under test. (It only counts
+        // down while the player's connection ticks, which a mock player in a far test chunk can't rely on.)
+        net.neoforged.fml.util.ObfuscationReflectionHelper.setPrivateValue(ServerPlayer.class, sp, 0, "spawnInvulnerableTime");
+        h.runAfterDelay(5, () -> {
             float before = sp.getHealth();
             ModAttachments.of(sp).cinematicTicks = 100;
             sp.hurt(h.getLevel().damageSources().generic(), 6f);

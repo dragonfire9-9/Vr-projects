@@ -820,6 +820,172 @@
    }
   ]
  },
+ "ui.glitch": {
+  "subtitle": "subtitles.nightmarestorm.ui.glitch",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/glitch_0"
+   },
+   {
+    "name": "nightmarestorm:ui/glitch_1"
+   },
+   {
+    "name": "nightmarestorm:ui/glitch_2"
+   }
+  ]
+ },
+ "ui.hover": {
+  "subtitle": "subtitles.nightmarestorm.ui.hover",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/hover_0"
+   },
+   {
+    "name": "nightmarestorm:ui/hover_1"
+   },
+   {
+    "name": "nightmarestorm:ui/hover_2"
+   }
+  ]
+ },
+ "ui.click": {
+  "subtitle": "subtitles.nightmarestorm.ui.click",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/click_0"
+   },
+   {
+    "name": "nightmarestorm:ui/click_1"
+   }
+  ]
+ },
+ "ui.paper_tear": {
+  "subtitle": "subtitles.nightmarestorm.ui.paper_tear",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/paper_tear_0"
+   },
+   {
+    "name": "nightmarestorm:ui/paper_tear_1"
+   }
+  ]
+ },
+ "ui.paper_rustle": {
+  "subtitle": "subtitles.nightmarestorm.ui.paper_rustle",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/paper_rustle_0"
+   },
+   {
+    "name": "nightmarestorm:ui/paper_rustle_1"
+   },
+   {
+    "name": "nightmarestorm:ui/paper_rustle_2"
+   }
+  ]
+ },
+ "ui.glass_crack": {
+  "subtitle": "subtitles.nightmarestorm.ui.glass_crack",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/glass_crack_0"
+   },
+   {
+    "name": "nightmarestorm:ui/glass_crack_1"
+   },
+   {
+    "name": "nightmarestorm:ui/glass_crack_2"
+   }
+  ]
+ },
+ "ui.glass_shatter": {
+  "subtitle": "subtitles.nightmarestorm.ui.glass_shatter",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/glass_shatter"
+   }
+  ]
+ },
+ "ui.final_toll": {
+  "subtitle": "subtitles.nightmarestorm.ui.final_toll",
+  "sounds": [
+   {
+    "name": "nightmarestorm:ui/final_toll"
+   }
+  ]
+ },
+ "life.lost": {
+  "subtitle": "subtitles.nightmarestorm.life.lost",
+  "sounds": [
+   {
+    "name": "nightmarestorm:life/lost"
+   }
+  ]
+ },
+ "life.game_over": {
+  "subtitle": "subtitles.nightmarestorm.life.game_over",
+  "sounds": [
+   {
+    "name": "nightmarestorm:life/game_over"
+   }
+  ]
+ },
+ "entity.mimic.voice": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.voice",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/voice_0"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/voice_1"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/voice_2"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/voice_3"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/voice_4"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/voice_5"
+   }
+  ]
+ },
+ "entity.mimic.reveal": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.reveal",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/reveal_0"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/reveal_1"
+   }
+  ]
+ },
+ "entity.mimic.consume": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.consume",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/consume"
+   }
+  ]
+ },
+ "entity.mimic.step": {
+  "subtitle": "subtitles.nightmarestorm.entity.mimic.step",
+  "sounds": [
+   {
+    "name": "nightmarestorm:entity/mimic/step_0"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/step_1"
+   },
+   {
+    "name": "nightmarestorm:entity/mimic/step_2"
+   }
+  ]
+ },
  "voice.iris": {
   "subtitle": "subtitles.nightmarestorm.voice.iris",
   "sounds": [

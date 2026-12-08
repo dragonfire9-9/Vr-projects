@@ -27,6 +27,18 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue DISABLE_CONTROL_INVERSION;
     public static final ModConfigSpec.DoubleValue MUSIC_VOLUME;
     public static final ModConfigSpec.DoubleValue AMBIENCE_VOLUME;
+    public static final ModConfigSpec.ConfigValue<String> LOBBY_SERVICE;
+    public static final ModConfigSpec.BooleanValue GLITCH_BUTTON;
+    public static final ModConfigSpec.BooleanValue PROXIMITY_VOICE;
+    public static final ModConfigSpec.BooleanValue PUSH_TO_TALK;
+    public static final ModConfigSpec.DoubleValue VOICE_VOLUME;
+    public static final ModConfigSpec.DoubleValue VOICE_RANGE;
+    public static final ModConfigSpec.BooleanValue MIMIC_VOICE_OPT_IN;
+    public static final ModConfigSpec.DoubleValue MIMIC_VOICE_PITCH;
+    public static final ModConfigSpec.DoubleValue MIMIC_VOICE_TIMBRE;
+    public static final ModConfigSpec.BooleanValue DYNAMIC_LIGHTS;
+    public static final ModConfigSpec.IntValue DYNAMIC_LIGHT_INTERVAL;
+    public static final ModConfigSpec.BooleanValue VIEW_MODEL_MOTION;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -59,6 +71,25 @@ public final class ClientConfig {
         b.pop();
         b.push("interface");
         CUSTOM_TITLE_SCREEN = b.define("customTitleScreen", true);
+        GLITCH_BUTTON = b.comment("Shows the corrupted multiplayer entry in the title screen's bottom-left corner.").define("glitchMultiplayerButton", true);
+        VIEW_MODEL_MOTION = b.comment("Breathing, walk and run sway on first-person hands and held items.").define("viewModelMotion", true);
+        b.pop();
+        b.push("multiplayer");
+        LOBBY_SERVICE = b.comment("Address of the central lobby service (see lobby-server/README.md).").define("lobbyService", "http://127.0.0.1:25580");
+        PROXIMITY_VOICE = b.comment("Proximity voice chat. Your microphone is only opened while this is on and you are talking.").define("proximityVoice", false);
+        PUSH_TO_TALK = b.comment("If false, voice is sent whenever the microphone level passes the threshold.").define("pushToTalk", true);
+        VOICE_VOLUME = b.defineInRange("voiceVolume", 1.0, 0.0, 2.0);
+        VOICE_RANGE = b.comment("Distance in blocks at which other players' voices fade out.").defineInRange("voiceRange", 32.0, 8.0, 64.0);
+        b.pop();
+        b.push("mimicry");
+        MIMIC_VOICE_OPT_IN = b.comment("Allow Mimics to imitate you with a SYNTHETIC voice built from the two settings below.",
+                "Your real voice is never recorded, stored, cloned or sent for this. Off by default.").define("allowSyntheticVoiceImitation", false);
+        MIMIC_VOICE_PITCH = b.comment("Pitch of your synthetic imitation, 0 = low, 1 = high.").defineInRange("syntheticVoicePitch", 0.5, 0.0, 1.0);
+        MIMIC_VOICE_TIMBRE = b.comment("Breathiness of your synthetic imitation, 0 = clear, 1 = breathy.").defineInRange("syntheticVoiceTimbre", 0.4, 0.0, 1.0);
+        b.pop();
+        b.push("lighting");
+        DYNAMIC_LIGHTS = b.comment("Held lanterns, candles and torches light the world around you.").define("dynamicLights", true);
+        DYNAMIC_LIGHT_INTERVAL = b.comment("Ticks between dynamic light updates. Higher is cheaper.").defineInRange("dynamicLightInterval", 2, 1, 10);
         b.pop();
         SPEC = b.build();
     }

@@ -25,8 +25,12 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             // Automated testing: ./gradlew runClient -PquickPlay=localhost joins a local server on launch.
             if (project.hasProperty('quickPlay')) {
-                programArguments.addAll('--quickPlayMultiplayer', project.property('quickPlay').toString(), '--username', 'Witness', '--width', '1280', '--height', '720')
+                programArguments.addAll('--quickPlayMultiplayer', project.property('quickPlay').toString(), '--username', (project.findProperty('player') ?: 'Witness').toString(), '--width', '1280', '--height', '720')
+            } else if (project.hasProperty('player')) {
+                // Multiplayer testing: ./gradlew runClient -Pplayer=Name -PclientDir=run-b starts a second, separate client.
+                programArguments.addAll('--username', project.property('player').toString(), '--width', '1280', '--height', '720')
             }
+            if (project.hasProperty('clientDir')) gameDirectory = project.file(project.property('clientDir').toString())
         }
         server {
             server()
