@@ -1,0 +1,152 @@
+{
+ "total": 60.83795833333333,
+ "lines": [
+  {
+   "id": "n1",
+   "spk": "narr",
+   "text": "In this town... when the church bell rings after midnight...",
+   "start": 1.5,
+   "end": 4.967
+  },
+  {
+   "id": "n2",
+   "spk": "narr",
+   "text": "every family does the same thing.",
+   "start": 5.467,
+   "end": 7.663
+  },
+  {
+   "id": "n3",
+   "spk": "narr",
+   "text": "We stand in the living room.",
+   "start": 8.863,
+   "end": 10.71
+  },
+  {
+   "id": "n4",
+   "spk": "narr",
+   "text": "Lights off. Holding hands. Eyes closed.",
+   "start": 11.06,
+   "end": 13.985
+  },
+  {
+   "id": "n5",
+   "spk": "narr",
+   "text": "And we count.",
+   "start": 14.585,
+   "end": 15.741
+  },
+  {
+   "id": "c1",
+   "spk": "dad",
+   "text": "One.",
+   "start": 16.741,
+   "end": 17.347
+  },
+  {
+   "id": "c2",
+   "spk": "kid",
+   "text": "Two.",
+   "start": 17.847,
+   "end": 18.42
+  },
+  {
+   "id": "c3",
+   "spk": "mom",
+   "text": "Three.",
+   "start": 18.92,
+   "end": 19.567
+  },
+  {
+   "id": "n6",
+   "spk": "narr",
+   "text": "It's always three.",
+   "start": 20.567,
+   "end": 21.998
+  },
+  {
+   "id": "n7",
+   "spk": "narr",
+   "text": "Tonight... the bell rang twice.",
+   "start": 23.598,
+   "end": 25.547
+  },
+  {
+   "id": "d1",
+   "spk": "dad",
+   "text": "One.",
+   "start": 28.147,
+   "end": 28.753
+  },
+  {
+   "id": "d2",
+   "spk": "kid",
+   "text": "Two.",
+   "start": 29.353,
+   "end": 29.925
+  },
+  {
+   "id": "d3",
+   "spk": "mom",
+   "text": "Three.",
+   "start": 30.525,
+   "end": 31.172
+  },
+  {
+   "id": "d4",
+   "spk": "mom",
+   "text": "Four.",
+   "start": 34.372,
+   "end": 34.999
+  },
+  {
+   "id": "n8",
+   "spk": "narr",
+   "text": "Mom was holding my hand...",
+   "start": 37.199,
+   "end": 39.129
+  },
+  {
+   "id": "n9",
+   "spk": "narr",
+   "text": "so why did her voice come from upstairs?",
+   "start": 39.829,
+   "end": 42.4
+  },
+  {
+   "id": "w1",
+   "spk": "dad",
+   "text": "Don't... open... your eyes.",
+   "start": 44.0,
+   "end": 46.009
+  },
+  {
+   "id": "n10",
+   "spk": "narr",
+   "text": "I didn't.",
+   "start": 47.409,
+   "end": 48.438
+  },
+  {
+   "id": "n11",
+   "spk": "narr",
+   "text": "But the fingers around mine...",
+   "start": 49.338,
+   "end": 51.29
+  },
+  {
+   "id": "n12",
+   "spk": "narr",
+   "text": "kept getting longer.",
+   "start": 51.89,
+   "end": 53.313
+  },
+  {
+   "id": "x1",
+   "spk": "thing",
+   "text": "Count again.",
+   "start": 56.313,
+   "end": 57.338
+  }
+ ]
+}
