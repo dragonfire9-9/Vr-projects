@@ -1,0 +1,119 @@
+{
+ "total": 50.85129166666666,
+ "lines": [
+  {
+   "id": "town",
+   "text": "In this town...",
+   "start": 0.8,
+   "end": 2.02
+  },
+  {
+   "id": "inside",
+   "text": "everybody goes inside before dark.",
+   "start": 2.72,
+   "end": 5.371
+  },
+  {
+   "id": "lock",
+   "text": "They lock their doors.",
+   "start": 5.971,
+   "end": 7.485
+  },
+  {
+   "id": "blinds",
+   "text": "They close the blinds.",
+   "start": 7.835,
+   "end": 9.406
+  },
+  {
+   "id": "kids",
+   "text": "Nobody plays outside. Not even the kids.",
+   "start": 10.006,
+   "end": 13.029
+  },
+  {
+   "id": "grandma",
+   "text": "Even grandma stopped going to bingo.",
+   "start": 13.629,
+   "end": 16.018
+  },
+  {
+   "id": "rumor",
+   "text": "They say, if you hear a ball bouncing after midnight...",
+   "start": 16.918,
+   "end": 19.996
+  },
+  {
+   "id": "look",
+   "text": "you don't look.",
+   "start": 20.496,
+   "end": 21.484
+  },
+  {
+   "id": "except",
+   "text": "Except me.",
+   "start": 22.884,
+   "end": 23.931
+  },
+  {
+   "id": "huss1",
+   "text": "Huss.",
+   "start": 24.831,
+   "end": 25.498
+  },
+  {
+   "id": "huss2",
+   "text": "Huss.",
+   "start": 26.048,
+   "end": 26.716
+  },
+  {
+   "id": "huss3",
+   "text": "Huss.",
+   "start": 27.266,
+   "end": 27.934
+  },
+  {
+   "id": "night1",
+   "text": "Every night, I practice.",
+   "start": 28.934,
+   "end": 30.538
+  },
+  {
+   "id": "night2",
+   "text": "Every night, the court lights flicker.",
+   "start": 30.938,
+   "end": 33.049
+  },
+  {
+   "id": "night3",
+   "text": "And every night... someone new is watching from the fence.",
+   "start": 33.549,
+   "end": 36.94
+  },
+  {
+   "id": "tonight",
+   "text": "Tonight...",
+   "start": 38.24,
+   "end": 38.925
+  },
+  {
+   "id": "stop",
+   "text": "the bouncing didn't stop, when I stopped.",
+   "start": 39.525,
+   "end": 41.932
+  },
+  {
+   "id": "play",
+   "text": "He just wanted to play one on one.",
+   "start": 44.532,
+   "end": 46.577
+  },
+  {
+   "id": "undef",
+   "text": "He's undefeated.",
+   "start": 47.477,
+   "end": 48.851
+  }
+ ]
+}
