@@ -215,6 +215,22 @@ public final class Cinematics {
         // Anchor: the front door, facing out over the lawn (local +z is away from the house).
         // Waking in the grass under a clear sky; turning back to the house and its painting;
         // rising to find the small storm on the horizon.
+        // ------------------------------------------------------------ the chase ends at the cathedral doors
+        // Anchor: the cathedral entrance, facing OUT the way the party ran; the pack is staged 8-10 blocks out.
+        def("sanctuary")
+                .light(0, "storm", 0.9f, 0)
+                .key(0, 1.6, 1.7, -2.6, 0, 1.6, 9, 66, 0)
+                .key(60, 0.5, 1.8, -1.2, 0, 1.7, 9, 56, -1)
+                .key(115, 0, 4.2, -6.5, 0, 1.4, 8, 66, 0)
+                .key(150, 0, 5.0, -8.0, 0, 1.2, 8, 70, 0)
+                .sound(0, "entity.hollow.groan", 1f, 0.55f)
+                .say(18, "iris", c("sanctuary", 0), 60)
+                .fx(44, LIGHTNING, 0.7f, 5)
+                .sound(46, "ambient.thunder", 1f, 0.8f)
+                .say(82, "mara", c("sanctuary", 1), 64)
+                .sound(120, "entity.hollow.groan", 0.7f, 0.5f)
+                .fades(4, 25);
+
         def("epilogue")
                 .light(0, "dawn", 0.85f, 0)
                 .key(0, 0.5, 0.4, 9, 0.8, 9, 14, 72, -4)

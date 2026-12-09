@@ -152,6 +152,8 @@ for k, v in {'mara': 'Mara', 'theo': 'Theo', 'iris': 'Iris', 'entity': '???', 'w
 
 # ------------------------------------------------------------------ cinematics
 CINE = {
+    'sanctuary': ['They stopped. Why did they stop?',
+                  'It\'s his house. Even they won\'t walk into it uninvited.'],
     'intro': ['Here. This is the place on the map. Ashgrave Manor.',
               'Great. Abandoned mansion, thunderstorm, no phone signal. Recording, by the way. For the documentary.',
               'I know this house. I\'ve never been here... but I\'ve painted that window.',
@@ -230,7 +232,8 @@ IDLE = {
 }
 TRIGGERS = {
     'mara': {'lantern': 'Here, take Grandfather\'s lantern. Hold it up if anything moves. Trust me on that.', 'hall': 'The hall. That staircase — I\'ve walked up it in my sleep.', 'wrath': 'The last fragment. Put it with the others before it changes its mind.',
-             'sigil': 'That\'s the key to the Eye. I\'m not ready. Let\'s go anyway.', 'eye_gate': 'This is it. Whatever happens past this gate, keep your eyes open.'},
+             'sigil': 'That\'s the key to the Eye. I\'m not ready. Let\'s go anyway.', 'eye_gate': 'This is it. Whatever happens past this gate, keep your eyes open.',
+             'run': 'They heard us. Don\'t look back. The cathedral. RUN!'},
     'theo': {'study': 'Desk, journals, creepy drawings. Somebody kept notes. Let\'s read the notes.'},
     'iris': {'mirror': 'That\'s Ashgrave. But it\'s backwards. Theo\'s in there — I can hear the tape.',
              'village': 'The bell. They used to ring it for every face he took.',

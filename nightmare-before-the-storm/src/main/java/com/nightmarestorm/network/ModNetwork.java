@@ -29,6 +29,7 @@ public final class ModNetwork {
         r.playToServer(MimicVoicePrefsPayload.TYPE, MimicVoicePrefsPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.nightmarestorm.events.MimicDirector.setVoicePrefs(sp, p);
         }));
+        r.playToClient(ChasePayload.TYPE, ChasePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onChase(p)));
         r.playToClient(VoicePayload.TYPE, VoicePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientBridge.get().onVoice(p)));
         r.playToServer(VoiceFramePayload.TYPE, VoiceFramePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.nightmarestorm.events.VoiceRelay.onFrame(sp, p);

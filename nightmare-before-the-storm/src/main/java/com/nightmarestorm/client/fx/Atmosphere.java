@@ -70,13 +70,15 @@ public final class Atmosphere {
         float bloom = ClientConfig.BLOOM.get() && !low ? (inOtherworld ? 0.55f : 0.25f) : 0f;
         float blur = low ? 0 : ScreenEffects.value(com.nightmarestorm.network.ScreenFxPayload.BLUR_HURT, partial);
         if (CinematicPlayer.active()) { grain += 0.2f; vignette += 0.2f; }
+        float chase = com.nightmarestorm.client.ChaseClient.intensity();
+        if (chase > 0) { vignette += 0.35f * chase; chroma += ClientConfig.CHROMATIC.get() ? 0.15f * chase : 0; }
         return new float[]{vignette, grain, chroma, distort, desat, tr, tg, tb, bloom, blur};
     }
 
     /** The post pass only runs where it matters (or while an effect is playing). */
     public static boolean postActive() {
         if (!ClientConfig.POST_EFFECTS.get()) return false;
-        return inOtherworld || CinematicPlayer.active() || ClientState.dread > 5
+        return inOtherworld || CinematicPlayer.active() || ClientState.dread > 5 || com.nightmarestorm.client.ChaseClient.intensity() > 0
                 || ScreenEffects.value(com.nightmarestorm.network.ScreenFxPayload.DISTORT, 0) > 0
                 || ScreenEffects.value(com.nightmarestorm.network.ScreenFxPayload.CHROMATIC, 0) > 0
                 || ScreenEffects.value(com.nightmarestorm.network.ScreenFxPayload.BLUR_HURT, 0) > 0;

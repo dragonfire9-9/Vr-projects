@@ -111,6 +111,7 @@ public final class Lives {
         ServerLevel ow = server.overworld();
         CampaignData d = CampaignData.get(ow);
         NightmareStorm.LOG.info("Restarting the campaign (attempt {})", d.attempt + 1);
+        Chase.cancel();
         d.lives = MAX;
         d.gameOver = false;
         d.attempt++;

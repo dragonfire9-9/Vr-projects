@@ -91,6 +91,11 @@ public abstract class NightmareMonster extends Monster implements Supernatural, 
     public void onStalkPulse(Player target) {}
     public void huntTick(Player target) {}
     public boolean ignoresWards() { return false; }
+
+    private boolean chaser;
+    /** Part of a scripted chase: it hunts through wards and light until the chase ends. Not saved. */
+    public boolean isChaser() { return chaser; }
+    public void setChaser(boolean on) { chaser = on; }
     public boolean freezesWhenWatched() { return false; }
     public int vanishDuration() { return 20; }
     public void beginVanish(Player target) {}

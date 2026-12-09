@@ -41,6 +41,7 @@ public final class ClientEvents {
         ScreenEffects.tick();
         HorrorVisuals.tick();
         CinematicPlayer.tick();
+        ChaseClient.tick();
         Dialogue.tick();
         TitleOverlay.tick();
         TapePlayer.tick();
@@ -60,6 +61,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
         ClientState.reset();
+        ChaseClient.reset();
         ScreenEffects.clear();
         HorrorVisuals.clear();
         CinematicPlayer.stop();
@@ -150,6 +152,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void fov(ViewportEvent.ComputeFov e) {
+        if (ChaseClient.intensity() > 0 && !CinematicPlayer.active()) e.setFOV(e.getFOV() * ChaseClient.fov((float) e.getPartialTick()));
         if (CinematicPlayer.active()) {
             e.setFOV(CinematicPlayer.fov((float) e.getPartialTick()));
             return;

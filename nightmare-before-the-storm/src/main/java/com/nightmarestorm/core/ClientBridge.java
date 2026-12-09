@@ -19,6 +19,7 @@ public final class ClientBridge {
         default void onPlayerSync(PlayerSyncPayload p) {}
         default void onBossInfo(BossInfoPayload p) {}
         default void onMimicCall(com.nightmarestorm.network.MimicCallPayload p) {}
+        default void onChase(com.nightmarestorm.network.ChasePayload p) {}
         default void onVoice(com.nightmarestorm.network.VoicePayload p) {}
         default void onLives(LifePayload p) {}
     }

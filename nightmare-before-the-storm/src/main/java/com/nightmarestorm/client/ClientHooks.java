@@ -30,6 +30,7 @@ public final class ClientHooks implements ClientBridge.Actions {
     @Override public void onPlayerSync(PlayerSyncPayload p) { ClientState.apply(p.data()); }
     @Override public void onBossInfo(BossInfoPayload p) { BossBars.update(p); }
     @Override public void onMimicCall(com.nightmarestorm.network.MimicCallPayload p) { MimicClient.onCall(p); }
+    @Override public void onChase(com.nightmarestorm.network.ChasePayload p) { ChaseClient.onUpdate(p); }
     @Override public void onVoice(com.nightmarestorm.network.VoicePayload p) { com.nightmarestorm.client.voice.ProximityVoice.receive(p); }
 
     @Override

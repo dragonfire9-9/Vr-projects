@@ -100,7 +100,7 @@ public final class CampaignDirector {
     }
 
     @SubscribeEvent
-    public static void onStopped(ServerStoppedEvent e) { DELAYED.clear(); bossPending = false; }
+    public static void onStopped(ServerStoppedEvent e) { DELAYED.clear(); bossPending = false; Chase.clear(); }
 
     /** Picks a site near spawn and starts raising Ashgrave Manor. */
     public static void startCampaign(ServerPlayer starter) {
@@ -220,6 +220,7 @@ public final class CampaignDirector {
                 try { d.task().run(); } catch (Exception ex) { NightmareStorm.LOG.error("Story task failed", ex); }
             }
         }
+        Chase.tick();
         if (now % 10 != 0) return;
         CampaignData data = CampaignData.get(server.overworld());
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
@@ -276,6 +277,13 @@ public final class CampaignDirector {
                 if (near(sp, RegionMap.landmark(RegionMap.DROWNED_VILLAGE), 70) && data.once("village_seen")) {
                     friendSays(sp, Friend.IRIS, "trigger.village");
                     InjuryEvents.sync(sp);
+                }
+                // The last stretch to the cathedral is a run: the village's hollowed folk come for the party.
+                BlockPos door = CampaignData.cathedralWorld(CathedralBlueprint.ENTRANCE);
+                double toDoor = Math.sqrt(sp.distanceToSqr(door.getX() + 0.5, sp.getY(), door.getZ() + 0.5));
+                if (toDoor < 115 && toDoor > 45 && sp.getX() < door.getX() && !data.flag(Chase.CATHEDRAL_RUN.id() + "_done")
+                        && !Chase.running() && sp.gameMode.isSurvival() && Chase.start(Chase.CATHEDRAL_RUN, sp)) {
+                    friendSays(sp, Friend.MARA, "trigger.run");
                 }
                 if (nearFlat(sp, CampaignData.cathedralWorld(CathedralBlueprint.NAVE_CENTER), 16, 8)) beginKing(sp, data);
             }

@@ -41,7 +41,7 @@ public final class StoryCommands {
                     StringBuilder friends = new StringBuilder();
                     for (Friend f : Friend.values()) friends.append(f.id).append(data.alive(f) ? "=alive " : "=lost ");
                     c.getSource().sendSuccess(() -> Component.literal("Chapter " + data.chapter + " | manor " + data.manorOrigin
-                            + (data.manorBuilt ? " (built)" : data.buildQueued ? " (building)" : "") + " | " + friends + "| flags " + data.flags.size()), false);
+                            + (data.manorBuilt ? " (built)" : data.buildQueued ? " (building)" : "") + " | " + friends + "| flags " + data.flags + " | chase " + Chase.describe()), false);
                     return 1;
                 }))
                 // Replays the end credits (and the completion screen after them) for the given players.
@@ -79,6 +79,15 @@ public final class StoryCommands {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             Cinematics.play(p, StringArgumentType.getString(c, "id"), c.getSource().getPosition(), c.getSource().getRotation().y);
                             return 1;
+                        })))
+                .then(Commands.literal("chase").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("stop").executes(c -> { Chase.cancel(); return 1; }))
+                        .then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
+                            Chase.Def def = Chase.DEFS.get(StringArgumentType.getString(c, "id"));
+                            if (def == null) { c.getSource().sendFailure(Component.literal("Unknown chase. Known: " + Chase.DEFS.keySet())); return 0; }
+                            boolean ok = Chase.start(def, c.getSource().getPlayerOrException());
+                            if (!ok) c.getSource().sendFailure(Component.literal("A chase is already running."));
+                            return ok ? 1 : 0;
                         })))
                 .then(Commands.literal("goto").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("place", StringArgumentType.word())

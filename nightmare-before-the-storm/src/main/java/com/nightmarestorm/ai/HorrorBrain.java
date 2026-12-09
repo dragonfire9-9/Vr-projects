@@ -54,7 +54,7 @@ public final class HorrorBrain {
 
     /** A sudden flash (lightning, a flare): creatures that fear light break off and back away for a while. */
     public void flinch(int ticks) {
-        if (!p.fearsLight || state == BrainState.VANISHING) return;
+        if (!p.fearsLight || mob.isChaser() || state == BrainState.VANISHING) return;
         flinchTicks = Math.max(flinchTicks, ticks);
         if (state != BrainState.RETREATING) setState(BrainState.RETREATING);
     }
@@ -93,7 +93,7 @@ public final class HorrorBrain {
         if ((mob.tickCount + mob.getId()) % 40 == 0) wardedCache = RitualCandleBlock.isWarded(level, mob.blockPosition());
 
         // Wards repel lesser creatures absolutely.
-        if (wardedCache && state != BrainState.RETREATING && state != BrainState.VANISHING && !mob.ignoresWards()) {
+        if (wardedCache && state != BrainState.RETREATING && state != BrainState.VANISHING && !mob.ignoresWards() && !mob.isChaser()) {
             setState(BrainState.RETREATING);
         }
         if (target != null && (!target.isAlive() || target.isSpectator() || target.isCreative() || target.hasEffect(ModEffects.WARDED)
@@ -203,7 +203,7 @@ public final class HorrorBrain {
     }
 
     private boolean threatenedByLight() {
-        if (!p.fearsLight) return false;
+        if (!p.fearsLight || mob.isChaser()) return false;
         if (mob.level().getBrightness(LightLayer.BLOCK, mob.blockPosition()) >= 12) return true;
         if (flinchTicks > 0) return true;
         for (Player pl : mob.level().players()) {

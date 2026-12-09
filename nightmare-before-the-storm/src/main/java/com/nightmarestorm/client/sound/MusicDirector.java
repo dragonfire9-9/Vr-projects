@@ -44,6 +44,7 @@ public final class MusicDirector {
             e.overrideMusic(music(s, true));
             return;
         }
+        if (com.nightmarestorm.client.ChaseClient.active()) { e.overrideMusic(music(ModSounds.MUSIC_TENSION.get(), true)); return; }
         if (ClientState.chapter == Chapter.ENDING || ClientState.chapter == Chapter.COMPLETE) {
             e.setMusic(music(ModSounds.MUSIC_ENDING.get(), false));
             return;

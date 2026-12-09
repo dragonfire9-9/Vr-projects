@@ -226,6 +226,40 @@ public final class MechanicsTests {
         h.succeed();
     }
 
+    /**
+     * A chase sets its pack loose behind the runner and, once the runner has covered 95% of the way to the
+     * goal, hands off to its cinematic: the chase ends, the pack is frozen on its marks, the run is recorded.
+     */
+    @GameTest(template = FLOOR, batch = "chase", timeoutTicks = 200)
+    public static void chaseHandsOffAtNinetyFive(GameTestHelper h) {
+        var lvl = h.getLevel();
+        BlockPos origin = h.absolutePos(new BlockPos(1, 1, 1));
+        for (int cx = (origin.getX() - 48) >> 4; cx <= (origin.getX() + 80) >> 4; cx++)
+            for (int cz = (origin.getZ() - 32) >> 4; cz <= (origin.getZ() + 32) >> 4; cz++) lvl.getChunk(cx, cz);
+        ServerPlayer runner = h.makeMockServerPlayerInLevel();
+        runner.teleportTo(lvl, origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5, 0, 0);
+        BlockPos goal = origin.east(60);
+        var def = new com.nightmarestorm.story.Chase.Def("test_run", () -> com.nightmarestorm.core.ModEntities.HOLLOW_VILLAGER.get(), 3, 600,
+                "sanctuary", () -> goal);
+        com.nightmarestorm.story.Chase.cancel();
+        h.assertTrue(com.nightmarestorm.story.Chase.start(def, runner), "chase did not start");
+        h.assertTrue(com.nightmarestorm.story.Chase.pursuerCount() == 3, "pack not spawned: " + com.nightmarestorm.story.Chase.pursuerCount());
+        h.assertTrue(!com.nightmarestorm.story.Chase.start(def, runner), "a second chase started on top of the first");
+        var pack = lvl.getEntitiesOfClass(com.nightmarestorm.entity.creature.NightmareMonster.class, new net.minecraft.world.phys.AABB(origin).inflate(40),
+                com.nightmarestorm.entity.creature.NightmareMonster::isChaser);
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(com.nightmarestorm.story.Chase.running() && com.nightmarestorm.story.Chase.progress() < 0.95f, "ended early");
+            runner.teleportTo(lvl, goal.getX() - 3 + 0.5, origin.getY(), goal.getZ() + 0.5, 0, 0);   // 95% of 60 blocks
+        });
+        h.runAfterDelay(14, () -> {
+            h.assertTrue(!com.nightmarestorm.story.Chase.running(), "no hand-off at 95%");
+            h.assertTrue(com.nightmarestorm.story.CampaignData.get(lvl).flag("test_run_done"), "run not recorded");
+            h.assertTrue(pack.size() == 3 && pack.stream().allMatch(m -> m.isNoAi()), "pack not frozen on its marks");
+            pack.forEach(net.minecraft.world.entity.Entity::discard);
+            h.succeed();
+        });
+    }
+
     /** No voice is imitated without the player's own opt-in; withdrawing it, or garbage values, leaves none. */
     @GameTest(template = FLOOR)
     public static void mimicVoiceNeedsConsent(GameTestHelper h) {
