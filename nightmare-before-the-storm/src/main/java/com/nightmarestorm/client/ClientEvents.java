@@ -42,6 +42,7 @@ public final class ClientEvents {
         HorrorVisuals.tick();
         CinematicPlayer.tick();
         ChaseClient.tick();
+        com.nightmarestorm.client.anim.ViewModel.tick();
         Dialogue.tick();
         TitleOverlay.tick();
         TapePlayer.tick();
