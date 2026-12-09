@@ -46,6 +46,7 @@ public final class Cinematics {
         // ------------------------------------------------------------ PROLOGUE: arriving at Ashgrave
         // Anchor: the manor's front door, facing into the house.
         def("intro")
+                .light(0, "storm", 0.85f, 0)
                 .key(0, 30, 34, -90, 0, 18, 10, 60, 0)
                 .key(160, 18, 22, -55, 0, 14, 8, 62, -2)
                 .key(320, -10, 10, -28, 0, 9, 4, 66, 1)
@@ -68,6 +69,7 @@ public final class Cinematics {
         // ------------------------------------------------------------ the rift opens
         // Anchor: portal centre, facing into the chamber.
         def("rift_open")
+                .light(0, "blood", 0.85f, 0)
                 .key(0, 2, 2.5, 7, 0, 1, 0, 70, 0)
                 .key(80, -1.5, 1.8, 5, 0, 1.2, 0, 66, -2)
                 .key(170, 0, 1.4, 3.2, 0, 1.4, 0, 58, 0)
@@ -85,6 +87,7 @@ public final class Cinematics {
 
         // ------------------------------------------------------------ the Otherworld
         def("arrival")
+                .light(0, "cold", 0.85f, 0)
                 .key(0, 0, 1.6, 0.1, 0, 1.6, 6, 30, 6)
                 .key(60, 0, 2.5, -2, 0, 2, 8, 60, 2)
                 .key(150, 6, 9, -10, 0, 4, 20, 70, 0)
@@ -100,6 +103,7 @@ public final class Cinematics {
         // ------------------------------------------------------------ THE WIDOW
         // Anchor: arena centre beneath the Mirror Manor, facing the throne.
         def("widow_intro")
+                .light(0, "dark", 0.85f, 0)
                 .key(0, 0, 3, -12, 0, 2, 8, 70, 0)
                 .key(90, 3, 2, -4, 0, 3, 10, 64, -1)
                 .key(170, 1, 2.2, 6, 0, 3.5, 14, 50, 0)
@@ -118,6 +122,7 @@ public final class Cinematics {
                 .fades(15, 10);
 
         def("widow_death")
+                .light(0, "dawn", 0.85f, 0)
                 .key(0, 0, 2, -8, 0, 2, 2, 60, 0)
                 .key(120, 2, 1.6, -4, 0, 1.4, 1, 54, -2)
                 .key(240, 0, 4, -10, 0, 1, 2, 70, 0)
@@ -131,6 +136,7 @@ public final class Cinematics {
         // ------------------------------------------------------------ THE HOLLOW KING
         // Anchor: the throne, facing down the nave.
         def("king_intro")
+                .light(0, "candle", 0.85f, 0)
                 .key(0, 0, 4, 60, 0, 6, 0, 64, 0)
                 .key(110, 0, 5, 30, 0, 5, 0, 66, 0)
                 .key(200, 3, 3, 7, 0, 3.5, 0, 56, -1)
@@ -147,6 +153,7 @@ public final class Cinematics {
 
         // Anchor: nave centre, facing the rose window.
         def("iris_window")
+                .light(0, "candle", 0.85f, 0)
                 .key(0, 0, 2, -4, 0, 4, 20, 66, 0)
                 .key(120, -3, 4, 10, 0, 12, 40, 60, 0)
                 .key(240, 0, 10, 26, 0, 19, 43, 50, 0)
@@ -163,6 +170,7 @@ public final class Cinematics {
         // ------------------------------------------------------------ THE STORMBRINGER
         // Anchor: the eye centre, facing the gate.
         def("storm_intro")
+                .light(0, "storm", 0.85f, 0)
                 .key(0, 0, 3, -30, 0, 10, 0, 70, 0)
                 .key(100, 10, 6, -18, 0, 12, 0, 66, -3)
                 .key(220, 0, 16, -12, 0, 14, 0, 74, 0)
@@ -179,6 +187,7 @@ public final class Cinematics {
                 .fades(15, 10);
 
         def("mara_sacrifice")
+                .light(0, "blood", 0.85f, 0)
                 .key(0, 0, 3, -14, 0, 4, 0, 66, 0)
                 .key(80, 3, 2, -6, 0, 3, 0, 58, -2)
                 .key(170, -2, 3, -3, 0, 6, 0, 52, 2)
@@ -192,6 +201,7 @@ public final class Cinematics {
                 .fades(5, 30);
 
         def("ending")
+                .light(0, "dawn", 0.85f, 0)
                 .key(0, 0, 4, -20, 0, 6, 0, 70, 0)
                 .key(150, 0, 20, -40, 0, 10, 0, 72, 0)
                 .key(300, 0, 60, -80, 0, 20, 0, 75, 0)
@@ -206,6 +216,7 @@ public final class Cinematics {
         // Waking in the grass under a clear sky; turning back to the house and its painting;
         // rising to find the small storm on the horizon.
         def("epilogue")
+                .light(0, "dawn", 0.85f, 0)
                 .key(0, 0.5, 0.4, 9, 0.8, 9, 14, 72, -4)
                 .key(110, 0.2, 0.9, 10, 0, 7, 16, 70, 0)
                 .key(140, -2.5, 2.2, 15, 0, 5, -2, 62, 0)
@@ -220,6 +231,7 @@ public final class Cinematics {
 
         // ------------------------------------------------------------ sealed memories (anchored on the player)
         def("memory_first_guests")
+                .light(0, "candle", 0.85f, 0)
                 .key(0, 0, 1.6, 0, 0, 1.6, 6, 70, 0)
                 .key(80, 3, 2.5, -2, 0, 1.6, 3, 64, 4)
                 .key(160, 0, 4, -5, 0, 1.6, 3, 60, -4)
@@ -232,6 +244,7 @@ public final class Cinematics {
                 .fades(30, 30);
 
         def("memory_iris_dream")
+                .light(0, "cold", 0.85f, 0)
                 .key(0, 0, 1.6, 0, 0, 1.6, 6, 70, 0)
                 .key(120, 0, 6, -4, 0, 1.6, 4, 50, 10)
                 .key(240, 0, 1.6, -1, 0, 1.6, 6, 80, 0)

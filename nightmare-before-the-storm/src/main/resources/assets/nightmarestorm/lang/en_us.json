@@ -619,6 +619,7 @@
  "nightmarestorm.configuration.voiceActivationThreshold": "Voice Activation Threshold (dB)",
  "nightmarestorm.configuration.microphoneGain": "Microphone Gain",
  "nightmarestorm.configuration.voice": "Voice Chat",
+ "nightmarestorm.configuration.lightGrading": "Light Mood & Lightning",
  "nightmarestorm.configuration.maxRange": "Maximum Voice Range",
  "nightmarestorm.configuration.appearanceRate": "Appearance Rate",
  "nightmarestorm.configuration.tellStrength": "Tell Strength",

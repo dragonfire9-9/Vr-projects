@@ -34,6 +34,7 @@ public final class ClientConfig {
     public static final ModConfigSpec.DoubleValue VOICE_VOLUME;
     public static final ModConfigSpec.DoubleValue VOICE_RANGE;
     public static final ModConfigSpec.DoubleValue VOICE_THRESHOLD, MIC_GAIN;
+    public static final ModConfigSpec.BooleanValue LIGHT_GRADING;
     public static final ModConfigSpec.BooleanValue MIMIC_VOICE_OPT_IN;
     public static final ModConfigSpec.DoubleValue MIMIC_VOICE_PITCH;
     public static final ModConfigSpec.DoubleValue MIMIC_VOICE_TIMBRE;
@@ -93,6 +94,8 @@ public final class ClientConfig {
         b.pop();
         b.push("lighting");
         DYNAMIC_LIGHTS = b.comment("Held lanterns, candles and torches light the world around you.").define("dynamicLights", true);
+        LIGHT_GRADING = b.comment("Coloured, flickering and pulsing light per region, boss and scene, moonlight, and lightning that lights the world.")
+                .define("lightGrading", true);
         DYNAMIC_LIGHT_INTERVAL = b.comment("Ticks between dynamic light updates. Higher is cheaper.").defineInRange("dynamicLightInterval", 2, 1, 10);
         b.pop();
         SPEC = b.build();

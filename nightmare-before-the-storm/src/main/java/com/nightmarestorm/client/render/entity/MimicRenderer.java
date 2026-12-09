@@ -61,6 +61,8 @@ public class MimicRenderer extends LivingEntityRenderer<Mimic, PlayerModel<Mimic
     /** Short, unpredictable flickers of the true form, more often the clumsier this one is. */
     private static boolean slips(Mimic m, float age) {
         if (m.stage() != Mimic.Stage.OBSERVATION && m.stage() != Mimic.Stage.IMITATION && m.stage() != Mimic.Stage.LURING) return false;
+        // Lightning shows things as they are: a bright flash catches the true form.
+        if (com.nightmarestorm.client.light.LightDirector.flash() > 0.45f) return true;
         long window = (long) (age / 3);
         long h = (m.getId() * 0x9E3779B97F4A7C15L) ^ (window * 0xC2B2AE3D27D4EB4FL);
         h ^= h >>> 29;

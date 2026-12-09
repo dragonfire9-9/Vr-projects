@@ -431,7 +431,7 @@ for k, v in {'glitchMultiplayerButton': 'Hidden Multiplayer Entry', 'viewModelMo
              'syntheticVoiceTimbre': 'Synthetic Voice Breathiness', 'lighting': 'Lighting', 'dynamicLights': 'Dynamic Hand Lights',
              'dynamicLightInterval': 'Dynamic Light Update Interval', 'mimics': 'Mimics', 'lifetimeSeconds': 'Lifetime (seconds)',
              'voiceActivationThreshold': 'Voice Activation Threshold (dB)', 'microphoneGain': 'Microphone Gain',
-             'voice': 'Voice Chat', 'maxRange': 'Maximum Voice Range',
+             'voice': 'Voice Chat', 'lightGrading': 'Light Mood & Lightning', 'maxRange': 'Maximum Voice Range',
              'appearanceRate': 'Appearance Rate', 'tellStrength': 'Tell Strength', 'syntheticVoices': 'Allow Synthetic Voice Imitation'}.items():
     put(f'{NS}.configuration.{k}', v)
 

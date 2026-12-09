@@ -15,7 +15,7 @@ import java.util.List;
 public final class CinematicScript {
     public record Key(int tick, Vec3 pos, Vec3 look, float fov, float roll) {}
 
-    public enum CueType { SAY, FX, SOUND, TITLE }
+    public enum CueType { SAY, FX, SOUND, TITLE, LIGHT }
 
     public record Cue(int tick, CueType type, String a, String b, float f, int d) {}
 
@@ -43,24 +43,37 @@ public final class CinematicScript {
     }
 
     public CinematicScript say(int tick, String speaker, String key, int duration) {
-        cues.add(new Cue(tick, CueType.SAY, speaker, key, 0, duration));
+        addCue(new Cue(tick, CueType.SAY, speaker, key, 0, duration));
         return this;
     }
 
     public CinematicScript fx(int tick, int effect, float intensity, int duration) {
-        cues.add(new Cue(tick, CueType.FX, Integer.toString(effect), "", intensity, duration));
+        addCue(new Cue(tick, CueType.FX, Integer.toString(effect), "", intensity, duration));
         return this;
     }
 
     /** {@code sound} is a sound event id without namespace (e.g. "event.sting"), or a full id. */
     public CinematicScript sound(int tick, String sound, float volume, float pitch) {
-        cues.add(new Cue(tick, CueType.SOUND, sound, Float.toString(pitch), volume, 0));
+        addCue(new Cue(tick, CueType.SOUND, sound, Float.toString(pitch), volume, 0));
         return this;
     }
 
     public CinematicScript title(int tick, String key, int duration) {
-        cues.add(new Cue(tick, CueType.TITLE, key, "", 0, duration));
+        addCue(new Cue(tick, CueType.TITLE, key, "", 0, duration));
         return this;
+    }
+
+    /** A lighting mood for {@code duration} ticks (0 = to the end of the scene): dark, candle, blood, storm, cold or dawn (client LightDirector.Cue). */
+    public CinematicScript light(int tick, String mood, float strength, int duration) {
+        addCue(new Cue(tick, CueType.LIGHT, mood, "", strength, duration));
+        return this;
+    }
+
+    /** Keeps cues in time order however they were authored (stable for cues on the same tick). */
+    private void addCue(Cue c) {
+        int i = cues.size();
+        while (i > 0 && cues.get(i - 1).tick() > c.tick()) i--;
+        cues.add(i, c);
     }
 
     public CinematicScript length(int ticks) { duration = Math.max(duration, ticks); return this; }

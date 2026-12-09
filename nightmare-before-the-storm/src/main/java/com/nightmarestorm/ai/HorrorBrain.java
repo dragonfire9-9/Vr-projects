@@ -49,6 +49,15 @@ public final class HorrorBrain {
     }
 
     public BrainState state() { return state; }
+
+    private int flinchTicks;
+
+    /** A sudden flash (lightning, a flare): creatures that fear light break off and back away for a while. */
+    public void flinch(int ticks) {
+        if (!p.fearsLight || state == BrainState.VANISHING) return;
+        flinchTicks = Math.max(flinchTicks, ticks);
+        if (state != BrainState.RETREATING) setState(BrainState.RETREATING);
+    }
     public Player target() { return target; }
     public BehaviorProfile profile() { return p; }
 
@@ -79,6 +88,7 @@ public final class HorrorBrain {
         if (home == null) home = mob.blockPosition();
         stateTicks++;
         if (attackCooldown > 0) attackCooldown--;
+        if (flinchTicks > 0) flinchTicks--;
         boolean perceive = (mob.tickCount + mob.getId()) % 5 == 0;
         if ((mob.tickCount + mob.getId()) % 40 == 0) wardedCache = RitualCandleBlock.isWarded(level, mob.blockPosition());
 
@@ -140,7 +150,7 @@ public final class HorrorBrain {
     /** Effective sight: darkness and sneaking hide you; a lantern or the Signet gives you away. */
     public double detectionRange(Player pl) {
         double range = p.sightRange;
-        boolean lantern = AncientLanternItem.isCarrying(pl);
+        boolean lantern = AncientLanternItem.isCarrying(pl) || com.nightmarestorm.core.LightSources.handLight(pl) >= 10;
         int light = pl.level().getBrightness(LightLayer.BLOCK, pl.blockPosition());
         if (!lantern && light < 5) range *= 0.6;
         if (pl.isShiftKeyDown()) range *= 0.55;
@@ -195,8 +205,11 @@ public final class HorrorBrain {
     private boolean threatenedByLight() {
         if (!p.fearsLight) return false;
         if (mob.level().getBrightness(LightLayer.BLOCK, mob.blockPosition()) >= 12) return true;
+        if (flinchTicks > 0) return true;
         for (Player pl : mob.level().players()) {
-            if (pl.distanceToSqr(mob) < 9 * 9 && AncientLanternItem.isRaised(pl)) return true;
+            if (pl.isSpectator()) continue;
+            double r = AncientLanternItem.isRaised(pl) ? 9 : com.nightmarestorm.core.LightSources.fearRadius(com.nightmarestorm.core.LightSources.handLight(pl));
+            if (r > 0 && pl.distanceToSqr(mob) < r * r) return true;
         }
         return false;
     }

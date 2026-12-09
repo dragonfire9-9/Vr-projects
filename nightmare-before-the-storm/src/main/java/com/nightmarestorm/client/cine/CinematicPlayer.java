@@ -58,6 +58,7 @@ public final class CinematicPlayer {
             case SAY -> Dialogue.say(c.a(), c.b(), c.d());
             case FX -> ScreenEffects.add(Integer.parseInt(c.a()), c.f(), c.d());
             case TITLE -> TitleOverlay.show(c.a(), c.d());
+            case LIGHT -> com.nightmarestorm.client.light.LightDirector.cue(c.a(), c.f(), c.d() > 0 ? c.d() : script.duration - c.tick() + 10);
             case SOUND -> {
                 ResourceLocation id = c.a().contains(":") ? ResourceLocation.parse(c.a()) : NightmareStorm.id(c.a());
                 SoundEvent ev = BuiltInRegistries.SOUND_EVENT.get(id);

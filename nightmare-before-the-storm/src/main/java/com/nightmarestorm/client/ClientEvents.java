@@ -34,7 +34,9 @@ public final class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Atmosphere.tick();
+        com.nightmarestorm.client.light.DynamicLights.tick();
         if (mc.isPaused()) return;
+        com.nightmarestorm.client.light.LightDirector.tick();
         ClientState.tick();
         ScreenEffects.tick();
         HorrorVisuals.tick();
@@ -43,6 +45,16 @@ public final class ClientEvents {
         TitleOverlay.tick();
         TapePlayer.tick();
         AmbientDirector.tick();
+    }
+
+    /** Lightning lights everything for a moment, more the closer it strikes. */
+    @SubscribeEvent
+    public static void lightning(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide() || !(e.getEntity() instanceof net.minecraft.world.entity.LightningBolt bolt)) return;
+        var p = Minecraft.getInstance().player;
+        if (p == null) return;
+        double d = Math.sqrt(bolt.distanceToSqr(p));
+        com.nightmarestorm.client.light.LightDirector.flash((float) Mth.clamp(1.2 - d / 160.0, 0.25, 1.0));
     }
 
     @SubscribeEvent
@@ -97,8 +109,15 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void fogColor(ViewportEvent.ComputeFogColor e) {
-        if (!Atmosphere.inOtherworld()) return;
-        float[] c = Atmosphere.fogColor();
+        if (!Atmosphere.inOtherworld()) {
+            float f = com.nightmarestorm.client.light.LightDirector.flash();
+            if (f > 0) {   // a strike lights the overworld's haze too
+                float[] c = com.nightmarestorm.client.light.LightDirector.tintFog(new float[]{e.getRed(), e.getGreen(), e.getBlue()});
+                e.setRed(c[0]); e.setGreen(c[1]); e.setBlue(c[2]);
+            }
+            return;
+        }
+        float[] c = com.nightmarestorm.client.light.LightDirector.tintFog(Atmosphere.fogColor());
         float flash = ScreenEffects.flash(com.nightmarestorm.network.ScreenFxPayload.LIGHTNING, (float) e.getPartialTick());
         e.setRed(Mth.lerp(flash * 0.6f, c[0], 0.75f));
         e.setGreen(Mth.lerp(flash * 0.6f, c[1], 0.8f));

@@ -4,6 +4,6 @@
   "package": "com.nightmarestorm.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
-  "client": ["CameraMixin", "HumanoidModelMixin"],
+  "client": ["CameraMixin", "HumanoidModelMixin", "LevelRendererLightMixin", "EntityRendererLightMixin", "LightTextureMixin"],
   "injectors": { "defaultRequire": 1 }
 }
