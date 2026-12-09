@@ -33,6 +33,8 @@ def make_ir(dur, decay, bright=6000, predelay=0.01, seed=0):
     ir[0] += 0  # dry handled separately
     return ir / np.sqrt((ir ** 2).sum() / 2)
 IR_ROOM = make_ir(1.0, 0.22, 5000, 0.008, 1)
+IR_TINY = make_ir(0.18, 0.03, 6000, 0.004, 4)   # just a hint of space for dialogue
+talk = np.zeros((N, 2))
 IR_HOUSE = make_ir(2.2, 0.55, 2500, 0.03, 2)    # through the house / upstairs
 IR_OUT = make_ir(5.0, 1.4, 4000, 0.06, 3)       # outdoor town
 def verb(b, ir, wet):
@@ -179,17 +181,17 @@ for l in vo['lines']:
     elif spk in ('dad', 'kid') or (spk == 'mom' and l['id'] != 'd4'):
         pan = {'dad': -.35, 'kid': 0, 'mom': .35}[spk]; g = .55 if l['id'] == 'w1' else .9
         if l['id'] == 'w1':  # whisper: thin + breathy
-            v = hpf(v, 350) + bp(rng.normal(0, 1, len(v)), 2000, 7000) * np.abs(signal.hilbert(v)) * .6
-        place(room, l['start'], v, g, pan)
+            v = hpf(v, 250)
+        place(talk, l['start'], v, g, pan)
     elif l['id'] == 'd4':  # mom, upstairs, through the ceiling
-        place(house, l['start'], lpf(hpf(v, 200), 1600), .9, pan=-.6)
+        place(talk, l['start'], lpf(hpf(v, 200), 1800), .75, pan=-.5)  # muffled through the ceiling, not echoey
     elif spk == 'thing':  # distorted mom right at the ear: pitched voice + raw whisper layer, slight tremolo
-        env = np.abs(signal.hilbert(v)); wh = bp(rng.normal(0, 1, len(v)), 1500, 8000) * lpf(env, 40) * 1.4
+        env = np.abs(signal.hilbert(v)); wh = bp(rng.normal(0, 1, len(v)), 1500, 8000) * lpf(env, 40) * .45
         trem = 1 + .25 * np.sin(2 * np.pi * 9 * np.arange(len(v)) / SR)
         mix = (v * trem * .9 + wh); place(dry, l['start'], np.stack([mix * .9, mix], 1), 1.25)
 
 # ---------- reverbs & master ----------
-mixb = dry + verb(room, IR_ROOM, .35) + verb(house, IR_HOUSE, .9) + verb(outdoor, IR_OUT, .5) * (1 - .8 * in_s)
+mixb = dry + verb(talk, IR_TINY, .08) + verb(room, IR_ROOM, .3) + verb(house, IR_HOUSE, .9) + verb(outdoor, IR_OUT, .5) * (1 - .8 * in_s)
 # duck ambience/sfx a little under narration
 venv = lpf(np.abs(voice[:, 0]), 6); duck = (1 - .35 * np.clip(venv / (venv.max() * .2), 0, 1))[:, None]
 master = voice * 1.15 + mixb * duck

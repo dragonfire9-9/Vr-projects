@@ -71,6 +71,7 @@ function face(spec) {
     if (brows === 'flat') { line([[L - 20, 74], [L + 18, 76]]); line([[R - 18, 76], [R + 20, 74]]); }
     if (brows === 'worried') { line([[L - 20, 84], [L + 18, 70]]); line([[R - 18, 70], [R + 20, 84]]); }
     if (brows === 'scared') { line([[L - 22, 70], [L + 18, 58]]); line([[R - 18, 58], [R + 22, 70]]); }
+    if (brows === 'soft') { g.lineWidth = 5; g.beginPath(); g.arc(L, 92, 26, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); g.beginPath(); g.arc(R, 92, 26, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); if (eyes === 'closed') for (const x of [L, R]) for (let i = -2; i <= 2; i++) { const a = .5 * Math.PI + i * .3; line([[x + Math.cos(a) * 15, EY - 2 + Math.sin(a) * 15], [x + Math.cos(a) * 21, EY - 2 + Math.sin(a) * 21]], 3); } if (eyes === 'open') for (const x of [L, R]) line([[x + 10, EY - 18], [x + 20, EY - 24]], 4); }
     if (brows === 'stern') { line([[L - 22, 74], [L + 18, 86]], 10); line([[R - 18, 86], [R + 22, 74]], 10); }
     if (mouth === 'flat') line([[cx - 20, 176], [cx + 20, 176]]);
     if (mouth === 'smile') { g.lineWidth = 7; g.beginPath(); g.arc(cx, 150, 30, 0.22 * Math.PI, 0.78 * Math.PI); g.stroke(); }
@@ -114,7 +115,7 @@ function makeChar(o) {
   c.faceB = new THREE.MeshStandardMaterial({ map: face(o.face), transparent: true, depthWrite: false, roughness: .6, opacity: 0 });
   mesh(faceGeo, c.faceA, 0, hh / 2 + .02, 0, c.head, false); const fb = mesh(faceGeo, c.faceB, 0, hh / 2 + .02, 0, c.head, false); fb.scale.setScalar(1.002);
   c.setFace = (spec, spec2 = null, k = 0) => { const a = face(spec); if (c.faceA.map !== a) { c.faceA.map = a; c.faceA.needsUpdate = true; }
-    if (spec2) { const b = face(spec2); if (c.faceB.map !== b) { c.faceB.map = b; c.faceB.needsUpdate = true; } c.faceB.opacity = k; c.faceA.opacity = 1 - k * 0.0; } else { c.faceB.opacity = 0; c.faceA.opacity = 1; } };
+    if (spec2) { const b = face(spec2); if (c.faceB.map !== b) { c.faceB.map = b; c.faceB.needsUpdate = true; } c.faceB.opacity = k; c.faceA.opacity = 1 - k; } else { c.faceB.opacity = 0; c.faceA.opacity = 1; } };
   const limb = (m, x, y, len = 2) => { const p = new THREE.Group(); p.position.set(x, y, 0); c.hip.add(p); const inner = new THREE.Group(); p.add(inner); mesh(B(1, len, 1), m, 0, -len / 2, 0, inner); p.inner = inner; return p; };
   c.lArm = limb(o.bareArms ? c.skin : sleeve, -1.5, 1.95); c.rArm = limb(o.bareArms ? c.skin : sleeve, 1.5, 1.95);
   if (!o.bareArms) for (const a of [c.lArm, c.rArm]) mesh(B(1.02, .4, 1.02), c.skin, 0, -1.8, 0, a.inner);
@@ -131,7 +132,7 @@ function makeChar(o) {
 }
 const kid = makeChar({ shirt: 0x2b5fd9, shirtCss: '#2b5fd9', kind: 'hoodie', pants: 0x1d2030, shoes: 0xe8e8e8, hair: 'spiky', hairColor: 0x3a2418, skin: 0xf2c79b, face: 'open|flat|flat' });
 const dad = makeChar({ shirt: 0x7a2424, shirtCss: '#7a2424', kind: 'flannel', pants: 0x2e3440, shoes: 0x3a2a1a, hair: 'short', hairColor: 0x3a2416, skin: 0xe0b08a, face: 'open|flat|beard' });
-const mom = makeChar({ shirt: 0x3f6f6a, shirtCss: '#3f6f6a', kind: 'dress', pants: 0x3f6f6a, shoes: 0x2a1a1a, hair: 'long', hairColor: 0x5a3220, skin: 0xf0c8a4, face: 'open|flat|smile' });
+const mom = makeChar({ shirt: 0x3f6f6a, shirtCss: '#3f6f6a', kind: 'dress', pants: 0x3f6f6a, shoes: 0x2a1a1a, hair: 'long', hairColor: 0x5a3220, skin: 0xf0c8a4, face: 'open|soft|smile' });
 dad.g.scale.setScalar(1.12);
 const MOMSKIN0 = new THREE.Color(0xf0c8a4), MOMSKIN1 = new THREE.Color(0x8e9498);
 // mom's creeping fingers (on her left hand, holding kid's right hand)
@@ -164,7 +165,6 @@ room.children[1].visible = false; // hide full back wall; rebuild around window
   const fm = std(0xd8d4c8); mesh(B(wx1 - wx0 + .6, .35, .6), fm, (wx0 + wx1) / 2, wy1, z + .1, room); mesh(B(wx1 - wx0 + .9, .35, 1.0), fm, (wx0 + wx1) / 2, wy0, z + .25, room);
   for (const x of [wx0, (wx0 + wx1) / 2, wx1]) mesh(B(.3, wy1 - wy0, .45), fm, x, (wy0 + wy1) / 2, z, room);
   mesh(B(wx1 - wx0, .25, .45), fm, (wx0 + wx1) / 2, (wy0 + wy1) / 2, z, room);
-  const cur = std(0x3a2a40, { roughness: 1 }); for (const x of [wx0 - 1.1, wx1 + 1.1]) mesh(B(1.6, 9, .3), cur, x, 6.8, z + .5, room);
   // outside night backdrop with moon glow
   const bd = canvasTex(256, 256, (g) => { const gr = g.createRadialGradient(170, 70, 5, 170, 70, 200); gr.addColorStop(0, '#9fb2e0'); gr.addColorStop(.1, '#3a4a78'); gr.addColorStop(1, '#070a18'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); g.fillStyle = '#05070f'; for (let i = 0; i < 9; i++) { const x = i * 32; g.beginPath(); g.moveTo(x, 256); g.lineTo(x + 16, 150 + (i * 37 % 50)); g.lineTo(x + 32, 256); g.fill(); } });
   mesh(new THREE.PlaneGeometry(24, 18), new THREE.MeshBasicMaterial({ map: bd, toneMapped: false }), 5.5, 7, z - 8, room, false);
@@ -245,6 +245,129 @@ sky.position.set(0, 0, EZ); scene.add(sky);
 
 const fogInside = new THREE.FogExp2(0x05060c, 0.012), fogOutside = new THREE.FogExp2(0x101628, 0.011);
 
+// ================= DETAIL PASS =================
+// ---- living room dressing ----
+{
+  const dw = std(0x2a1a10, { map: TEX.wood, roughness: .55 });
+  const trim = std(0xcfc6b0, { roughness: .6 });
+  const panel = std(0x3b4a3c, { roughness: .7 });
+  // wainscoting + chair rail + baseboard + crown molding on back & side walls
+  const walls = [[0, -RD / 2 + .26, RW, 0], [-RW / 2 + .26, 0, RD, Math.PI / 2], [RW / 2 - .26, 0, RD, Math.PI / 2]];
+  for (const [x, z, len, ry] of walls) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; room.add(g);
+    mesh(B(len, 3.6, .12), panel, 0, 1.8, 0, g, false);
+    mesh(B(len, .25, .3), trim, 0, 3.65, .08, g, false);
+    mesh(B(len, .7, .25), dw, 0, .35, .08, g, false);
+    mesh(B(len, .45, .45), trim, 0, RH - .25, .12, g, false);
+    for (let px = -len / 2 + 1.5; px < len / 2 - 1; px += 3) { const fr = mesh(B(2.4, 2.3, .05), trim, px, 1.95, .08, g, false); fr.material = std(0x4a5a4a); }
+  }
+  // bookshelf on right wall
+  const bs = new THREE.Group(); bs.position.set(RW / 2 - .9, 0, -5.5); bs.rotation.y = -Math.PI / 2; room.add(bs);
+  mesh(B(5.5, 9.5, 1.4), dw, 0, 4.75, -.1, bs);
+  const r = rng(99); const bookCols = [0x6b1f1f, 0x1f3b6b, 0x2f5a2f, 0x7a6a2a, 0x4a2a5a, 0x8a5a3a, 0x2a2a2a, 0xb8a890];
+  for (let sh = 0; sh < 4; sh++) { const y = 1.2 + sh * 2.2; mesh(B(5.1, .15, 1.2), std(0x1e120a), 0, y - .1, .1, bs, false);
+    let x = -2.4; while (x < 2.2) { const w = .2 + r() * .25, h = 1.2 + r() * .6; const b = mesh(B(w, h, .9), std(bookCols[(r() * 8) | 0], { roughness: .8 }), x + w / 2, y + h / 2, .15, bs, false); if (r() < .12) { b.rotation.z = .25; b.position.x += .2; x += .3; } x += w + .02; } }
+  // front door on right wall with frame, knob, peephole
+  const dg = new THREE.Group(); dg.position.set(RW / 2 - .25, 0, 6); dg.rotation.y = -Math.PI / 2; room.add(dg);
+  mesh(B(3.4, 7.4, .2), dw, 0, 3.7, 0, dg); for (const x of [-1.85, 1.85]) mesh(B(.35, 7.8, .35), trim, x, 3.9, .05, dg, false); mesh(B(4.05, .35, .35), trim, 0, 7.8, .05, dg, false);
+  for (const [x, y] of [[-.75, 5.2], [.75, 5.2], [-.75, 2.2], [.75, 2.2]]) mesh(B(1.1, 2.3, .08), std(0x24160c, { roughness: .5 }), x, y, .12, dg, false);
+  mesh(new THREE.SphereGeometry(.16, 12, 8), std(0xb89a40, { metalness: .9, roughness: .25 }), 1.3, 3.5, .25, dg, false);
+  mesh(B(.3, .3, .2), std(0xb89a40, { metalness: .9, roughness: .25 }), 1.3, 4.3, .2, dg, false); // deadbolt
+  // coat rack by the door with coats
+  const cr = new THREE.Group(); cr.position.set(RW / 2 - 1.4, 0, 9.2); room.add(cr);
+  mesh(new THREE.CylinderGeometry(.1, .14, 7.5, 8), dw, 0, 3.75, 0, cr); mesh(new THREE.CylinderGeometry(.7, .7, .15, 12), dw, 0, .08, 0, cr);
+  mesh(B(1.5, 3.4, .6), std(0x3a3a44, { roughness: 1 }), -.3, 5.3, .35, cr).rotation.z = .08; mesh(B(1.3, 2.6, .5), std(0x6a3a2a, { roughness: 1 }), .35, 5.6, -.3, cr).rotation.z = -.1;
+  // ceiling light (off) and two wall sconces (off)
+  mesh(new THREE.CylinderGeometry(.08, .08, 1.4, 6), std(0x222222), 0, RH - .7, 0, room, false); mesh(new THREE.SphereGeometry(.9, 16, 8, 0, 6.3, Math.PI / 2, Math.PI / 2), std(0xd8d0c0, { roughness: .3, side: THREE.DoubleSide }), 0, RH - 1.4, 0, room, false);
+  for (const x of [-4.4, 1.4]) { mesh(B(.3, .6, .3), std(0xb89a40, { metalness: .8 }), x, 8.6, -RD / 2 + .45, room, false); mesh(new THREE.CylinderGeometry(.25, .4, .6, 10, 1, true), std(0xe8dcc0, { side: THREE.DoubleSide }), x, 9.1, -RD / 2 + .65, room, false); }
+  // curtain rod + folded curtains (replace flat boxes)
+  mesh(new THREE.CylinderGeometry(.08, .08, 10, 8), std(0xb89a40, { metalness: .8, roughness: .3 }), 5.5, 10.6, -RD / 2 + .9, room, false).rotation.z = Math.PI / 2;
+  const cm = std(0x3a2236, { roughness: 1 });
+  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) { const x = (side < 0 ? 1.3 : 9.7) + side * (i * .22 - .55); mesh(B(.26, 9.6, .18), cm, x, 5.8, -RD / 2 + .75 + (i % 2) * .16, room); }
+  // window sill: potted plant + candle
+  mesh(new THREE.CylinderGeometry(.35, .25, .6, 12), std(0x8a4a2a), 4, 4.5, -RD / 2 + .5, room, false);
+  for (let i = 0; i < 5; i++) { const l = mesh(B(.08, .9, .3), std(0x2a4a24), 4 + Math.sin(i * 1.3) * .2, 5.1, -RD / 2 + .5 + Math.cos(i * 1.3) * .1, room, false); l.rotation.z = (i - 2) * .35; }
+  mesh(new THREE.CylinderGeometry(.14, .14, .7, 10), std(0xe8e0d0), 7.2, 4.6, -RD / 2 + .5, room, false);
+  // side table with dead flowers in a vase
+  mesh(B(1.8, .15, 1.8), dw, 4.6, 2.6, 6, room); for (const [x, z] of [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) mesh(B(.14, 2.5, .14), dw, 4.6 + x, 1.3, 6 + z, room, false);
+  mesh(new THREE.CylinderGeometry(.22, .3, .9, 12), std(0x5a6a7a, { roughness: .2, metalness: .2 }), 4.6, 3.1, 6, room, false);
+  for (let i = 0; i < 4; i++) { const st = mesh(B(.04, 1.1, .04), std(0x4a4030), 4.6 + (i - 1.5) * .1, 3.9, 6, room, false); st.rotation.z = (i - 1.5) * .3 + .4; const fl = mesh(new THREE.SphereGeometry(.13, 8, 6), std(0x4a2a2a), 4.6 + (i - 1.5) * .1 + Math.sin((i - 1.5) * .3 + .4) * -.55, 4.35, 6, room, false); }
+  // sofa cushions & throw blanket
+  for (const x of [7.4, 9, 10.6]) { const c = mesh(B(1.4, 1.2, .5), std(0x52604e, { roughness: 1 }), x, 2.9, 4.1, room); c.rotation.x = -.2; }
+  mesh(B(1.6, .1, 2.2), std(0x7a5a3a, { roughness: 1 }), 11.4, 2.45, 2.8, room, false);
+  // photos climbing the stair wall
+  const r2 = rng(5); for (let i = 0; i < 4; i++) { const ft = canvasTex(64, 80, (g) => { g.fillStyle = '#2a1a0a'; g.fillRect(0, 0, 64, 80); g.fillStyle = ['#7a8a9a', '#9a8a6a', '#6a7a6a', '#8a6a6a'][i]; g.fillRect(6, 6, 52, 68); g.fillStyle = '#e0c0a0'; g.beginPath(); g.arc(32, 36, 12, 0, 7); g.fill(); });
+    const ph = mesh(new THREE.PlaneGeometry(1.3, 1.6), std(0xffffff, { map: ft }), -RW / 2 + .3, 5.5 + i * 1.6, 6 - i * 3.6, room, false); ph.rotation.y = Math.PI / 2; ph.rotation.z = (r2() - .5) * .08; }
+  // glass pane with faint reflection
+  mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ color: 0x8090b0, transparent: true, opacity: .08, roughness: .05, metalness: .8 }), 5.5, 7, -RD / 2 + .05, room, false);
+}
+// ---- volumetric moonbeam + dust ----
+const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+  uniforms: { amt: { value: 1 } },
+  vertexShader: 'attribute float fade; varying float vF; varying vec3 vP; void main(){ vF=fade; vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'uniform float amt; varying float vF; varying vec3 vP; void main(){ float n = 0.75+0.25*sin(vP.x*3.1+vP.z*1.7)*sin(vP.y*2.3); gl_FragColor=vec4(vec3(0.55,0.65,0.95)*0.085*vF*n*amt,1.);}' });
+{ const d = V(-7, -16, 33); const win = [[2.7, 4.2], [8.3, 4.2], [8.3, 9.8], [2.7, 9.8]].map(([x, y]) => V(x, y, -RD / 2 + .1));
+  const flo = win.map(P => P.clone().addScaledVector(d, P.y / 16)); const pts = [...win, ...flo];
+  const idx = [0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7];
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap(p => [p.x, p.y, p.z]), 3)); g.setAttribute('fade', new THREE.Float32BufferAttribute([1, 1, 1, 1, .15, .15, .15, .15], 1)); g.setIndex(idx);
+  const beam = new THREE.Mesh(g, beamMat); beam.renderOrder = 5; room.add(beam);
+  // a second, narrower inner beam for depth
+  const g2 = g.clone(); const inner = new THREE.Mesh(g2, beamMat); inner.scale.set(.96, .98, .98); inner.position.set(.25, .1, 0); room.add(inner); }
+const dustN = 380, dustBase = [], dustGeo = new THREE.BufferGeometry();
+{ const r = rng(77); const d = V(-7, -16, 33).normalize(); for (let i = 0; i < dustN; i++) { const s = r(); const x = lerp(2.9, 8.1, r()), y = lerp(4.4, 9.6, r()); const p = V(x, y, -RD / 2 + .3).addScaledVector(d, s * 22); if (p.y < .2) p.y = .2 + r(); dustBase.push(p); }
+  dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(dustN * 3), 3)); }
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xc8d4ff, size: .05, transparent: true, opacity: .75, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+room.add(dust);
+function updateDust(t) { const a = dustGeo.attributes.position.array; dustBase.forEach((p, i) => { a[i * 3] = p.x + Math.sin(t * .3 + i) * .25; a[i * 3 + 1] = p.y + Math.sin(t * .21 + i * 1.7) * .3 - ((t * .05 + i * .013) % 1) * .4; a[i * 3 + 2] = p.z + Math.cos(t * .27 + i * .5) * .25; }); dustGeo.attributes.position.needsUpdate = true; }
+
+// ---- character detail ----
+{ // kid: hood on his back
+  const hm = std(0x2552c0); mesh(B(1.7, .9, .5), hm, 0, 1.75, -.7, kid.hip).rotation.x = -.3;
+  // dad: belt with buckle, collar, wristwatch
+  mesh(B(2.04, .28, 1.04), std(0x2a1a0e, { roughness: .5 }), 0, .14, 0, dad.hip); mesh(B(.4, .24, .08), std(0xc0a040, { metalness: .9, roughness: .25 }), 0, .14, .53, dad.hip);
+  for (const s of [-1, 1]) { const c = mesh(B(.6, .3, .1), std(0x6a1c1c), s * .3, 1.92, .52, dad.hip); c.rotation.z = s * .5; }
+  mesh(B(1.06, .25, 1.06), std(0x1a1a1a, { metalness: .5 }), 0, -1.45, 0, dad.lArm.inner);
+  // mom: necklace pendant, longer layered hair strands, belt sash
+  mesh(new THREE.TorusGeometry(.32, .025, 6, 24, Math.PI), std(0xd8c070, { metalness: .9, roughness: .2 }), 0, 1.86, .52, mom.hip).rotation.z = Math.PI;
+  mesh(new THREE.SphereGeometry(.07, 8, 6), std(0xa0e0ff, { metalness: .5, roughness: .1, emissive: 0x204060 }), 0, 1.52, .55, mom.hip);
+  mesh(B(2.04, .3, 1.04), std(0x2a4a46), 0, .5, 0, mom.hip);
+  const hmm = std(0x5a3220, { roughness: .75 }); for (const [x, z, h] of [[-.6, -.45, 2.6], [.6, -.45, 2.4], [0, -.62, 2.8], [-.35, -.6, 2.5], [.35, -.6, 2.7]]) mesh(B(.32, h, .25), hmm, x, 1.25 * .2 - (h - 2.2) / 2, z, mom.head);
+  // creature fingernails
+  fingers.forEach(f => { const last = f.segs[f.segs.length - 1]; mesh(new THREE.ConeGeometry(.07, .22, 6), std(0x1a1410, { roughness: .3 }), 0, -.72, 0, last).rotation.x = Math.PI; });
+}
+
+// ---- exterior detail ----
+{ const fm = std(0xd8d8d0, { roughness: .8 }), wm = std(0x3a2a1e);
+  for (let i = 0; i < 6; i++) for (const side of [-1, 1]) {
+    const zc = side < 0 ? -10 - i * 22 : -20 - i * 22, xf = side * 8.5;
+    // picket fence along the yard
+    for (let k = -8; k <= 8; k++) { if (Math.abs(k) < 2) continue; mesh(B(.18, 2.2, .3), fm, xf, 1.1, zc + k * .6 + EZ, scene, false); }
+    mesh(B(.12, .2, 10), fm, xf, 1.7, zc - 2.7 + EZ, scene, false); mesh(B(.12, .2, 4), fm, xf, 1.7, zc + 3.6 + EZ, scene, false);
+    // mailbox
+    mesh(B(.2, 3.2, .2), wm, xf + side * -.8, 1.6, zc + 1.8 + EZ); mesh(B(.8, .6, 1.2), std(0x2a2a30, { metalness: .5 }), xf + side * -.8, 3.4, zc + 1.8 + EZ);
+    // porch: steps, posts, small roof, chimney
+    const px = side * 9.3; for (let s = 0; s < 3; s++) mesh(B(1.4 - s * .4, .3, 4), std(0x7a7a74), side * (9.0 - s * .4), .15 + s * .3, zc + EZ, scene, false);
+    for (const dz of [-2.4, 2.4]) mesh(B(.3, 5, .3), fm, side * 8.0, 2.5, zc + dz + EZ);
+    mesh(B(2.4, .3, 6), std(0x2a2a2e), side * 8.4, 5.1, zc + EZ);
+    mesh(B(1.4, 4, 1.4), std(0x6a3a2a, { map: TEX.stone }), side * 20, 13, zc - 3 + EZ);
+  }
+  // power poles + sagging wires on the left side
+  const pm = std(0x2a1e16); const tops = [];
+  for (let i = 0; i < 7; i++) { const z = EZ - 2 - i * 28; mesh(B(.5, 14, .5), pm, -11, 7, z); mesh(B(3, .3, .3), pm, -11, 13.2, z, scene, false); tops.push(z); }
+  const wireM = new THREE.MeshBasicMaterial({ color: 0x050505 });
+  for (let i = 0; i < tops.length - 1; i++) for (const dx of [-1.2, 1.2]) { const a = V(-11 + dx, 13.3, tops[i]), b = V(-11 + dx, 13.3, tops[i + 1]); const mid = a.clone().lerp(b, .5); mid.y -= 1.4;
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b); mesh(new THREE.TubeGeometry(curve, 20, .04, 4), wireM, 0, 0, 0, scene, false); }
+  // low ground fog layers drifting down the street
+  window.fogLayers = [];
+  const ft = canvasTex(256, 256, (g) => { const r = rng(4); for (let i = 0; i < 60; i++) { const x = r() * 256, y = r() * 256, rad = 30 + r() * 60; const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(200,210,235,.16)'); gr.addColorStop(1, 'rgba(200,210,235,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } });
+  for (let i = 0; i < 4; i++) { const m = new THREE.MeshBasicMaterial({ map: ft.clone(), color: 0x7080a8, transparent: true, depthWrite: false, opacity: .16, fog: true }); m.map.needsUpdate = true; m.map.repeat.set(2, 6);
+    const pl = mesh(new THREE.PlaneGeometry(60, 220), m, 0, .6 + i * .9, EZ - 80, scene, false); pl.rotation.x = -Math.PI / 2; window.fogLayers.push(m); }
+  // graveyard around the church
+  const gm = std(0x6a6a66, { roughness: 1 }); const rr = rng(31);
+  for (let i = 0; i < 26; i++) { const x = (rr() < .5 ? -1 : 1) * (10 + rr() * 6), z = EZ - 175 + (rr() - .5) * 40; const g = mesh(B(1.2, 1.6 + rr() * .8, .3), gm, x, 3, z); g.rotation.set((rr() - .5) * .2, (rr() - .5) * .3, (rr() - .5) * .25); }
+  for (let i = 0; i < 4; i++) { const x = (i % 2 ? -1 : 1) * 13, z = EZ - 168 - i * 6; mesh(B(.3, 2.6, .3), gm, x, 3.3, z); mesh(B(1.4, .3, .3), gm, x, 4.1, z); }
+}
+
 // ---------------- post ----------------
 const composer = new EffectComposer(renderer); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
@@ -270,9 +393,10 @@ function stageFamily(t, { eyes = 'closed', kidFace = null, dadFace = null, momK 
   dad.rArm.rotation.z = .18; kid.lArm.rotation.z = -.22; kid.rArm.rotation.z = .22; mom.lArm.rotation.z = -.2;
   dad.rArm.rotation.x = -.05; kid.lArm.rotation.x = -.05; kid.rArm.rotation.x = -.32; kid.rArm.rotation.z = .3; mom.lArm.rotation.x = -.05;
   dad.breathe(t, 1, 1.6); kid.breathe(t + 1, 1.3, 2.4); mom.breathe(t + 2, momK > 0 ? 0 : 1, 1.8);
+  [[dad, 0], [kid, 2.1], [mom, 4.2]].forEach(([c, ph]) => { const still = c === mom ? 1 - clamp01(momK * 3) : 1; c.body.rotation.z += .012 * Math.sin(t * .7 + ph) * still; c.body.position.x += .03 * Math.sin(t * .7 + ph) * still; c.head.rotation.y += .035 * Math.sin(t * .45 + ph) * still; c.head.rotation.x += .02 * Math.sin(t * .6 + ph * 1.3) * still; });
   dad.setFace(dadFace || (eyes === 'closed' ? 'closed|flat|beard' : 'open|flat|beard'));
   kid.setFace(kidFace || (eyes === 'closed' ? 'closed|flat|flat' : 'open|flat|flat'));
-  mom.setFace(eyes === 'closed' ? 'closed|flat|smile' : 'open|flat|smile');
+  mom.setFace(eyes === 'closed' ? 'closed|soft|smile' : 'open|soft|smile');
   // creature transformation
   const k = momK;
   mom.skin.color.copy(MOMSKIN0).lerp(MOMSKIN1, clamp01(k * 1.4));
@@ -286,6 +410,7 @@ function stageFamily(t, { eyes = 'closed', kidFace = null, dadFace = null, momK 
   mom.neck.rotation.z = .55 * nk; mom.neck.rotation.x = .15 * nk;
   mom.head.rotation.z = .9 * nk; mom.hip.position.y = 2 + lift; mom.lLeg.inner.scale.y = mom.rLeg.inner.scale.y = (2 + lift) / 2;
 }
+function talkMouths(t, list) { for (const [l, c] of list) { if (t < l.start - .05 || t > l.end + .1) continue; const k = Math.sin(Math.PI * clamp01((t - l.start + .05) / (l.end - l.start + .15))); const base = c === dad ? 'closed|flat|beard' : c === mom ? 'closed|soft|smile' : 'closed|flat|flat'; const open = c === dad ? 'closed|flat|beardo' : c === mom ? 'closed|soft|o' : 'closed|flat|o'; c.setFace(base, open, k); } }
 function setInterior(lampOn = 0) {
   scene.fog = fogInside; lampLight.intensity = 160 * lampOn; lampShadeM.emissiveIntensity = 1.2 * lampOn + .02; hemi.intensity = .35 + .25 * lampOn;
   moonSpot.intensity = 1600; skyU.bot.value.setHex(0x1c2440); frontKey.intensity = 300; camFill.intensity = 5;
@@ -320,7 +445,7 @@ const shots = [
     houseWin.forEach((m, i) => { const off = S.B + .5 + ((i * 5) % 12) * .2; m.emissiveIntensity = t > off ? 0 : 1.6; });
     const k = easeIO(ls / d); cam(V(lerp(-4, 4, k), 4.5, EZ - 40), V(lerp(-16, -14, k), 5, EZ - 75), t, 52, .03); }],
   ['C', 'D', (t, ls, d) => { setInterior(t < L.n4.start + .15 ? 1 : 0); const eyes = t < L.n4.end - .5 ? 'open' : 'closed';
-    stageFamily(t, { eyes }); if (Math.abs(t - (L.n4.end - .5)) < .07) { kid.setFace('half|flat|flat'); dad.setFace('half|flat|beard'); mom.setFace('half|flat|smile'); }
+    stageFamily(t, { eyes: 'open' }); { const bk = smoother((t - (L.n4.end - .75)) / .35); kid.setFace('open|flat|flat', 'closed|flat|flat', bk); dad.setFace('open|flat|beard', 'closed|flat|beard', bk); mom.setFace('open|soft|smile', 'closed|soft|smile', bk); }
     const hk = smoother((t - (L.n4.start + .6)) / 1.2), fk = smoother((t - (L.n4.end - 1.0)) / 1.0);
     const k = easeIO(ls / d);
     const base = V(lerp(1, .3, k), lerp(6.5, 5.6, k), lerp(26, 17, k));
@@ -329,13 +454,14 @@ const shots = [
   ['D', 'E', (t, ls, d) => { setInterior(0); stageFamily(t);
     const r = rack(t, [[S.D, kid], [L.c1.start - .35, dad], [L.c2.start - .3, kid], [L.c3.start - .3, mom], [S.E, mom]]);
     const p = vlerp(headOf(r.from), headOf(r.to), r.k);
-    const speaking = [[L.c1, dad], [L.c2, kid], [L.c3, mom]].find(([l]) => t > l.start - .02 && t < l.end); if (speaking) { const c = speaking[1]; c.setFace(c === dad ? 'closed|flat|o' : c === kid ? 'closed|flat|o' : 'closed|flat|o'); if (c === dad) dad.setFace('closed|flat|beardo'); }
+    talkMouths(t, [[L.c1, dad], [L.c2, kid], [L.c3, mom]]);
     cam(V(p.x + .6, p.y + .2, p.z + 6.2 - ls * .08), V(p.x, p.y - .1, p.z), t, 40); }],
   ['E', 'F', (t, ls, d) => { setInterior(0); stageFamily(t); pend.rotation.z = .22 * Math.sin(t * Math.PI);
     const k = easeIO(ls / d); cam(V(lerp(-2, -1, k), lerp(7.5, 8.5, k), lerp(14, 22, k)), V(-1, 4.5, -4), t, 52); }],
   ['F', 'G', (t, ls, d) => { setExterior(); bellPivot.rotation.z = bellAngle(t, BELL2); houseWin.forEach(m => m.emissiveIntensity = 0);
     const k = easeIO(ls / d); cam(V(lerp(6, 3, k), 3, EZ - 150 + lerp(0, -8, k)), V(0, 34, EZ - 185), t, lerp(46, 40, k), .02); }],
   ['G', 'Hs', (t, ls, d) => { setInterior(0); stageFamily(t); pend.rotation.z = .22 * Math.sin(t * Math.PI);
+    talkMouths(t, [[L.d1, dad], [L.d2, kid], [L.d3, mom]]);
     const r = rack(t, [[S.G, dad], [L.d2.start - .3, kid], [L.d3.start - .3, mom], [S.Hs, mom]]);
     const p = vlerp(headOf(r.from), headOf(r.to), r.k);
     if (t > L.d3.end) { // the long silence: slowly pull back
@@ -361,7 +487,7 @@ const shots = [
   ['M', 'N', (t, ls, d) => { setInterior(0); const k = .82 + .18 * smoother(ls / d); stageFamily(t, { kidFace: 'tight|scared|tremble', momK: k });
     // her head bends down toward the kid, then the face changes on "count again"
     mom.neck.rotation.z = .55 + .5 * smoother(ls / d); mom.neck.rotation.x = .15 + .25 * smoother(ls / d);
-    const turn = smoother((t - (L.x1.start - .25)) / .5); mom.setFace('closed|flat|smile', 'hollow|flat|grin', turn);
+    const turn = smoother((t - (L.x1.start - .25)) / .5); mom.setFace('closed|soft|smile', 'hollow|flat|grin', turn);
     const hp = headOf(mom), kp = headOf(kid);
     cam(V(lerp(kp.x + 1.5, hp.x - .5, .5), lerp(kp.y, hp.y, .5) + .3, kp.z + 4.4 - ls * .3), vlerp(kp, hp, .62), t, 44, .01); }],
   ['N', 'Z', (t, ls, d) => { setInterior(0); stageFamily(t, { kidFace: 'wide|scared|scream', momK: 1 }); mom.neck.rotation.z = 1.05; mom.neck.rotation.x = .4; mom.setFace('hollow|flat|grin');
@@ -388,7 +514,7 @@ window.renderAt = function (t) {
   kid.g.visible = dad.g.visible = mom.g.visible = false;
   let cur = shots[0]; for (const s of shots) if (t >= S[s[0]]) cur = s;
   const s0 = S[cur[0]], s1 = cur[1] === cur[0] ? END : S[cur[1]];
-  pend.rotation.z = .22 * Math.sin(t * Math.PI); mom.skin.color.copy(MOMSKIN0); mom.hand.visible = false;
+  pend.rotation.z = .22 * Math.sin(t * Math.PI); mom.skin.color.copy(MOMSKIN0); mom.hand.visible = false; updateDust(t); (window.fogLayers || []).forEach((m, i) => { m.map.offset.set(Math.sin(t * .05 + i) * .05, t * .006 * (i + 1)); });
   cur[2](t, t - s0, s1 - s0);
   fx.uniforms.time.value = t; fx.uniforms.grain.value = .05; fx.uniforms.sat.value = t > S.Lh ? .7 : .82;
   composer.render(); ctx.drawImage(renderer.domElement, 0, 0);
