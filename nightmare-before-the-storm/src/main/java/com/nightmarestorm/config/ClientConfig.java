@@ -77,7 +77,7 @@ public final class ClientConfig {
         VIEW_MODEL_MOTION = b.comment("Breathing, walk and run sway on first-person hands and held items.").define("viewModelMotion", true);
         b.pop();
         b.push("multiplayer");
-        LOBBY_SERVICE = b.comment("Address of the central lobby service (see lobby-server/README.md).").define("lobbyService", "http://127.0.0.1:25580");
+        LOBBY_SERVICE = b.comment("Address of the central lobby service (see docs/DESIGN.md, "Multiplayer lobby").").define("lobbyService", "http://127.0.0.1:25580");
         PROXIMITY_VOICE = b.comment("Proximity voice chat. Off by default. Your microphone is opened only while this is on (with push-to-talk,",
                 "only while the key is held). Voice is streamed live through the game server and never recorded or kept.").define("proximityVoice", false);
         PUSH_TO_TALK = b.comment("If false, voice is sent whenever the microphone level passes the threshold.").define("pushToTalk", true);
