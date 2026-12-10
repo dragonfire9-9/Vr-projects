@@ -31,6 +31,8 @@ public class LuminaClientGameTest implements FabricClientGameTest {
         }
 
         context.takeScreenshot("lumina-title-screen");
+        // Leave CPU time for the integrated server: CI renders on the CPU.
+        context.runOnClient(client -> client.options.framerateLimit().set(15));
 
         try (TestSingleplayerContext sp = context.worldBuilder().create()) {
             context.waitTicks(20);

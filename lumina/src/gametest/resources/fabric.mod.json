@@ -5,7 +5,15 @@
   "name": "Lumina client game test",
   "environment": "client",
   "entrypoints": {
-    "fabric-client-gametest": ["dev.lumina.test.LuminaClientGameTest"]
+    "fabric-client-gametest": [
+      "dev.lumina.test.LuminaClientGameTest"
+    ],
+    "preLaunch": [
+      "dev.lumina.test.LowSettingsForCi"
+    ]
   },
-  "depends": { "lumina": "*", "fabric-client-gametest-api-v1": "*" }
+  "depends": {
+    "lumina": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
 }
