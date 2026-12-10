@@ -93,3 +93,8 @@ tasks.register('validateShaders', Exec) {
     description = 'Compiles every shader program with glslangValidator'
     commandLine 'python3', 'tools/validate_shaders.py', 'shaderpack/shaders'
 }
+
+// Fabric's docs: the client/server tick synchroniser can stall world loading on GitHub Actions.
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+    jvmArgs '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
+}
