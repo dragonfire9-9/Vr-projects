@@ -144,7 +144,8 @@ void main() {
 
     // ---- Rain: darkened wet surfaces and reflective puddles ----
     vec3 Nw = mat3(gbufferModelViewInverse) * s.N;
-#if defined TERRAIN && defined RAIN_PUDDLES
+#ifdef TERRAIN
+#ifdef RAIN_PUDDLES
     float wet = wetness * smoothstep(0.88, 0.97, lmcoord.y);
     if (wet > 0.001 && s.sss < 0.5) {
         float upward = smoothstep(0.7, 0.95, Nw.y);
@@ -155,6 +156,7 @@ void main() {
         s.f0 = mix(s.f0, 0.02, w);
         reflectivity = max(reflectivity, wet * puddle * 0.9 + wet * upward * 0.15);
     }
+#endif
 #endif
 
     vec3 shadowVis = vec3(1.0);

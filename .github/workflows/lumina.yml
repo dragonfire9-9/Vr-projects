@@ -65,6 +65,13 @@ jobs:
           echo "log: $log"
           [ -n "$log" ] || exit 0
           grep -nEi 'lumina|shader|iris|Unable to load model|Missing sound|Missing textures|Failed to' "$log" | grep -Evi 'Loading [0-9]+ mods' | head -200 || true
+      - name: Fail on Iris shader errors
+        run: |
+          log=$(find build/run -name latest.log | head -1)
+          if grep -nE 'Failed to create shader rendering pipeline|ShaderCompileException|Shader compilation failed|Unable to resolve shader pack option|error: [0-9]+:[0-9]+' "$log"; then
+            echo "::error::Iris reported problems with the Lumina shader pack"; exit 1
+          fi
+          grep -n 'Using shaderpack: Lumina-Shaders.zip' "$log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
