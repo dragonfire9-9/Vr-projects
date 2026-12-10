@@ -1,0 +1,10 @@
+{
+  "type": "nightmarestorm:blueprint",
+  "biomes": [
+    "nightmarestorm:drowned_village"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "blueprint": "drowned_house"
+}

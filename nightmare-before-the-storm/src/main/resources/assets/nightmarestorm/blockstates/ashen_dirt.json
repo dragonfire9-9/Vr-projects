@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "nightmarestorm:block/ashen_dirt"
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "y": 270
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "x": 180
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/ashen_dirt",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nightmarestorm:block/grandfather_clock"
+    },
+    "facing=east": {
+      "model": "nightmarestorm:block/grandfather_clock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nightmarestorm:block/grandfather_clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nightmarestorm:block/grandfather_clock",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "nightmarestorm:block/ritual_wax",
+    "wax": "nightmarestorm:block/ritual_wax",
+    "metal": "nightmarestorm:block/candelabra_metal",
+    "flame": "nightmarestorm:block/flame"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        7,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wax"
+        },
+        "south": {
+          "texture": "#wax"
+        },
+        "east": {
+          "texture": "#wax"
+        },
+        "west": {
+          "texture": "#wax"
+        },
+        "up": {
+          "texture": "#wax"
+        },
+        "down": {
+          "texture": "#wax"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        7,
+        7.5
+      ],
+      "to": [
+        8.5,
+        8,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        7.5,
+        8
+      ],
+      "to": [
+        9.5,
+        11.5,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        8,
+        7.5,
+        6.5
+      ],
+      "to": [
+        8,
+        11.5,
+        9.5
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#flame",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nightmarestorm:fragment_of_grief"
+    },
+    {
+      "item": "nightmarestorm:fragment_of_ash"
+    },
+    {
+      "item": "nightmarestorm:fragment_of_wrath"
+    }
+  ],
+  "result": {
+    "id": "nightmarestorm:storm_sigil",
+    "count": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "nightmarestorm:block/ashgrave_slate"
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "y": 270
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "x": 180
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/ashgrave_slate",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}

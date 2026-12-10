@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "nightmarestorm:block/ashgrave_brick_slab"
+    },
+    "type=top": {
+      "model": "nightmarestorm:block/ashgrave_brick_slab_top"
+    },
+    "type=double": {
+      "model": "nightmarestorm:block/ashgrave_bricks"
+    }
+  }
+}

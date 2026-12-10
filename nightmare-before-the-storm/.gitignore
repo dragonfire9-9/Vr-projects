@@ -1,0 +1,9 @@
+.gradle/
+build/
+run/
+runs/
+*.iml
+.idea/
+out/
+run-gametest/
+run-b/

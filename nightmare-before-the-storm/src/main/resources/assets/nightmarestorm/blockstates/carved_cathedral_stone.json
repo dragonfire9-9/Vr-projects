@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "awakened=false": {
+      "model": "nightmarestorm:block/carved_cathedral_stone"
+    },
+    "awakened=true": {
+      "model": "nightmarestorm:block/carved_cathedral_stone_awakened"
+    }
+  }
+}

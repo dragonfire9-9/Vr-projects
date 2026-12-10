@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "nightmarestorm:block/cathedral_stone"
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "y": 270
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "x": 180
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/cathedral_stone",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}

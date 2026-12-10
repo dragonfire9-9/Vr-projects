@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "nightmarestorm:ashgrave_bricks",
+    "nightmarestorm:ashgrave_brick_stairs",
+    "nightmarestorm:ashgrave_brick_slab",
+    "nightmarestorm:ashgrave_tiles",
+    "nightmarestorm:cracked_marble",
+    "nightmarestorm:ashgrave_slate",
+    "nightmarestorm:cathedral_stone",
+    "nightmarestorm:cathedral_bricks",
+    "nightmarestorm:cathedral_brick_stairs",
+    "nightmarestorm:cathedral_brick_slab",
+    "nightmarestorm:carved_cathedral_stone",
+    "nightmarestorm:cathedral_pillar",
+    "nightmarestorm:crimson_rock",
+    "nightmarestorm:veined_crimson_rock",
+    "nightmarestorm:storm_basalt",
+    "nightmarestorm:storm_spire",
+    "nightmarestorm:vigil_lantern",
+    "nightmarestorm:candelabra"
+  ]
+}

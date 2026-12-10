@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "nightmarestorm:block/ashgrave_planks",
+    "top": "nightmarestorm:block/ashgrave_planks",
+    "side": "nightmarestorm:block/ashgrave_planks"
+  }
+}

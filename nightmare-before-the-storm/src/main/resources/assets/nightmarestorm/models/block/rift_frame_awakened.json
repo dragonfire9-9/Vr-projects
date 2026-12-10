@@ -1,0 +1,91 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "nightmarestorm:block/rift_frame",
+    "base": "nightmarestorm:block/rift_frame",
+    "runes": "nightmarestorm:block/rift_frame_runes"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#base",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#base",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#base",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#base",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#base",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#runes",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#runes",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#runes",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#runes",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#runes",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#runes",
+          "cullface": "down"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ]
+}

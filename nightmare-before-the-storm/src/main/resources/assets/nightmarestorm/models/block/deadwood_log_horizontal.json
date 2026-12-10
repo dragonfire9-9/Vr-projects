@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "nightmarestorm:block/deadwood_log",
+    "end": "nightmarestorm:block/deadwood_log_top"
+  }
+}

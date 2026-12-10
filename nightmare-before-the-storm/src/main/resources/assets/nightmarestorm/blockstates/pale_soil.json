@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "nightmarestorm:block/pale_soil"
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "y": 270
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "x": 180
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/pale_soil",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}

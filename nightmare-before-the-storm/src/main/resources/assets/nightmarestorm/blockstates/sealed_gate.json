@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "key=ashgrave": {
+      "model": "nightmarestorm:block/sealed_gate_ashgrave"
+    },
+    "key=widow": {
+      "model": "nightmarestorm:block/sealed_gate_widow"
+    },
+    "key=storm": {
+      "model": "nightmarestorm:block/sealed_gate_storm"
+    }
+  }
+}

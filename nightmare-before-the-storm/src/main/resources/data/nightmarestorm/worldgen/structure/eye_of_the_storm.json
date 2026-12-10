@@ -1,0 +1,15 @@
+{
+  "type": "nightmarestorm:blueprint",
+  "biomes": [
+    "nightmarestorm:forgotten_forest",
+    "nightmarestorm:drowned_village",
+    "nightmarestorm:hollow_cathedral",
+    "nightmarestorm:crimson_expanse",
+    "nightmarestorm:eye_of_the_storm"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "blueprint": "eye_of_the_storm",
+  "landmark": true
+}

@@ -1,0 +1,76 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.4,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 2959923,
+    "sky_color": 1578015,
+    "water_color": 2763322,
+    "water_fog_color": 789266,
+    "foliage_color": 4868674,
+    "grass_color": 5592394,
+    "particle": {
+      "options": {
+        "type": "nightmarestorm:spirit_dust"
+      },
+      "probability": 0.006
+    },
+    "ambient_sound": "nightmarestorm:ambient.choir",
+    "additions_sound": {
+      "sound": "nightmarestorm:ambient.whisper",
+      "tick_chance": 0.0035
+    },
+    "mood_sound": {
+      "sound": "nightmarestorm:ambient.hum",
+      "tick_delay": 3000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "nightmarestorm:hollow_squire",
+        "weight": 70,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "nightmarestorm:shade",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "nightmarestorm:hollow_villager",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "nightmarestorm:patch_wraithgrass_sparse"
+    ],
+    []
+  ]
+}

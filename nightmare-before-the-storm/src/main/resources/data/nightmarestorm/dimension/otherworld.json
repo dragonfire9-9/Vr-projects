@@ -1,0 +1,15 @@
+{
+  "type": "nightmarestorm:otherworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "nightmarestorm:otherworld",
+    "biome_source": {
+      "type": "nightmarestorm:regions",
+      "forest": "nightmarestorm:forgotten_forest",
+      "drowned": "nightmarestorm:drowned_village",
+      "cathedral": "nightmarestorm:hollow_cathedral",
+      "crimson": "nightmarestorm:crimson_expanse",
+      "eye": "nightmarestorm:eye_of_the_storm"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.2,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 3806228,
+    "sky_color": 2754568,
+    "water_color": 5904922,
+    "water_fog_color": 1705221,
+    "foliage_color": 4868674,
+    "grass_color": 5592394,
+    "particle": {
+      "options": {
+        "type": "nightmarestorm:ash"
+      },
+      "probability": 0.02
+    },
+    "ambient_sound": "nightmarestorm:ambient.rumble",
+    "additions_sound": {
+      "sound": "nightmarestorm:ambient.heartbeat",
+      "tick_chance": 0.0035
+    },
+    "mood_sound": {
+      "sound": "nightmarestorm:ambient.whisper",
+      "tick_delay": 3000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "nightmarestorm:crimson_hound",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "nightmarestorm:watcher",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "nightmarestorm:shade",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "nightmarestorm:crimson_spike",
+      "nightmarestorm:patch_ember_bloom"
+    ],
+    []
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "nightmarestorm:ashgrave_bricks"
+    }
+  },
+  "result": {
+    "id": "nightmarestorm:ashgrave_brick_slab",
+    "count": 6
+  }
+}

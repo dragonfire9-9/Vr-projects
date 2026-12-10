@@ -1,0 +1,121 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+
+    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // Automated testing: ./gradlew runClient -PquickPlay=localhost joins a local server on launch.
+            if (project.hasProperty('quickPlay')) {
+                programArguments.addAll('--quickPlayMultiplayer', project.property('quickPlay').toString(), '--username', (project.findProperty('player') ?: 'Witness').toString(), '--width', '1280', '--height', '720')
+            } else if (project.hasProperty('player')) {
+                // Multiplayer testing: ./gradlew runClient -Pplayer=Name -PclientDir=run-b starts a second, separate client.
+                programArguments.addAll('--username', project.property('player').toString(), '--width', '1280', '--height', '720')
+            }
+            // Voice testing without a microphone: -PvoiceTestInput=/path/to.wav is looped as the mic.
+            if (project.hasProperty('voiceTestInput')) systemProperty 'nightmarestorm.voice.testInput', project.property('voiceTestInput').toString()
+            if (project.hasProperty('clientDir')) gameDirectory = project.file(project.property('clientDir').toString())
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = "gameTestServer"
+            // Its own directory, so tests can run while a dev server holds run/world.
+            gameDirectory = project.file('run-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:deprecation'
+}
+
+// ---------------------------------------------------------------------------- central lobby service
+// A standalone, dependency-free Java 21 program; it is not part of the mod jar.
+sourceSets {
+    lobby { java { srcDir 'lobby-server/src' } }
+    lobbyTest {
+        java { srcDir 'lobby-server/test' }
+        compileClasspath += sourceSets.lobby.output
+        runtimeClasspath += sourceSets.lobby.output
+    }
+}
+
+tasks.register('lobbyJar', Jar) {
+    group = 'lobby'
+    description = 'Builds the runnable lobby service jar (build/libs/nightmare-lobby.jar).'
+    archiveFileName = 'nightmare-lobby.jar'
+    from sourceSets.lobby.output
+    manifest { attributes 'Main-Class': 'com.nightmarestorm.lobby.LobbyServer' }
+}
+
+tasks.register('lobbyTest', JavaExec) {
+    group = 'lobby'
+    description = 'Runs the lobby service end-to-end tests.'
+    classpath = sourceSets.lobbyTest.runtimeClasspath
+    mainClass = 'com.nightmarestorm.lobby.LobbyServerTest'
+}
+
+tasks.register('runLobby', JavaExec) {
+    group = 'lobby'
+    description = 'Runs the lobby service locally on the default ports.'
+    classpath = sourceSets.lobby.runtimeClasspath
+    mainClass = 'com.nightmarestorm.lobby.LobbyServer'
+}

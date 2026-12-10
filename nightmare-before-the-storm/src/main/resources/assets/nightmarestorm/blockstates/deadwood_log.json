@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "nightmarestorm:block/deadwood_log"
+    },
+    "axis=z": {
+      "model": "nightmarestorm:block/deadwood_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "nightmarestorm:block/deadwood_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

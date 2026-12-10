@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "nightmarestorm:deadwood_log"
+    }
+  ],
+  "result": {
+    "id": "nightmarestorm:deadwood_planks",
+    "count": 4
+  }
+}

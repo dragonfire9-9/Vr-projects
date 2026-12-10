@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "nightmarestorm:gloomcap"
+    }
+  },
+  "result": {
+    "id": "nightmarestorm:spirit_thread",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "nightmarestorm:watcher",
+    "nightmarestorm:hollow_villager",
+    "nightmarestorm:gloam_crawler",
+    "nightmarestorm:shade",
+    "nightmarestorm:crimson_hound",
+    "nightmarestorm:hollow_squire",
+    "nightmarestorm:storm_wraith",
+    "nightmarestorm:widow",
+    "nightmarestorm:widow_reflection",
+    "nightmarestorm:hollow_king",
+    "nightmarestorm:stormbringer"
+  ]
+}

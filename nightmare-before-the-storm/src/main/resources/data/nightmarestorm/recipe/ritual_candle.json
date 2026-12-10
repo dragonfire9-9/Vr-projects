@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "W",
+    "G"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "item": "minecraft:honeycomb"
+    },
+    "G": {
+      "item": "nightmarestorm:gloomcap"
+    }
+  },
+  "result": {
+    "id": "nightmarestorm:ritual_candle",
+    "count": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 9,
+    "salt": 99213
+  },
+  "structures": [
+    {
+      "structure": "nightmarestorm:crimson_obelisk",
+      "weight": 1
+    }
+  ]
+}

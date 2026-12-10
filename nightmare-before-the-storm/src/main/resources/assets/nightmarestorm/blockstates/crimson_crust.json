@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "nightmarestorm:block/crimson_crust"
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "y": 270
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "x": 180
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "nightmarestorm:block/crimson_crust",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}
