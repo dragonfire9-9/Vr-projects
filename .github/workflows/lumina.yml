@@ -1,0 +1,76 @@
+name: Lumina
+
+on:
+  push:
+    paths: ['lumina/**', '.github/workflows/lumina.yml']
+  pull_request:
+    paths: ['lumina/**', '.github/workflows/lumina.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lumina
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install glslangValidator
+        run: sudo apt-get update -q && sudo apt-get install -y -q glslang-tools
+      - name: Validate GLSL
+        run: ./gradlew --no-daemon validateShaders
+      - name: Build
+        run: ./gradlew --no-daemon build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumina-jar
+          path: |
+            lumina/build/libs/Lumina-*.jar
+            !lumina/build/libs/*-sources.jar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumina-packs
+          path: lumina/build/packs/*.zip
+          if-no-files-found: error
+
+  client-test:
+    # Boots a real Minecraft 1.21.11 client (software OpenGL under Xvfb) with
+    # Lumina + Sodium + Iris, opens a world and checks Iris is running the pack.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Xvfb and Mesa
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb mesa-utils libgl1-mesa-dri
+      - name: Run client game test
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew --no-daemon runClientGameTest
+      - name: Shader / resource problems in the log
+        if: always()
+        run: |
+          log=$(find build/run -name latest.log | head -1)
+          echo "log: $log"
+          [ -n "$log" ] || exit 0
+          grep -nEi 'lumina|shader|iris|Unable to load model|Missing sound|Missing textures|Failed to' "$log" | grep -Evi 'Loading [0-9]+ mods' | head -200 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: client-test-screenshots-and-logs
+          path: |
+            lumina/build/run/**/screenshots/**
+            lumina/build/run/**/logs/latest.log
+            lumina/build/run/**/config/iris.properties
+          if-no-files-found: warn

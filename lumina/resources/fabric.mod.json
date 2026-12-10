@@ -4,18 +4,22 @@
   "version": "${version}",
   "name": "Lumina",
   "description": "A complete visual and audio overhaul: volumetric god rays, soft coloured shadows, dynamic hand-held lighting, reflective animated water, bloom and lens glare, smooth non-blocky particles, original sound design and 3D view models with sway animation.",
-  "authors": ["Lumina"],
+  "authors": [
+    "Lumina"
+  ],
   "license": "MIT",
   "icon": "assets/lumina/icon.png",
   "environment": "client",
   "entrypoints": {
-    "preLaunch": ["dev.lumina.LuminaInstaller"]
+    "preLaunch": [
+      "dev.lumina.LuminaInstaller"
+    ]
   },
   "depends": {
-    "fabricloader": ">=0.14.0",
+    "fabricloader": ">=0.16.0",
     "minecraft": ">=1.20",
     "java": ">=17",
-    "fabric-resource-loader-v0": "*"
+    "fabric-api": "*"
   },
   "recommends": {
     "iris": "*",

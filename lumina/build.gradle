@@ -1,0 +1,91 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+// Lumina's sources and assets keep their original layout.
+sourceSets {
+    main {
+        java.srcDirs = ['src/main/java']
+        resources.srcDirs = ['resources']
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'lumina-test'
+        enableGameTests = false        // no server-side tests
+        enableClientGameTests = true
+        eula = true                    // accepts the Minecraft EULA for the test client
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Present only when the client game test runs, so the shader pack is compiled by real Iris.
+    modLocalRuntime "maven.modrinth:sodium:${project.sodium_version}"
+    modLocalRuntime "maven.modrinth:iris:${project.iris_version}"
+}
+
+// ---- Shader pack (Iris / OptiFine) -----------------------------------------
+def shaderPackZip = tasks.register('shaderPackZip', Zip) {
+    group = 'build'
+    description = 'Packs shaderpack/shaders into Lumina-Shaders.zip'
+    archiveFileName = 'Lumina-Shaders.zip'
+    destinationDirectory = layout.buildDirectory.dir('packs')
+    from('shaderpack') { include 'shaders/**' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// ---- Stand-alone resource pack (no Fabric needed) --------------------------
+def resourcePackZip = tasks.register('resourcePackZip', Zip) {
+    group = 'build'
+    description = 'Packs sounds, particles and 3D models into Lumina-Resources.zip'
+    archiveFileName = 'Lumina-Resources.zip'
+    destinationDirectory = layout.buildDirectory.dir('packs')
+    from('resources') { include 'assets/**' }
+    from('resources/assets/lumina/icon.png') { rename { 'pack.png' } }
+    from(layout.projectDirectory.file('pack.mcmeta'))
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    // The pre-launch installer copies this zip into .minecraft/shaderpacks.
+    from(shaderPackZip) { into 'lumina' }
+    from('LICENSE') { rename { 'LICENSE_lumina' } }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+assemble.dependsOn shaderPackZip, resourcePackZip
+
+// ---- GLSL check (needs glslangValidator on PATH) ---------------------------
+tasks.register('validateShaders', Exec) {
+    group = 'verification'
+    description = 'Compiles every shader program with glslangValidator'
+    commandLine 'python3', 'tools/validate_shaders.py', 'shaderpack/shaders'
+}
