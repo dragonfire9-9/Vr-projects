@@ -78,7 +78,10 @@ processResources {
     from('LICENSE') { rename { 'LICENSE_lumina' } }
 }
 
+// The installer only touches Fabric Loader's API, so keep it loadable on Java 17
+// (Minecraft 1.20.x); the game test needs Java 21 like Minecraft 1.21.
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+tasks.named('compileJava') { options.release = 17 }
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
