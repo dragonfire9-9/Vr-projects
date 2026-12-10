@@ -1,0 +1,145 @@
+{
+ "total": 56.395583333333335,
+ "lines": [
+  {
+   "id": "n1",
+   "spk": "narr",
+   "text": "In this town, every family has a password.",
+   "start": 1.2,
+   "end": 4.163
+  },
+  {
+   "id": "n2",
+   "spk": "narr",
+   "text": "If someone knocks after midnight, you ask for it.",
+   "start": 4.513,
+   "end": 7.457
+  },
+  {
+   "id": "n3",
+   "spk": "narr",
+   "text": "No password... no door.",
+   "start": 7.757,
+   "end": 9.627
+  },
+  {
+   "id": "m1",
+   "spk": "mom",
+   "text": "Ours is moth. Never say it out loud.",
+   "start": 10.227,
+   "end": 12.828
+  },
+  {
+   "id": "d1",
+   "spk": "dad",
+   "text": "Back before midnight, bud. Lock it.",
+   "start": 13.178,
+   "end": 15.561
+  },
+  {
+   "id": "n4",
+   "spk": "narr",
+   "text": "They weren't back before midnight.",
+   "start": 17.261,
+   "end": 19.121
+  },
+  {
+   "id": "d2",
+   "spk": "dad",
+   "text": "Buddy, it's us. Open up.",
+   "start": 22.521,
+   "end": 24.381
+  },
+  {
+   "id": "k1",
+   "spk": "kid",
+   "text": "Password?",
+   "start": 24.831,
+   "end": 25.543
+  },
+  {
+   "id": "d3",
+   "spk": "dad",
+   "text": "Come on, it's freezing out here.",
+   "start": 26.093,
+   "end": 28.131
+  },
+  {
+   "id": "k2",
+   "spk": "kid",
+   "text": "Password.",
+   "start": 28.581,
+   "end": 29.312
+  },
+  {
+   "id": "m2",
+   "spk": "mom",
+   "text": "It's... it's... I can't remember!",
+   "start": 29.912,
+   "end": 31.591
+  },
+  {
+   "id": "m3",
+   "spk": "mom",
+   "text": "Please, it's right behind us!",
+   "start": 31.891,
+   "end": 33.455
+  },
+  {
+   "id": "n5",
+   "spk": "narr",
+   "text": "Mom never forgot anything.",
+   "start": 33.955,
+   "end": 36.024
+  },
+  {
+   "id": "k3",
+   "spk": "kid",
+   "text": "No password. No door.",
+   "start": 37.324,
+   "end": 38.743
+  },
+  {
+   "id": "m5",
+   "spk": "mom",
+   "text": "Wait! Wait, it's... moth!",
+   "start": 40.243,
+   "end": 41.344
+  },
+  {
+   "id": "m4",
+   "spk": "mom",
+   "text": "Moth.",
+   "start": 44.044,
+   "end": 44.723
+  },
+  {
+   "id": "k4",
+   "spk": "kid",
+   "text": "Mom!",
+   "start": 45.823,
+   "end": 46.406
+  },
+  {
+   "id": "x1",
+   "spk": "thing",
+   "text": "Thank you, sweetie.",
+   "start": 48.006,
+   "end": 49.403
+  },
+  {
+   "id": "n6",
+   "spk": "narr",
+   "text": "She did remember the password.",
+   "start": 50.403,
+   "end": 52.59
+  },
+  {
+   "id": "n7",
+   "spk": "narr",
+   "text": "Eventually.",
+   "start": 53.04,
+   "end": 54.196
+  }
+ ]
+}
