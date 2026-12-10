@@ -1,0 +1,90 @@
+# Builds the Soul Craft Quest APK in the cloud, so no computer is needed.
+# Run it from the Actions tab (Build Soul Craft Quest APK > Run workflow), or push a change under soulcraft-quest/.
+# Needs three repository secrets: UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD (see soulcraft-quest/README.md).
+name: Build Soul Craft Quest APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'soulcraft-quest/**'
+      - '.github/workflows/soulcraft-quest-apk.yml'
+
+concurrency:
+  group: soulcraft-quest-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_PATH: soulcraft-quest
+  UNITY_VERSION: 6000.0.61f1
+
+jobs:
+  build:
+    name: Build Quest APK (Android, OpenXR)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Check the Unity licence secrets are set
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$UNITY_LICENSE" ] && missing="$missing UNITY_LICENSE"
+          [ -z "$UNITY_EMAIL" ] && missing="$missing UNITY_EMAIL"
+          [ -z "$UNITY_PASSWORD" ] && missing="$missing UNITY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error title=Unity licence missing::Add these repository secrets first:$missing (Settings > Secrets and variables > Actions). See soulcraft-quest/README.md."
+            exit 1
+          fi
+
+      - name: Free disk space (Unity Android images are large)
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Cache Unity Library folder
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PROJECT_PATH }}/Library
+          key: Library-Android-${{ env.UNITY_VERSION }}-${{ hashFiles('soulcraft-quest/Assets/**', 'soulcraft-quest/Packages/**', 'soulcraft-quest/ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-${{ env.UNITY_VERSION }}-
+
+      - name: Build APK with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: ${{ env.PROJECT_PATH }}
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildName: SoulCraft
+          buildMethod: SoulCraft.EditorTools.SoulCraftCI.Build
+          versioning: Semantic
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoulCraft-Quest-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+          retention-days: 30

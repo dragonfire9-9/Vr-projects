@@ -5,7 +5,53 @@ A VR launcher for Minecraft: Java Edition aimed at standalone Quest headsets, su
 > NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 > Inspired by QuestCraft; not affiliated with the QuestCraft team.
 
-## Open and run it
+## Build it online from your phone
+
+A GitHub Actions workflow (`.github/workflows/soulcraft-quest-apk.yml`) builds the Quest APK in the cloud with [GameCI](https://game.ci) and Unity 6 (6000.0.61f1). It turns on OpenXR with **Meta Quest Support** and the Touch controller profiles, so the same APK runs on **Quest 2, 3, 3S and Pro**. Apart from one licence step, everything is done from the GitHub website or app on your phone.
+
+### 1. Add the Unity licence (one time)
+
+Unity needs a free Personal licence to build. **The build won't work until these secrets are added.** In the repo on GitHub go to **Settings → Secrets and variables → Actions → New repository secret** and add these three:
+
+| Secret name | What to paste |
+|---|---|
+| `UNITY_EMAIL` | the email of your Unity account (make a free one at id.unity.com) |
+| `UNITY_PASSWORD` | that account's password |
+| `UNITY_LICENSE` | the whole text of your `Unity_lic.ulf` licence file |
+
+Tip: use a Unity account **without two-step verification** for this, because the build server signs in by itself and can't answer a code.
+
+**Getting `Unity_lic.ulf` is the one step that needs a computer, once.** Unity stopped letting Personal licences be made from a website, so the file has to come from Unity Hub. Borrow any Windows, Mac or Linux computer for ten minutes:
+1. Install Unity Hub, sign in with the same Unity account.
+2. **Preferences (gear) → Licenses → Add → Get a free personal license** (press Add even if one is already listed).
+3. Open the file and copy all its text into the `UNITY_LICENSE` secret. It is at
+   - Windows: `C:\ProgramData\Unity\Unity_lic.ulf`
+   - Mac: `/Library/Application Support/Unity/Unity_lic.ulf`
+   - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
+4. Sign out of Unity Hub on that computer so the licence seat is free for the build server.
+
+You don't need to install Unity itself, and you never need that computer again.
+
+### 2. Build the APK
+
+1. Open the repo's **Actions** tab (in the GitHub app: the repo → **Actions**).
+2. Pick **Build Soul Craft Quest APK** → **Run workflow** → **Run workflow**. It also runs by itself when a change to `soulcraft-quest/` lands on `main`.
+3. Wait about 20–40 minutes the first time (later builds are faster thanks to the cache). A green tick means it worked. If the first step fails with *Unity licence missing*, a secret above is missing or misspelled.
+4. Open the finished run, scroll to **Artifacts** and download **SoulCraft-Quest-APK**. GitHub gives you a `.zip`; open it in your phone's Files app to get `SoulCraft.apk`. Artifacts are kept for 30 days.
+
+### 3. Put it on your Quest
+
+Turn on **Developer Mode** first: in the Meta Horizon app on your phone, **Devices → your headset → Headset settings → Developer mode** (Meta asks you to create a free developer organisation once).
+
+Then choose one way:
+- **Phone + USB-C cable:** install an ADB app such as **Bugjaeger** or the **SideQuest** Android app, plug the Quest into the phone, accept *Allow USB debugging* inside the headset, then install `SoulCraft.apk` from the app.
+- **Headset only:** download the APK in the Quest browser (sign in to GitHub there and use the same Artifacts link), then install it with a file-manager app from the Horizon Store that can install APKs (for example *VR Android File Manager*). Meta has removed such apps from its store before, so this may stop working.
+
+Soul Craft then shows up in your Library under **Unknown Sources**.
+
+Good to know: each cloud build is signed with a fresh debug key, so to update, **uninstall the old Soul Craft first**, then install the new APK (your in-app settings reset when you do this).
+
+## Open and run it on a computer
 
 1. Install **Unity 6 LTS** (6000.0.x) with **Android Build Support** (OpenJDK + Android SDK/NDK) from Unity Hub.
 2. Unity Hub → **Add → Add project from disk** → pick this `soulcraft-quest` folder, open it with Unity 6.
@@ -60,6 +106,7 @@ Meta's store may not accept an app that downloads and runs Java Edition. QuestCr
 ```
 Assets/SoulCraft/
   Editor/SoulCraftSetup.cs        menu: install XR, configure Quest, build APK
+  Editor/SoulCraftCI.cs           headless setup + APK build used by the GitHub Actions workflow
   Resources/Shaders/              Voxel (lit, day/night), Sky, Unlit, UnlitAlpha, Additive
   Scripts/Core/                   app bootstrap, save data, themes, tweens, JSON, materials
   Scripts/VR/                     XR rig, laser input module, refresh rate / foveation
