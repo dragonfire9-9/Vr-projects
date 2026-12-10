@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "lumina-test",
+  "version": "1.0.0",
+  "name": "Lumina client game test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.lumina.test.LuminaClientGameTest"
+    ],
+    "preLaunch": [
+      "dev.lumina.test.LowSettingsForCi"
+    ]
+  },
+  "depends": {
+    "lumina": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

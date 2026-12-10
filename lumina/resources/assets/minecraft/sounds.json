@@ -1,0 +1,208 @@
+{
+  "weather.rain": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "lumina:weather/rain1",
+        "volume": 0.6
+      },
+      {
+        "name": "lumina:weather/rain2",
+        "volume": 0.6
+      },
+      {
+        "name": "lumina:weather/rain3",
+        "volume": 0.6
+      },
+      {
+        "name": "lumina:weather/rain4",
+        "volume": 0.6
+      }
+    ]
+  },
+  "weather.rain.above": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "lumina:weather/rain_roof1",
+        "volume": 0.5
+      },
+      {
+        "name": "lumina:weather/rain_roof2",
+        "volume": 0.5
+      },
+      {
+        "name": "lumina:weather/rain_roof3",
+        "volume": 0.5
+      },
+      {
+        "name": "lumina:weather/rain_roof4",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.lightning_bolt.thunder": {
+    "replace": true,
+    "subtitle": "subtitles.entity.lightning_bolt.thunder",
+    "sounds": [
+      {
+        "name": "lumina:weather/thunder1",
+        "volume": 1.0
+      },
+      {
+        "name": "lumina:weather/thunder2",
+        "volume": 1.0
+      },
+      {
+        "name": "lumina:weather/thunder3",
+        "volume": 1.0
+      }
+    ]
+  },
+  "ambient.cave": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "lumina:ambient/cave1",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave2",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave3",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave4",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave5",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave6",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave7",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave8",
+        "volume": 0.9
+      },
+      {
+        "name": "lumina:ambient/cave9",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.fire.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.block.fire.ambient",
+    "sounds": [
+      {
+        "name": "lumina:fire/fire1"
+      },
+      {
+        "name": "lumina:fire/fire2"
+      },
+      {
+        "name": "lumina:fire/fire3"
+      }
+    ]
+  },
+  "block.campfire.crackle": {
+    "replace": true,
+    "subtitle": "subtitles.block.campfire.crackle",
+    "sounds": [
+      {
+        "name": "lumina:fire/campfire1",
+        "volume": 0.8
+      },
+      {
+        "name": "lumina:fire/campfire2",
+        "volume": 0.8
+      },
+      {
+        "name": "lumina:fire/campfire3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.water.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.block.water.ambient",
+    "sounds": [
+      {
+        "name": "lumina:water/babble1",
+        "volume": 0.6
+      },
+      {
+        "name": "lumina:water/babble2",
+        "volume": 0.6
+      },
+      {
+        "name": "lumina:water/babble3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.lava.pop": {
+    "replace": true,
+    "subtitle": "subtitles.block.lava.pop",
+    "sounds": [
+      {
+        "name": "lumina:lava/pop1"
+      },
+      {
+        "name": "lumina:lava/pop2"
+      },
+      {
+        "name": "lumina:lava/pop3"
+      }
+    ]
+  },
+  "ambient.underwater.loop": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "lumina:ambient/underwater_loop",
+        "stream": true,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.player.levelup": {
+    "replace": true,
+    "subtitle": "subtitles.entity.player.levelup",
+    "sounds": [
+      {
+        "name": "lumina:ui/levelup",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.experience_orb.pickup": {
+    "replace": true,
+    "subtitle": "subtitles.entity.experience_orb.pickup",
+    "sounds": [
+      {
+        "name": "lumina:ui/orb",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ui.button.click": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "lumina:ui/click",
+        "volume": 0.5
+      }
+    ]
+  }
+}
