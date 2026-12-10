@@ -31,8 +31,6 @@ public class LuminaClientGameTest implements FabricClientGameTest {
         }
 
         context.takeScreenshot("lumina-title-screen");
-        // CI renders on the CPU (llvmpipe), so keep the world small.
-        context.runOnClient(client -> client.options.renderDistance().set(3));
 
         try (TestSingleplayerContext sp = context.worldBuilder().create()) {
             context.waitTicks(20);
