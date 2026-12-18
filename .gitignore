@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+out/
+run/
+classes/
+
+# Eclipse
+*.launch
+.classpath
+.project
+.settings/
+bin/
+
+# IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VSCode
+.vscode/
+
+# fabric
+remappedSrc/
